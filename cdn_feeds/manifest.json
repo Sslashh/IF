@@ -1,0 +1,82 @@
+{
+  "categories": [
+    {
+      "slug": "trending",
+      "label": "Trending",
+      "total_items": 26,
+      "pages": 2
+    },
+    {
+      "slug": "gaming_esports",
+      "label": "Gaming & Esports",
+      "total_items": 1,
+      "pages": 1
+    },
+    {
+      "slug": "entertainment",
+      "label": "Entertainment",
+      "total_items": 5,
+      "pages": 1
+    },
+    {
+      "slug": "comedy",
+      "label": "Comedy",
+      "total_items": 4,
+      "pages": 1
+    },
+    {
+      "slug": "podcasts",
+      "label": "Podcasts",
+      "total_items": 2,
+      "pages": 1
+    },
+    {
+      "slug": "lifestyle_vlogs_travel",
+      "label": "Lifestyle, Vlogs & Travel",
+      "total_items": 3,
+      "pages": 1
+    },
+    {
+      "slug": "tech",
+      "label": "Tech",
+      "total_items": 4,
+      "pages": 1
+    },
+    {
+      "slug": "fashion",
+      "label": "Fashion",
+      "total_items": 1,
+      "pages": 1
+    },
+    {
+      "slug": "fitness_sports",
+      "label": "Fitness & Sports",
+      "total_items": 3,
+      "pages": 1
+    },
+    {
+      "slug": "food_cooking",
+      "label": "Food & Cooking",
+      "total_items": 1,
+      "pages": 1
+    },
+    {
+      "slug": "finance_business",
+      "label": "Finance & Business",
+      "total_items": 1,
+      "pages": 1
+    },
+    {
+      "slug": "music",
+      "label": "Music",
+      "total_items": 0,
+      "pages": 1
+    },
+    {
+      "slug": "science",
+      "label": "Science",
+      "total_items": 1,
+      "pages": 1
+    }
+  ]
+}

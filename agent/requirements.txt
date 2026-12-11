@@ -1,0 +1,10 @@
+feedparser>=6.0.11
+httpx>=0.27.0
+beautifulsoup4>=4.12.3
+googlenewsdecoder>=0.1.7
+youtube-transcript-api>=0.6.3
+yt-dlp>=2024.12.0
+imageio-ffmpeg>=0.5.1
+google-genai>=1.0.0
+supabase>=2.10.0
+python-dotenv>=1.0.1

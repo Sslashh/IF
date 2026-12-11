@@ -1,0 +1,35 @@
+name: Fetch Creator News
+
+on:
+  schedule:
+    - cron: '0 */3 * * *' # Every 3 hours (safe free-tier sweet spot)
+  workflow_dispatch:
+
+jobs:
+  fetch-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install -r agent/requirements.txt
+
+      - name: Run AI news agent
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python agent/main.py --limit-per-source 1 --max-summarize 25
+
+      - name: Commit updated CDN JSON feeds
+        run: |
+          git config user.name "InfluenceFeed Bot"
+          git config user.email "bot@influencefeed.local"
+          git add cdn_feeds/
+          git diff --staged --quiet || git commit -m "chore: update creator news CDN feeds"
+          git push

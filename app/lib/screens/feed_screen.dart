@@ -1,0 +1,537 @@
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+
+import '../core/categories.dart';
+import '../models/news_card.dart';
+import '../repositories/bookmark_repository.dart';
+import '../repositories/follow_repository.dart';
+import '../repositories/news_repository.dart';
+import '../services/location_service.dart';
+import '../widgets/brand_logo.dart';
+import '../widgets/category_bar.dart';
+import '../widgets/news_story_card.dart';
+import '../widgets/reels_deck_view.dart';
+import 'bookmarks_screen.dart';
+import 'search_screen.dart';
+
+class FeedScreen extends StatefulWidget {
+  final NewsRepository newsRepository;
+  final BookmarkRepository bookmarkRepository;
+  final FollowRepository followRepository;
+
+  const FeedScreen({
+    super.key,
+    required this.newsRepository,
+    required this.bookmarkRepository,
+    required this.followRepository,
+  });
+
+  @override
+  State<FeedScreen> createState() => _FeedScreenState();
+}
+
+class _FeedScreenState extends State<FeedScreen> {
+  final GlobalKey<ReelsDeckViewState> _deckKey = GlobalKey<ReelsDeckViewState>();
+  final LocationService _locationService = LocationService();
+  int _selectedCategoryIndex = 0;
+  List<NewsCardModel> _items = [];
+  UserLocation? _userLocation;
+  bool _isLocating = false;
+  bool _isLoading = true;
+  bool _isLoadingMore = false;
+  bool _hasMore = true;
+  int _currentPage = 1;
+  String? _errorMessage;
+
+  FeedCategory get _activeCategory => kFeedCategories[_selectedCategoryIndex];
+
+  @override
+  void initState() {
+    super.initState();
+    _initLocationAndLoad();
+  }
+
+  Future<void> _initLocationAndLoad() async {
+    _userLocation = await _locationService.loadSaved();
+    await _loadCategory(0);
+  }
+
+  Future<void> _toggleLocation() async {
+    if (_userLocation != null) {
+      await _locationService.clearSaved();
+      setState(() => _userLocation = null);
+      await _loadCategory(_selectedCategoryIndex);
+      return;
+    }
+
+    setState(() => _isLocating = true);
+    final detected = await _locationService.detectAndSave();
+    if (!mounted) return;
+    setState(() {
+      _isLocating = false;
+      _userLocation = detected;
+    });
+
+    if (detected == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Location permission denied or unavailable — showing global feed.'),
+        ),
+      );
+    } else {
+      setState(() {
+        _items = prioritizeByLocation(_items, detected);
+      });
+      _deckKey.currentState?.jumpToStart();
+    }
+  }
+
+  Future<void> _loadCategory(int index) async {
+    final category = kFeedCategories[index];
+    setState(() {
+      _selectedCategoryIndex = index;
+      _currentPage = 1;
+      _hasMore = true;
+      _errorMessage = null;
+      _isLoading = true;
+    });
+
+    _deckKey.currentState?.jumpToStart();
+
+    // 1. Instant offline-first cache render
+    final cached = await widget.newsRepository.getCachedFeed(category.slug);
+    if (!mounted || _selectedCategoryIndex != index) return;
+    if (cached.isNotEmpty) {
+      setState(() {
+        _items = prioritizeByLocation(cached, _userLocation);
+        _isLoading = false;
+      });
+      _precacheUpcoming(0);
+    }
+
+    // 2. Live refresh from CDN / Supabase
+    try {
+      final fresh = category.slug == 'following'
+          ? await widget.newsRepository.fetchFollowingFeed(
+              creators: widget.followRepository.creators,
+              page: 1,
+              pageSize: 20,
+              userLocation: _userLocation,
+            )
+          : await widget.newsRepository.fetchFeed(
+              categorySlug: category.slug,
+              page: 1,
+              pageSize: 20,
+              userLocation: _userLocation,
+            );
+      if (!mounted || _selectedCategoryIndex != index) return;
+      setState(() {
+        _items = fresh;
+        _isLoading = false;
+        _hasMore = fresh.length >= 20;
+      });
+      _precacheUpcoming(0);
+    } catch (e) {
+      if (!mounted || _selectedCategoryIndex != index) return;
+      setState(() {
+        _isLoading = false;
+        if (_items.isEmpty) {
+          _errorMessage = 'Could not load feed. Pull or tap refresh.';
+        }
+      });
+    }
+  }
+
+  Future<void> _loadMore() async {
+    if (_isLoadingMore || !_hasMore) return;
+    _isLoadingMore = true;
+    final requestedCategory = _activeCategory.slug;
+    try {
+      final nextPage = _currentPage + 1;
+      final more = requestedCategory == 'following'
+          ? await widget.newsRepository.fetchFollowingFeed(
+              creators: widget.followRepository.creators,
+              page: nextPage,
+              pageSize: 20,
+              userLocation: _userLocation,
+            )
+          : await widget.newsRepository.fetchFeed(
+              categorySlug: requestedCategory,
+              page: nextPage,
+              pageSize: 20,
+              userLocation: _userLocation,
+            );
+      if (!mounted || _activeCategory.slug != requestedCategory) return;
+      setState(() {
+        _currentPage = nextPage;
+        _items = [..._items, ...more];
+        _hasMore = more.length >= 20;
+      });
+    } catch (_) {
+      // Keep current items silently on pagination error
+    } finally {
+      _isLoadingMore = false;
+    }
+  }
+
+  void _precacheUpcoming(int currentIndex) {
+    for (var offset = 1; offset <= 2; offset++) {
+      final target = currentIndex + offset;
+      if (target < _items.length) {
+        final url = _items[target].imageUrl;
+        if (url != null && url.isNotEmpty) {
+          precacheImage(CachedNetworkImageProvider(url), context);
+        }
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final accent = _activeCategory.accent;
+
+    return Scaffold(
+      backgroundColor: AppPalette.onyxBlack,
+      body: SafeArea(
+        child: Column(
+          children: [
+            // --- TOP HEADER ---
+            Padding(
+              padding: const EdgeInsets.fromLTRB(18, 10, 14, 10),
+              child: Row(
+                children: [
+                  BrandLogo(accent: accent, showWordmark: false),
+                  const Spacer(),
+                  InkWell(
+                    onTap: _isLocating ? null : _toggleLocation,
+                    borderRadius: BorderRadius.circular(10),
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 220),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 6,
+                        vertical: 2.5,
+                      ),
+                      decoration: BoxDecoration(
+                        color: _userLocation != null
+                            ? AppPalette.tropicalMint.withValues(alpha: 0.12)
+                            : AppPalette.onyxSurface,
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(
+                          color: _userLocation != null
+                              ? AppPalette.tropicalMint.withValues(alpha: 0.7)
+                              : Colors.white.withValues(alpha: 0.12),
+                          width: 0.8,
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            _userLocation != null
+                                ? Icons.location_on_rounded
+                                : Icons.near_me_outlined,
+                            size: 10,
+                            color: _userLocation != null
+                                ? AppPalette.tropicalMint
+                                : Colors.white70,
+                          ),
+                          const SizedBox(width: 2.5),
+                          Text(
+                            _isLocating
+                                ? 'Locating...'
+                                : (_userLocation?.displayLabel ?? 'Local'),
+                            style: TextStyle(
+                              fontSize: 9,
+                              fontWeight: FontWeight.w700,
+                              color: _userLocation != null
+                                  ? AppPalette.tropicalMint
+                                  : Colors.white70,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 4),
+                  ListenableBuilder(
+                    listenable: widget.bookmarkRepository,
+                    builder: (context, _) {
+                      final count = widget.bookmarkRepository.count;
+                      return Stack(
+                        clipBehavior: Clip.none,
+                        children: [
+                          IconButton(
+                            tooltip: 'Saved Stories',
+                            onPressed: () {
+                              Navigator.of(context).push(
+                                MaterialPageRoute(
+                                  builder: (_) => BookmarksScreen(
+                                    bookmarks: widget.bookmarkRepository,
+                                  ),
+                                ),
+                              );
+                            },
+                            icon: const Icon(
+                              Icons.bookmarks_rounded,
+                              color: Colors.white,
+                              size: 21,
+                            ),
+                          ),
+                          if (count > 0)
+                            Positioned(
+                              right: 6,
+                              top: 6,
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 5,
+                                  vertical: 1.5,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: AppPalette.tropicalMint,
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                                child: Text(
+                                  '$count',
+                                  style: const TextStyle(
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w800,
+                                    color: AppPalette.onyxBlack,
+                                  ),
+                                ),
+                              ),
+                            ),
+                        ],
+                      );
+                    },
+                  ),
+                ],
+              ),
+            ),
+
+            // --- HORIZONTAL SCROLLABLE CATEGORY TABS ---
+            CategoryBar(
+              selectedIndex: _selectedCategoryIndex,
+              onSelected: _loadCategory,
+            ),
+            const SizedBox(height: 6),
+
+            // --- VERTICAL SWIPEABLE NEWS CARDS (Horizontal swipe changes category) ---
+            Expanded(
+              child: GestureDetector(
+                behavior: HitTestBehavior.translucent,
+                onHorizontalDragEnd: (details) {
+                  final v = details.primaryVelocity ?? 0;
+                  if (v < -250 &&
+                      _selectedCategoryIndex < kFeedCategories.length - 1) {
+                    _loadCategory(_selectedCategoryIndex + 1);
+                  } else if (v > 250 && _selectedCategoryIndex > 0) {
+                    _loadCategory(_selectedCategoryIndex - 1);
+                  }
+                },
+                child: _buildFeedBody(accent),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildFollowingPicker() {
+    const suggested = [
+      'Samay Raina',
+      'Sourav Joshi',
+      'Bhuvan Bam',
+      'Purav Jha',
+      'MrBeast',
+      'IShowSpeed',
+      'Mark Rober',
+      'Linus Tech Tips',
+      'Sam Sulek',
+      'Trevor Noah',
+      'CarryMinati',
+      'LouisAyy',
+    ];
+    return ListenableBuilder(
+      listenable: widget.followRepository,
+      builder: (context, _) {
+        final followed = widget.followRepository.creators;
+        return Padding(
+          padding: const EdgeInsets.all(22),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Icon(
+                Icons.favorite_rounded,
+                size: 46,
+                color: AppPalette.tropicalMint,
+              ),
+              const SizedBox(height: 12),
+              Text(
+                followed.isEmpty
+                    ? 'Follow Your Favorite Creators'
+                    : 'No stories yet for your followed creators',
+                textAlign: TextAlign.center,
+                style: GoogleFonts.spaceGrotesk(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700,
+                  color: Colors.white,
+                ),
+              ),
+              const SizedBox(height: 6),
+              const Text(
+                'Tap creators below to build your personal feed.',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: Colors.white54, fontSize: 13),
+              ),
+              const SizedBox(height: 18),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                alignment: WrapAlignment.center,
+                children: suggested.map((name) {
+                  final active = widget.followRepository.isFollowing(name);
+                  return FilterChip(
+                    selected: active,
+                    backgroundColor: AppPalette.onyxSurface,
+                    selectedColor: AppPalette.electricIndigo,
+                    checkmarkColor: AppPalette.tropicalMint,
+                    side: BorderSide(
+                      color: active
+                          ? AppPalette.tropicalMint
+                          : Colors.white.withValues(alpha: 0.14),
+                    ),
+                    label: Text(
+                      name,
+                      style: TextStyle(
+                        color: active ? Colors.white : Colors.white70,
+                        fontWeight: FontWeight.w600,
+                        fontSize: 12.5,
+                      ),
+                    ),
+                    onSelected: (_) async {
+                      await widget.followRepository.toggle(name);
+                      _loadCategory(_selectedCategoryIndex);
+                    },
+                  );
+                }).toList(),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildFeedBody(Color accent) {
+    if (_isLoading && _items.isEmpty) {
+      return Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            CircularProgressIndicator(color: accent, strokeWidth: 3),
+            const SizedBox(height: 14),
+            Text(
+              'Loading ${_activeCategory.label}...',
+              style: const TextStyle(color: Colors.white60, fontSize: 13.5),
+            ),
+          ],
+        ),
+      );
+    }
+
+    if (_errorMessage != null && _items.isEmpty) {
+      return Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.wifi_off_rounded, size: 48, color: accent),
+            const SizedBox(height: 12),
+            Text(
+              _errorMessage!,
+              style: const TextStyle(color: Colors.white70),
+            ),
+            const SizedBox(height: 14),
+            FilledButton(
+              style: FilledButton.styleFrom(backgroundColor: accent),
+              onPressed: () => _loadCategory(_selectedCategoryIndex),
+              child: const Text('Retry'),
+            ),
+          ],
+        ),
+      );
+    }
+
+    if (_items.isEmpty) {
+      if (_activeCategory.slug == 'following') {
+        return _buildFollowingPicker();
+      }
+      return Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(_activeCategory.icon, size: 48, color: accent),
+            const SizedBox(height: 12),
+            Text(
+              'No stories in ${_activeCategory.label} yet',
+              style: GoogleFonts.spaceGrotesk(
+                fontSize: 17,
+                fontWeight: FontWeight.w700,
+                color: Colors.white,
+              ),
+            ),
+            const SizedBox(height: 6),
+            const Text(
+              'Check back soon — the AI agent updates feeds regularly.',
+              style: TextStyle(color: Colors.white54, fontSize: 13),
+            ),
+          ],
+        ),
+      );
+    }
+
+    return ReelsDeckView(
+      key: _deckKey,
+      itemCount: _items.length,
+      onPullToRefresh: () => _loadCategory(_selectedCategoryIndex),
+      onPageChanged: (index) {
+        _precacheUpcoming(index);
+        if (index >= _items.length - 4) {
+          _loadMore();
+        }
+      },
+      itemBuilder: (context, index) {
+        final card = _items[index];
+        return ListenableBuilder(
+          listenable: widget.bookmarkRepository,
+          builder: (context, _) {
+            return NewsStoryCard(
+              card: card,
+              showCategoryBadge: _activeCategory.slug == 'trending',
+              isBookmarked: widget.bookmarkRepository.isBookmarked(
+                card.sourceUrl,
+              ),
+              onToggleBookmark: () =>
+                  widget.bookmarkRepository.toggle(card),
+              onRefreshTap: () => _loadCategory(_selectedCategoryIndex),
+              onSearchTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => SearchScreen(
+                      newsRepository: widget.newsRepository,
+                      bookmarkRepository: widget.bookmarkRepository,
+                      followRepository: widget.followRepository,
+                    ),
+                  ),
+                );
+              },
+              cardIndex: index,
+              totalCards: _items.length,
+            );
+          },
+        );
+      },
+    );
+  }
+}
