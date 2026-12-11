@@ -28,7 +28,7 @@ jobs:
         working-directory: app
         run: |
           flutter pub get
-          flutter build web --release --base-href "/TheInfluenceFeed/"
+          flutter build web --release --base-href "/IF/"
 
       - name: Bundle CDN feeds into web output
         run: cp -r cdn_feeds app/build/web/cdn_feeds
