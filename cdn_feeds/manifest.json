@@ -3,61 +3,61 @@
     {
       "slug": "trending",
       "label": "Trending",
-      "total_items": 81,
+      "total_items": 92,
       "pages": 4
     },
     {
       "slug": "gaming_esports",
       "label": "Gaming & Esports",
-      "total_items": 10,
+      "total_items": 11,
       "pages": 1
     },
     {
       "slug": "entertainment",
       "label": "Entertainment",
-      "total_items": 10,
+      "total_items": 11,
       "pages": 1
     },
     {
       "slug": "comedy",
       "label": "Comedy",
-      "total_items": 7,
+      "total_items": 8,
       "pages": 1
     },
     {
       "slug": "podcasts",
       "label": "Podcasts",
-      "total_items": 8,
+      "total_items": 9,
       "pages": 1
     },
     {
       "slug": "lifestyle_vlogs_travel",
       "label": "Lifestyle, Vlogs & Travel",
-      "total_items": 6,
+      "total_items": 7,
       "pages": 1
     },
     {
       "slug": "tech",
       "label": "Tech",
-      "total_items": 8,
+      "total_items": 9,
       "pages": 1
     },
     {
       "slug": "fashion",
       "label": "Fashion",
-      "total_items": 3,
+      "total_items": 4,
       "pages": 1
     },
     {
       "slug": "fitness_sports",
       "label": "Fitness & Sports",
-      "total_items": 7,
+      "total_items": 9,
       "pages": 1
     },
     {
       "slug": "food_cooking",
       "label": "Food & Cooking",
-      "total_items": 9,
+      "total_items": 10,
       "pages": 1
     },
     {
@@ -75,7 +75,7 @@
     {
       "slug": "science",
       "label": "Science",
-      "total_items": 5,
+      "total_items": 6,
       "pages": 1
     }
   ]
