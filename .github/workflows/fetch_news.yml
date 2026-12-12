@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   fetch-and-publish:
@@ -42,8 +43,11 @@ jobs:
           for i in 1 2 3; do
             git pull --rebase -X theirs origin main
             if git push origin main; then
+              gh workflow run deploy_web.yml --ref main || true
               exit 0
             fi
             sleep 3
           done
           exit 1
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

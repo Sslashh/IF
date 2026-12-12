@@ -37,7 +37,12 @@ class _FeedScreenState extends State<FeedScreen> {
   final LocationService _locationService = LocationService();
   final TranslationService _translationService = TranslationService();
   int _selectedCategoryIndex = 0;
+  int _currentCardIndex = 0;
   List<NewsCardModel> _items = [];
+  final Map<String, int> _savedCardIndices = {};
+  final Map<String, List<NewsCardModel>> _memoryFeed = {};
+  final Map<String, int> _memoryPage = {};
+  final Map<String, bool> _memoryHasMore = {};
   UserLocation? _userLocation;
   String _langCode = 'en';
   bool _isLocating = false;
@@ -46,6 +51,8 @@ class _FeedScreenState extends State<FeedScreen> {
   bool _hasMore = true;
   int _currentPage = 1;
   String? _errorMessage;
+
+  static const int _pageSize = 25;
 
   FeedCategory get _activeCategory => kFeedCategories[_selectedCategoryIndex];
 
@@ -170,7 +177,10 @@ class _FeedScreenState extends State<FeedScreen> {
                             await widget.followRepository.toggle(name);
                             setSheetState(() {});
                             if (_activeCategory.slug == 'following') {
-                              _loadCategory(_selectedCategoryIndex);
+                              _loadCategory(
+                                _selectedCategoryIndex,
+                                forceRefresh: true,
+                              );
                             }
                           },
                         );
@@ -256,8 +266,10 @@ class _FeedScreenState extends State<FeedScreen> {
   Future<void> _toggleLocation() async {
     if (_userLocation != null) {
       await _locationService.clearSaved();
+      _memoryFeed.clear();
+      _savedCardIndices.clear();
       setState(() => _userLocation = null);
-      await _loadCategory(_selectedCategoryIndex);
+      await _loadCategory(_selectedCategoryIndex, forceRefresh: true);
       return;
     }
 
@@ -276,18 +288,61 @@ class _FeedScreenState extends State<FeedScreen> {
         ),
       );
     } else {
+      _memoryFeed.clear();
+      _savedCardIndices.clear();
       setState(() {
         _items = prioritizeByLocation(_items, detected);
+        _currentCardIndex = 0;
       });
       _deckKey.currentState?.jumpToStart();
     }
   }
 
-  Future<void> _loadCategory(int index) async {
+  Future<void> _loadCategory(int index, {bool forceRefresh = false}) async {
+    final prevSlug = _activeCategory.slug;
+    if (_items.isNotEmpty) {
+      _savedCardIndices[prevSlug] = _currentCardIndex;
+      _memoryFeed[prevSlug] = _items;
+      _memoryPage[prevSlug] = _currentPage;
+      _memoryHasMore[prevSlug] = _hasMore;
+    }
+
     final category = kFeedCategories[index];
+    if (!forceRefresh && (_memoryFeed[category.slug]?.isNotEmpty ?? false)) {
+      final restoredItems = _memoryFeed[category.slug]!;
+      final savedIdx = (_savedCardIndices[category.slug] ?? 0).clamp(
+        0,
+        restoredItems.length - 1,
+      );
+      setState(() {
+        _selectedCategoryIndex = index;
+        _items = restoredItems;
+        _currentPage = _memoryPage[category.slug] ?? 1;
+        _hasMore = _memoryHasMore[category.slug] ?? true;
+        _currentCardIndex = savedIdx;
+        _errorMessage = null;
+        _isLoading = false;
+      });
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _deckKey.currentState?.jumpToIndex(savedIdx);
+      });
+      _precacheUpcoming(savedIdx);
+      _translateVisible(savedIdx);
+      if (savedIdx >= restoredItems.length - 10) {
+        _loadMore();
+      }
+      return;
+    }
+
+    if (forceRefresh) {
+      _savedCardIndices[category.slug] = 0;
+      _memoryFeed.remove(category.slug);
+    }
+
     setState(() {
       _selectedCategoryIndex = index;
       _currentPage = 1;
+      _currentCardIndex = 0;
       _hasMore = true;
       _errorMessage = null;
       _isLoading = true;
@@ -312,20 +367,23 @@ class _FeedScreenState extends State<FeedScreen> {
           ? await widget.newsRepository.fetchFollowingFeed(
               creators: widget.followRepository.creators,
               page: 1,
-              pageSize: 20,
+              pageSize: _pageSize,
               userLocation: _userLocation,
             )
           : await widget.newsRepository.fetchFeed(
               categorySlug: category.slug,
               page: 1,
-              pageSize: 20,
+              pageSize: _pageSize,
               userLocation: _userLocation,
             );
       if (!mounted || _selectedCategoryIndex != index) return;
       setState(() {
         _items = fresh;
         _isLoading = false;
-        _hasMore = fresh.length >= 20;
+        _hasMore = fresh.length >= _pageSize;
+        _memoryFeed[category.slug] = fresh;
+        _memoryPage[category.slug] = 1;
+        _memoryHasMore[category.slug] = _hasMore;
       });
       _precacheUpcoming(0);
       _translateVisible(0);
@@ -350,20 +408,25 @@ class _FeedScreenState extends State<FeedScreen> {
           ? await widget.newsRepository.fetchFollowingFeed(
               creators: widget.followRepository.creators,
               page: nextPage,
-              pageSize: 20,
+              pageSize: _pageSize,
               userLocation: _userLocation,
             )
           : await widget.newsRepository.fetchFeed(
               categorySlug: requestedCategory,
               page: nextPage,
-              pageSize: 20,
+              pageSize: _pageSize,
               userLocation: _userLocation,
             );
       if (!mounted || _activeCategory.slug != requestedCategory) return;
+      final existingIds = _items.map((e) => e.id).toSet();
+      final uniqueMore = more.where((e) => !existingIds.contains(e.id)).toList();
       setState(() {
         _currentPage = nextPage;
-        _items = [..._items, ...more];
-        _hasMore = more.length >= 20;
+        _items = [..._items, ...uniqueMore];
+        _hasMore = more.length >= _pageSize;
+        _memoryFeed[requestedCategory] = _items;
+        _memoryPage[requestedCategory] = _currentPage;
+        _memoryHasMore[requestedCategory] = _hasMore;
       });
     } catch (_) {
       // Keep current items silently on pagination error
@@ -712,7 +775,10 @@ class _FeedScreenState extends State<FeedScreen> {
                     ),
                     onSelected: (_) async {
                       await widget.followRepository.toggle(name);
-                      _loadCategory(_selectedCategoryIndex);
+                      _loadCategory(
+                        _selectedCategoryIndex,
+                        forceRefresh: true,
+                      );
                     },
                   );
                 }).toList(),
@@ -755,7 +821,8 @@ class _FeedScreenState extends State<FeedScreen> {
             const SizedBox(height: 14),
             FilledButton(
               style: FilledButton.styleFrom(backgroundColor: accent),
-              onPressed: () => _loadCategory(_selectedCategoryIndex),
+              onPressed: () =>
+                  _loadCategory(_selectedCategoryIndex, forceRefresh: true),
               child: const Text('Retry'),
             ),
           ],
@@ -794,11 +861,14 @@ class _FeedScreenState extends State<FeedScreen> {
     return ReelsDeckView(
       key: _deckKey,
       itemCount: _items.length,
-      onPullToRefresh: () => _loadCategory(_selectedCategoryIndex),
+      onPullToRefresh: () =>
+          _loadCategory(_selectedCategoryIndex, forceRefresh: true),
       onPageChanged: (index) {
+        _currentCardIndex = index;
+        _savedCardIndices[_activeCategory.slug] = index;
         _precacheUpcoming(index);
         _translateVisible(index);
-        if (index >= _items.length - 4) {
+        if (index >= _items.length - 10) {
           _loadMore();
         }
       },
@@ -843,7 +913,8 @@ class _FeedScreenState extends State<FeedScreen> {
               ),
               onToggleBookmark: () =>
                   widget.bookmarkRepository.toggle(card),
-              onRefreshTap: () => _loadCategory(_selectedCategoryIndex),
+              onRefreshTap: () =>
+                  _loadCategory(_selectedCategoryIndex, forceRefresh: true),
               onSearchTap: () {
                 Navigator.of(context).push(
                   MaterialPageRoute(
