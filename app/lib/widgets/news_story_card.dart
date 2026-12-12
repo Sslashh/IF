@@ -313,7 +313,7 @@ class NewsStoryCard extends StatelessWidget {
                           children: [
                             Text(
                               card.title,
-                              style: GoogleFonts.outfit(
+                              style: GoogleFonts.poppins(
                                 fontSize: 20 * screenScale,
                                 fontWeight: FontWeight.w700,
                                 height: 1.18,
@@ -325,7 +325,7 @@ class NewsStoryCard extends StatelessWidget {
                             Expanded(
                               child: Text(
                                 card.summary,
-                                style: GoogleFonts.inter(
+                                style: GoogleFonts.nunitoSans(
                                   fontSize: 15.5 * screenScale,
                                   fontWeight: FontWeight.w400,
                                   height: 1.44,

@@ -123,7 +123,7 @@ class _FeedScreenState extends State<FeedScreen> {
                       children: [
                         Text(
                           'Manage Followed Creators',
-                          style: GoogleFonts.outfit(
+                          style: GoogleFonts.poppins(
                             fontSize: 18,
                             fontWeight: FontWeight.w700,
                             color: Colors.white,
@@ -203,7 +203,7 @@ class _FeedScreenState extends State<FeedScreen> {
               children: [
                 Text(
                   'Translate News',
-                  style: GoogleFonts.outfit(
+                  style: GoogleFonts.poppins(
                     fontSize: 18,
                     fontWeight: FontWeight.w700,
                     color: Colors.white,
@@ -673,7 +673,7 @@ class _FeedScreenState extends State<FeedScreen> {
                     ? 'Follow Your Favorite Creators'
                     : 'No stories yet for your followed creators',
                 textAlign: TextAlign.center,
-                style: GoogleFonts.outfit(
+                style: GoogleFonts.poppins(
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   color: Colors.white,
@@ -775,7 +775,7 @@ class _FeedScreenState extends State<FeedScreen> {
             const SizedBox(height: 12),
             Text(
               'No stories in ${_activeCategory.label} yet',
-              style: GoogleFonts.outfit(
+              style: GoogleFonts.poppins(
                 fontSize: 17,
                 fontWeight: FontWeight.w700,
                 color: Colors.white,
