@@ -34,4 +34,16 @@ jobs:
           git config user.name "InfluenceFeed Bot"
           git config user.email "bot@influencefeed.local"
           git add cdn_feeds/
-          git diff --staged --quiet || (git commit -m "chore: update creator news CDN feeds" && git pull --rebase && git push)
+          if git diff --staged --quiet; then
+            echo "No CDN feed changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: update creator news CDN feeds"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin main
+            if git push origin main; then
+              exit 0
+            fi
+            sleep 3
+          done
+          exit 1
