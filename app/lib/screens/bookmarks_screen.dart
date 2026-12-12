@@ -20,7 +20,7 @@ class BookmarksScreen extends StatelessWidget {
         elevation: 0,
         title: Text(
           'Saved Stories',
-          style: GoogleFonts.spaceGrotesk(
+          style: GoogleFonts.sora(
             fontWeight: FontWeight.w700,
             color: Colors.white,
           ),
@@ -43,7 +43,7 @@ class BookmarksScreen extends StatelessWidget {
                   const SizedBox(height: 12),
                   Text(
                     'No saved stories yet',
-                    style: GoogleFonts.spaceGrotesk(
+                    style: GoogleFonts.sora(
                       fontSize: 18,
                       fontWeight: FontWeight.w600,
                       color: Colors.white70,
@@ -126,7 +126,7 @@ class BookmarksScreen extends StatelessWidget {
                               card.title,
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
-                              style: GoogleFonts.spaceGrotesk(
+                              style: GoogleFonts.sora(
                                 fontSize: 14.5,
                                 fontWeight: FontWeight.w700,
                                 color: Colors.white,
