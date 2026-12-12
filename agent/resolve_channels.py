@@ -22,6 +22,18 @@ CATEGORY_MAP = {
     "Finance & Business": "finance_business",
     "Music": "music",
     "Science": "science",
+    "Education & Learning": "education_learning",
+    "News & Politics": "news_politics",
+    "Kids & Family": "kids_family",
+    "Beauty & Makeup": "beauty_makeup",
+    "Auto & Bikes": "auto_bikes",
+    "Spirituality & Devotional": "spirituality_devotional",
+    "Motivation & Self-Improvement": "motivation_self_improvement",
+    "Movies, TV & Anime": "movies_tv_anime",
+    "Pets & Animals": "pets_animals",
+    "DIY, Crafts & Home": "diy_crafts_home",
+    "Reactions & Commentary": "reactions_commentary",
+    "New & Budding Creators": "new_budding_creators",
 }
 
 _CHANNEL_ID_RE = re.compile(r'"channelRenderer":\{"channelId":"(UC[A-Za-z0-9_-]{22})"')
@@ -61,8 +73,14 @@ async def resolve_one(
 
 
 async def main() -> None:
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--csv", default="creators_seed.csv")
+    args = parser.parse_args()
+
     base = Path(__file__).parent
-    csv_path = base / "creators_seed.csv"
+    csv_path = base / args.csv
     out_path = base / "channels.json"
 
     existing = json.loads(out_path.read_text(encoding="utf-8")) if out_path.exists() else []
@@ -89,6 +107,11 @@ async def main() -> None:
     failed: list[str] = []
     for r, res in zip(unique_rows, results):
         if res:
+            prev = by_id.get(res["channel_id"], {})
+            if prev.get("avatar_url"):
+                res["avatar_url"] = prev["avatar_url"]
+            if prev.get("multi_story"):
+                res["multi_story"] = prev["multi_story"]
             by_id[res["channel_id"]] = res
             resolved += 1
         else:

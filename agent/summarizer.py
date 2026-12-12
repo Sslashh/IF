@@ -33,7 +33,7 @@ Given a raw RSS news item or YouTube channel upload, decide:
 2. Rewrite the story in neutral, crisp, factual prose of **45 to 60 words** (aim for 50-58 words across 3-4 informative sentences, never exceeding 60 words). Never copy-paste sentences verbatim.
 3. Write a punchy headline (<= 12 words).
 4. Pick EXACTLY ONE category slug from:
-   gaming_esports, entertainment, comedy, podcasts, lifestyle_vlogs_travel, tech, fashion, fitness_sports, food_cooking, finance_business, music, science
+   gaming_esports, entertainment, comedy, podcasts, lifestyle_vlogs_travel, tech, fashion, fitness_sports, food_cooking, finance_business, music, science, education_learning, news_politics, kids_family, beauty_makeup, auto_bikes, spirituality_devotional, motivation_self_improvement, movies_tv_anime, pets_animals, diy_crafts_home, reactions_commentary, new_budding_creators
 5. Extract 1-3 creator/personality names mentioned (`creators`).
 6. Identify primary platform (`youtube`, `instagram`, `tiktok`, `twitch`, `x`, or `web`).
 7. Score `viral_score` from 1 to 100 based on how big/viral/newsworthy the personality and story are.

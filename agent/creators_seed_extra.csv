@@ -1,0 +1,392 @@
+region,category,rank,channel_name,youtube_search_url,rank_basis
+IN,Education & Learning,1,Physics Wallah,https://www.youtube.com/results?search_query=Physics+Wallah&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Education & Learning,2,Apna College,https://www.youtube.com/results?search_query=Apna+College&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Education & Learning,3,Unacademy,https://www.youtube.com/results?search_query=Unacademy&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Education & Learning,4,Vedantu,https://www.youtube.com/results?search_query=Vedantu&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Education & Learning,5,Khan GS Research Centre,https://www.youtube.com/results?search_query=Khan+GS+Research+Centre&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Education & Learning,6,StudyIQ IAS,https://www.youtube.com/results?search_query=StudyIQ+IAS&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Education & Learning,7,Drishti IAS,https://www.youtube.com/results?search_query=Drishti+IAS&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Education & Learning,8,Gate Smashers,https://www.youtube.com/results?search_query=Gate+Smashers&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Education & Learning,9,Jenny's Lectures CS IT,https://www.youtube.com/results?search_query=Jenny%27s+Lectures+CS+IT&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Education & Learning,10,Neso Academy,https://www.youtube.com/results?search_query=Neso+Academy&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Education & Learning,11,CodeWithHarry,https://www.youtube.com/results?search_query=CodeWithHarry&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Education & Learning,12,Chai aur Code (Hitesh Choudhary),https://www.youtube.com/results?search_query=Chai+aur+Code+%28Hitesh+Choudhary%29&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Education & Learning,13,take U forward,https://www.youtube.com/results?search_query=take+U+forward&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Education & Learning,14,CodeHelp - by Babbar,https://www.youtube.com/results?search_query=CodeHelp+-+by+Babbar&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Education & Learning,15,Magnet Brains,https://www.youtube.com/results?search_query=Magnet+Brains&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Education & Learning,16,Dear Sir,https://www.youtube.com/results?search_query=Dear+Sir&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Education & Learning,17,Aman Dhattarwal,https://www.youtube.com/results?search_query=Aman+Dhattarwal&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Education & Learning,18,Adda247,https://www.youtube.com/results?search_query=Adda247&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Education & Learning,19,Telusko,https://www.youtube.com/results?search_query=Telusko&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Education & Learning,20,Khan Sir Official,https://www.youtube.com/results?search_query=Khan+Sir+Official&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,News & Politics,1,Aaj Tak,https://www.youtube.com/results?search_query=Aaj+Tak&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order; mix of outlets and independent creators
+IN,News & Politics,2,ABP News,https://www.youtube.com/results?search_query=ABP+News&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order; mix of outlets and independent creators
+IN,News & Politics,3,India TV,https://www.youtube.com/results?search_query=India+TV&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order; mix of outlets and independent creators
+IN,News & Politics,4,Zee News,https://www.youtube.com/results?search_query=Zee+News&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order; mix of outlets and independent creators
+IN,News & Politics,5,Republic World,https://www.youtube.com/results?search_query=Republic+World&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order; mix of outlets and independent creators
+IN,News & Politics,6,News18 India,https://www.youtube.com/results?search_query=News18+India&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order; mix of outlets and independent creators
+IN,News & Politics,7,NDTV India,https://www.youtube.com/results?search_query=NDTV+India&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order; mix of outlets and independent creators
+IN,News & Politics,8,TV9 Bharatvarsh,https://www.youtube.com/results?search_query=TV9+Bharatvarsh&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order; mix of outlets and independent creators
+IN,News & Politics,9,The Lallantop,https://www.youtube.com/results?search_query=The+Lallantop&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order; mix of outlets and independent creators
+IN,News & Politics,10,Dhruv Rathee,https://www.youtube.com/results?search_query=Dhruv+Rathee&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order; mix of outlets and independent creators
+IN,News & Politics,11,Ravish Kumar,https://www.youtube.com/results?search_query=Ravish+Kumar&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order; mix of outlets and independent creators
+IN,News & Politics,12,Mohak Mangal,https://www.youtube.com/results?search_query=Mohak+Mangal&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order; mix of outlets and independent creators
+IN,News & Politics,13,Nitish Rajput,https://www.youtube.com/results?search_query=Nitish+Rajput&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order; mix of outlets and independent creators
+IN,News & Politics,14,Akash Banerjee (The Deshbhakt),https://www.youtube.com/results?search_query=Akash+Banerjee+%28The+Deshbhakt%29&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order; mix of outlets and independent creators
+IN,News & Politics,15,Abhisar Sharma,https://www.youtube.com/results?search_query=Abhisar+Sharma&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order; mix of outlets and independent creators
+IN,News & Politics,16,Sushant Sinha,https://www.youtube.com/results?search_query=Sushant+Sinha&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order; mix of outlets and independent creators
+IN,News & Politics,17,Ajit Anjum,https://www.youtube.com/results?search_query=Ajit+Anjum&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order; mix of outlets and independent creators
+IN,News & Politics,18,The Wire,https://www.youtube.com/results?search_query=The+Wire&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order; mix of outlets and independent creators
+IN,News & Politics,19,ThePrint,https://www.youtube.com/results?search_query=ThePrint&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order; mix of outlets and independent creators
+IN,News & Politics,20,Newslaundry,https://www.youtube.com/results?search_query=Newslaundry&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order; mix of outlets and independent creators
+IN,Kids & Family,1,ChuChu TV,https://www.youtube.com/results?search_query=ChuChu+TV&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Kids & Family,2,Infobells,https://www.youtube.com/results?search_query=Infobells&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Kids & Family,3,Wow Kidz,https://www.youtube.com/results?search_query=Wow+Kidz&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Kids & Family,4,Jingle Toons,https://www.youtube.com/results?search_query=Jingle+Toons&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Kids & Family,5,Kids TV India,https://www.youtube.com/results?search_query=Kids+TV+India&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Kids & Family,6,Green Gold TV (Chhota Bheem),https://www.youtube.com/results?search_query=Green+Gold+TV+%28Chhota+Bheem%29&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Kids & Family,7,Motu Patlu,https://www.youtube.com/results?search_query=Motu+Patlu&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Kids & Family,8,Little Singham,https://www.youtube.com/results?search_query=Little+Singham&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Kids & Family,9,Pogo,https://www.youtube.com/results?search_query=Pogo&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Kids & Family,10,Hungama Kids,https://www.youtube.com/results?search_query=Hungama+Kids&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Kids & Family,11,Gubbare,https://www.youtube.com/results?search_query=Gubbare&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Kids & Family,12,Shiva,https://www.youtube.com/results?search_query=Shiva&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Kids & Family,13,Kicko & Super Speedo,https://www.youtube.com/results?search_query=Kicko+%26+Super+Speedo&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Kids & Family,14,Oggy and the Cockroaches,https://www.youtube.com/results?search_query=Oggy+and+the+Cockroaches&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Kids & Family,15,Cartoon Network India,https://www.youtube.com/results?search_query=Cartoon+Network+India&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Kids & Family,16,Nickelodeon India,https://www.youtube.com/results?search_query=Nickelodeon+India&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Kids & Family,17,Disney Junior India,https://www.youtube.com/results?search_query=Disney+Junior+India&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Kids & Family,18,Sony YAY!,https://www.youtube.com/results?search_query=Sony+YAY%21&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Kids & Family,19,Discovery Kids India,https://www.youtube.com/results?search_query=Discovery+Kids+India&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Kids & Family,20,Cocomelon - Hindi,https://www.youtube.com/results?search_query=Cocomelon+-+Hindi&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Beauty & Makeup,1,Shruti Arjun Anand,https://www.youtube.com/results?search_query=Shruti+Arjun+Anand&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Beauty & Makeup,2,Kaushal Beauty,https://www.youtube.com/results?search_query=Kaushal+Beauty&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Beauty & Makeup,3,Nidhi Katiyar,https://www.youtube.com/results?search_query=Nidhi+Katiyar&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Beauty & Makeup,4,Debasree Banerjee,https://www.youtube.com/results?search_query=Debasree+Banerjee&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Beauty & Makeup,5,Corallista,https://www.youtube.com/results?search_query=Corallista&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Beauty & Makeup,6,Juhi Godambe,https://www.youtube.com/results?search_query=Juhi+Godambe&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Beauty & Makeup,7,Jovita George,https://www.youtube.com/results?search_query=Jovita+George&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Beauty & Makeup,8,Shreya Jain,https://www.youtube.com/results?search_query=Shreya+Jain&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Beauty & Makeup,9,Malvika Sitlani,https://www.youtube.com/results?search_query=Malvika+Sitlani&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Beauty & Makeup,10,Sejal Kumar,https://www.youtube.com/results?search_query=Sejal+Kumar&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Beauty & Makeup,11,Kritika Khurana (That Boho Girl),https://www.youtube.com/results?search_query=Kritika+Khurana+%28That+Boho+Girl%29&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Beauty & Makeup,12,Mrunal Panchal,https://www.youtube.com/results?search_query=Mrunal+Panchal&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Beauty & Makeup,13,Pooja Luthra,https://www.youtube.com/results?search_query=Pooja+Luthra&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Beauty & Makeup,14,Aashna Shroff,https://www.youtube.com/results?search_query=Aashna+Shroff&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Beauty & Makeup,15,Masoom Minawala,https://www.youtube.com/results?search_query=Masoom+Minawala&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Beauty & Makeup,16,Diipa Büller-Khosla,https://www.youtube.com/results?search_query=Diipa+B%C3%BCller-Khosla&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Beauty & Makeup,17,Dolly Singh,https://www.youtube.com/results?search_query=Dolly+Singh&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Beauty & Makeup,18,Prajakta Koli (MostlySane),https://www.youtube.com/results?search_query=Prajakta+Koli+%28MostlySane%29&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Beauty & Makeup,19,Komal Pandey,https://www.youtube.com/results?search_query=Komal+Pandey&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Beauty & Makeup,20,Sakshi Sindwani,https://www.youtube.com/results?search_query=Sakshi+Sindwani&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Auto & Bikes,1,Faisal Khan,https://www.youtube.com/results?search_query=Faisal+Khan&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Auto & Bikes,2,PowerDrift,https://www.youtube.com/results?search_query=PowerDrift&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Auto & Bikes,3,MotorOctane,https://www.youtube.com/results?search_query=MotorOctane&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Auto & Bikes,4,Autocar India,https://www.youtube.com/results?search_query=Autocar+India&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Auto & Bikes,5,CarDekho,https://www.youtube.com/results?search_query=CarDekho&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Auto & Bikes,6,ZigWheels,https://www.youtube.com/results?search_query=ZigWheels&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Auto & Bikes,7,OVERDRIVE,https://www.youtube.com/results?search_query=OVERDRIVE&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Auto & Bikes,8,Gaadiwaadi,https://www.youtube.com/results?search_query=Gaadiwaadi&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Auto & Bikes,9,MotorBeam,https://www.youtube.com/results?search_query=MotorBeam&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Auto & Bikes,10,CarWale,https://www.youtube.com/results?search_query=CarWale&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Auto & Bikes,11,BikeWale,https://www.youtube.com/results?search_query=BikeWale&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Auto & Bikes,12,V3Cars,https://www.youtube.com/results?search_query=V3Cars&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Auto & Bikes,13,Rushlane,https://www.youtube.com/results?search_query=Rushlane&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Auto & Bikes,14,Mumbiker Nikhil,https://www.youtube.com/results?search_query=Mumbiker+Nikhil&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Auto & Bikes,15,UK07 Rider,https://www.youtube.com/results?search_query=UK07+Rider&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Auto & Bikes,16,Gagan Choudhary,https://www.youtube.com/results?search_query=Gagan+Choudhary&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Auto & Bikes,17,Bike With Girl,https://www.youtube.com/results?search_query=Bike+With+Girl&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Auto & Bikes,18,Team-BHP,https://www.youtube.com/results?search_query=Team-BHP&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Auto & Bikes,19,DriveSpark,https://www.youtube.com/results?search_query=DriveSpark&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Auto & Bikes,20,Autocar Professional,https://www.youtube.com/results?search_query=Autocar+Professional&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Spirituality & Devotional,1,Sadhguru,https://www.youtube.com/results?search_query=Sadhguru&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Spirituality & Devotional,2,Gaur Gopal Das,https://www.youtube.com/results?search_query=Gaur+Gopal+Das&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Spirituality & Devotional,3,Premanand Ji Maharaj (Bhajan Marg),https://www.youtube.com/results?search_query=Premanand+Ji+Maharaj+%28Bhajan+Marg%29&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Spirituality & Devotional,4,Bageshwar Dham Sarkar,https://www.youtube.com/results?search_query=Bageshwar+Dham+Sarkar&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Spirituality & Devotional,5,Pandit Pradeep Mishra,https://www.youtube.com/results?search_query=Pandit+Pradeep+Mishra&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Spirituality & Devotional,6,Jaya Kishori Ji,https://www.youtube.com/results?search_query=Jaya+Kishori+Ji&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Spirituality & Devotional,7,Devi Chitralekha Ji,https://www.youtube.com/results?search_query=Devi+Chitralekha+Ji&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Spirituality & Devotional,8,Aniruddhacharya Ji Maharaj,https://www.youtube.com/results?search_query=Aniruddhacharya+Ji+Maharaj&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Spirituality & Devotional,9,Sri Sri Ravi Shankar,https://www.youtube.com/results?search_query=Sri+Sri+Ravi+Shankar&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Spirituality & Devotional,10,Art of Living,https://www.youtube.com/results?search_query=Art+of+Living&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Spirituality & Devotional,11,Swami Mukundananda,https://www.youtube.com/results?search_query=Swami+Mukundananda&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Spirituality & Devotional,12,Acharya Prashant,https://www.youtube.com/results?search_query=Acharya+Prashant&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Spirituality & Devotional,13,Sant Rampal Ji Maharaj,https://www.youtube.com/results?search_query=Sant+Rampal+Ji+Maharaj&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Spirituality & Devotional,14,Isha Foundation,https://www.youtube.com/results?search_query=Isha+Foundation&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Spirituality & Devotional,15,T-Series Bhakti Sagar,https://www.youtube.com/results?search_query=T-Series+Bhakti+Sagar&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Spirituality & Devotional,16,Shemaroo Bhakti,https://www.youtube.com/results?search_query=Shemaroo+Bhakti&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Spirituality & Devotional,17,Saregama Bhakti,https://www.youtube.com/results?search_query=Saregama+Bhakti&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Spirituality & Devotional,18,Anup Jalota,https://www.youtube.com/results?search_query=Anup+Jalota&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Spirituality & Devotional,19,Osho International,https://www.youtube.com/results?search_query=Osho+International&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Spirituality & Devotional,20,Brahma Kumaris,https://www.youtube.com/results?search_query=Brahma+Kumaris&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Motivation & Self-Improvement,1,Sandeep Maheshwari,https://www.youtube.com/results?search_query=Sandeep+Maheshwari&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Motivation & Self-Improvement,2,Vivek Bindra,https://www.youtube.com/results?search_query=Vivek+Bindra&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Motivation & Self-Improvement,3,Ankur Warikoo,https://www.youtube.com/results?search_query=Ankur+Warikoo&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Motivation & Self-Improvement,4,Josh Talks,https://www.youtube.com/results?search_query=Josh+Talks&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Motivation & Self-Improvement,5,Sonu Sharma,https://www.youtube.com/results?search_query=Sonu+Sharma&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Motivation & Self-Improvement,6,Dr. Ujjwal Patni,https://www.youtube.com/results?search_query=Dr.+Ujjwal+Patni&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Motivation & Self-Improvement,7,Shiv Khera,https://www.youtube.com/results?search_query=Shiv+Khera&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Motivation & Self-Improvement,8,A2 Motivation,https://www.youtube.com/results?search_query=A2+Motivation&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Motivation & Self-Improvement,9,Aman Dhattarwal,https://www.youtube.com/results?search_query=Aman+Dhattarwal&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Motivation & Self-Improvement,10,Himeesh Madaan,https://www.youtube.com/results?search_query=Himeesh+Madaan&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Motivation & Self-Improvement,11,Vikas Divyakirti,https://www.youtube.com/results?search_query=Vikas+Divyakirti&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Motivation & Self-Improvement,12,Alakh Pandey,https://www.youtube.com/results?search_query=Alakh+Pandey&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Motivation & Self-Improvement,13,Mohak Mangal,https://www.youtube.com/results?search_query=Mohak+Mangal&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Motivation & Self-Improvement,14,Gaur Gopal Das,https://www.youtube.com/results?search_query=Gaur+Gopal+Das&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Motivation & Self-Improvement,15,Raj Shamani,https://www.youtube.com/results?search_query=Raj+Shamani&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Motivation & Self-Improvement,16,BeerBiceps (Ranveer Allahbadia),https://www.youtube.com/results?search_query=BeerBiceps+%28Ranveer+Allahbadia%29&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Motivation & Self-Improvement,17,Gaurav Taneja,https://www.youtube.com/results?search_query=Gaurav+Taneja&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Motivation & Self-Improvement,18,Prashant Kirad,https://www.youtube.com/results?search_query=Prashant+Kirad&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Motivation & Self-Improvement,19,Nikhil Kamath,https://www.youtube.com/results?search_query=Nikhil+Kamath&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Motivation & Self-Improvement,20,Siddhartha Ahluwalia,https://www.youtube.com/results?search_query=Siddhartha+Ahluwalia&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,"Movies, TV & Anime",1,Film Companion,https://www.youtube.com/results?search_query=Film+Companion&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,"Movies, TV & Anime",2,Pinkvilla,https://www.youtube.com/results?search_query=Pinkvilla&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,"Movies, TV & Anime",3,Bollywood Hungama,https://www.youtube.com/results?search_query=Bollywood+Hungama&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,"Movies, TV & Anime",4,Filmfare,https://www.youtube.com/results?search_query=Filmfare&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,"Movies, TV & Anime",5,SpotboyE,https://www.youtube.com/results?search_query=SpotboyE&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,"Movies, TV & Anime",6,Zoom Entertainment,https://www.youtube.com/results?search_query=Zoom+Entertainment&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,"Movies, TV & Anime",7,Bollywood Life,https://www.youtube.com/results?search_query=Bollywood+Life&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,"Movies, TV & Anime",8,Behindwoods TV,https://www.youtube.com/results?search_query=Behindwoods+TV&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,"Movies, TV & Anime",9,Galatta Media,https://www.youtube.com/results?search_query=Galatta+Media&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,"Movies, TV & Anime",10,Cinema Vikatan,https://www.youtube.com/results?search_query=Cinema+Vikatan&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,"Movies, TV & Anime",11,Baradwaj Rangan,https://www.youtube.com/results?search_query=Baradwaj+Rangan&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,"Movies, TV & Anime",12,Sucharita Tyagi,https://www.youtube.com/results?search_query=Sucharita+Tyagi&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,"Movies, TV & Anime",13,Anupama Chopra,https://www.youtube.com/results?search_query=Anupama+Chopra&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,"Movies, TV & Anime",14,Rajeev Masand,https://www.youtube.com/results?search_query=Rajeev+Masand&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,"Movies, TV & Anime",15,Faridoon Shahryar,https://www.youtube.com/results?search_query=Faridoon+Shahryar&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,"Movies, TV & Anime",16,Kaushik LM,https://www.youtube.com/results?search_query=Kaushik+LM&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,"Movies, TV & Anime",17,Sreedhar Pillai,https://www.youtube.com/results?search_query=Sreedhar+Pillai&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,"Movies, TV & Anime",18,Netflix India,https://www.youtube.com/results?search_query=Netflix+India&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,"Movies, TV & Anime",19,Prime Video India,https://www.youtube.com/results?search_query=Prime+Video+India&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,"Movies, TV & Anime",20,Crunchyroll India,https://www.youtube.com/results?search_query=Crunchyroll+India&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,Pets & Animals,1,"Animal Aid Unlimited, India",https://www.youtube.com/results?search_query=Animal+Aid+Unlimited%2C+India&sp=EgIQAg%253D%253D,"Curated from creator directories; small/fragmented niche, fewer than 20 reliable names"
+IN,Pets & Animals,2,The Sahitya,https://www.youtube.com/results?search_query=The+Sahitya&sp=EgIQAg%253D%253D,"Curated from creator directories; small/fragmented niche, fewer than 20 reliable names"
+IN,Pets & Animals,3,Rahul Pets,https://www.youtube.com/results?search_query=Rahul+Pets&sp=EgIQAg%253D%253D,"Curated from creator directories; small/fragmented niche, fewer than 20 reliable names"
+IN,Pets & Animals,4,Vet Visit (Dr. Hansika Singh),https://www.youtube.com/results?search_query=Vet+Visit+%28Dr.+Hansika+Singh%29&sp=EgIQAg%253D%253D,"Curated from creator directories; small/fragmented niche, fewer than 20 reliable names"
+IN,Pets & Animals,5,Pondicherry Pet Lovers,https://www.youtube.com/results?search_query=Pondicherry+Pet+Lovers&sp=EgIQAg%253D%253D,"Curated from creator directories; small/fragmented niche, fewer than 20 reliable names"
+IN,Pets & Animals,6,Pro Pet,https://www.youtube.com/results?search_query=Pro+Pet&sp=EgIQAg%253D%253D,"Curated from creator directories; small/fragmented niche, fewer than 20 reliable names"
+IN,Pets & Animals,7,Animal Planet India,https://www.youtube.com/results?search_query=Animal+Planet+India&sp=EgIQAg%253D%253D,"Curated from creator directories; small/fragmented niche, fewer than 20 reliable names"
+IN,Pets & Animals,8,Just Chill My Dog,https://www.youtube.com/results?search_query=Just+Chill+My+Dog&sp=EgIQAg%253D%253D,"Curated from creator directories; small/fragmented niche, fewer than 20 reliable names"
+IN,Pets & Animals,9,Neetu Bisht,https://www.youtube.com/results?search_query=Neetu+Bisht&sp=EgIQAg%253D%253D,"Curated from creator directories; small/fragmented niche, fewer than 20 reliable names"
+IN,Pets & Animals,10,Mekup Art,https://www.youtube.com/results?search_query=Mekup+Art&sp=EgIQAg%253D%253D,"Curated from creator directories; small/fragmented niche, fewer than 20 reliable names"
+IN,Pets & Animals,11,Wildlife Adventure In Hindi,https://www.youtube.com/results?search_query=Wildlife+Adventure+In+Hindi&sp=EgIQAg%253D%253D,"Curated from creator directories; small/fragmented niche, fewer than 20 reliable names"
+IN,Pets & Animals,12,The BN Brothers,https://www.youtube.com/results?search_query=The+BN+Brothers&sp=EgIQAg%253D%253D,"Curated from creator directories; small/fragmented niche, fewer than 20 reliable names"
+IN,Pets & Animals,13,Wildlife SOS,https://www.youtube.com/results?search_query=Wildlife+SOS&sp=EgIQAg%253D%253D,"Curated from creator directories; small/fragmented niche, fewer than 20 reliable names"
+IN,"DIY, Crafts & Home",1,Sonali's Creations,https://www.youtube.com/results?search_query=Sonali%27s+Creations&sp=EgIQAg%253D%253D,"Curated from creator directories; small/fragmented niche, fewer than 20 reliable names"
+IN,"DIY, Crafts & Home",2,Aloha Crafts,https://www.youtube.com/results?search_query=Aloha+Crafts&sp=EgIQAg%253D%253D,"Curated from creator directories; small/fragmented niche, fewer than 20 reliable names"
+IN,"DIY, Crafts & Home",3,Home-tastic by Rizwana,https://www.youtube.com/results?search_query=Home-tastic+by+Rizwana&sp=EgIQAg%253D%253D,"Curated from creator directories; small/fragmented niche, fewer than 20 reliable names"
+IN,"DIY, Crafts & Home",4,Sharmi's Creation,https://www.youtube.com/results?search_query=Sharmi%27s+Creation&sp=EgIQAg%253D%253D,"Curated from creator directories; small/fragmented niche, fewer than 20 reliable names"
+IN,"DIY, Crafts & Home",5,Craft Box IN,https://www.youtube.com/results?search_query=Craft+Box+IN&sp=EgIQAg%253D%253D,"Curated from creator directories; small/fragmented niche, fewer than 20 reliable names"
+IN,"DIY, Crafts & Home",6,Twin Tag - Ayesha Firoz,https://www.youtube.com/results?search_query=Twin+Tag+-+Ayesha+Firoz&sp=EgIQAg%253D%253D,"Curated from creator directories; small/fragmented niche, fewer than 20 reliable names"
+IN,"DIY, Crafts & Home",7,Homemade DIY Crafts,https://www.youtube.com/results?search_query=Homemade+DIY+Crafts&sp=EgIQAg%253D%253D,"Curated from creator directories; small/fragmented niche, fewer than 20 reliable names"
+IN,"DIY, Crafts & Home",8,Indian Crafts,https://www.youtube.com/results?search_query=Indian+Crafts&sp=EgIQAg%253D%253D,"Curated from creator directories; small/fragmented niche, fewer than 20 reliable names"
+IN,"DIY, Crafts & Home",9,Easy Art n Craft,https://www.youtube.com/results?search_query=Easy+Art+n+Craft&sp=EgIQAg%253D%253D,"Curated from creator directories; small/fragmented niche, fewer than 20 reliable names"
+IN,"DIY, Crafts & Home",10,Decorate with Manas,https://www.youtube.com/results?search_query=Decorate+with+Manas&sp=EgIQAg%253D%253D,"Curated from creator directories; small/fragmented niche, fewer than 20 reliable names"
+IN,"DIY, Crafts & Home",11,House Technology,https://www.youtube.com/results?search_query=House+Technology&sp=EgIQAg%253D%253D,"Curated from creator directories; small/fragmented niche, fewer than 20 reliable names"
+IN,Reactions & Commentary,1,Slayy Point,https://www.youtube.com/results?search_query=Slayy+Point&sp=EgIQAg%253D%253D,"Curated from creator directories; small/fragmented niche, fewer than 20 reliable names"
+IN,Reactions & Commentary,2,CarryMinati,https://www.youtube.com/results?search_query=CarryMinati&sp=EgIQAg%253D%253D,"Curated from creator directories; small/fragmented niche, fewer than 20 reliable names"
+IN,Reactions & Commentary,3,Lakshay Chaudhary,https://www.youtube.com/results?search_query=Lakshay+Chaudhary&sp=EgIQAg%253D%253D,"Curated from creator directories; small/fragmented niche, fewer than 20 reliable names"
+IN,Reactions & Commentary,4,Triggered Insaan,https://www.youtube.com/results?search_query=Triggered+Insaan&sp=EgIQAg%253D%253D,"Curated from creator directories; small/fragmented niche, fewer than 20 reliable names"
+IN,Reactions & Commentary,5,Elvish Yadav,https://www.youtube.com/results?search_query=Elvish+Yadav&sp=EgIQAg%253D%253D,"Curated from creator directories; small/fragmented niche, fewer than 20 reliable names"
+IN,Reactions & Commentary,6,Thugesh,https://www.youtube.com/results?search_query=Thugesh&sp=EgIQAg%253D%253D,"Curated from creator directories; small/fragmented niche, fewer than 20 reliable names"
+IN,Reactions & Commentary,7,Mohak Mangal,https://www.youtube.com/results?search_query=Mohak+Mangal&sp=EgIQAg%253D%253D,"Curated from creator directories; small/fragmented niche, fewer than 20 reliable names"
+IN,Reactions & Commentary,8,Dhruv Rathee,https://www.youtube.com/results?search_query=Dhruv+Rathee&sp=EgIQAg%253D%253D,"Curated from creator directories; small/fragmented niche, fewer than 20 reliable names"
+IN,Reactions & Commentary,9,Nitish Rajput,https://www.youtube.com/results?search_query=Nitish+Rajput&sp=EgIQAg%253D%253D,"Curated from creator directories; small/fragmented niche, fewer than 20 reliable names"
+IN,Reactions & Commentary,10,Tanmay Bhat,https://www.youtube.com/results?search_query=Tanmay+Bhat&sp=EgIQAg%253D%253D,"Curated from creator directories; small/fragmented niche, fewer than 20 reliable names"
+IN,Reactions & Commentary,11,Samay Raina,https://www.youtube.com/results?search_query=Samay+Raina&sp=EgIQAg%253D%253D,"Curated from creator directories; small/fragmented niche, fewer than 20 reliable names"
+IN,Reactions & Commentary,12,Aevy TV,https://www.youtube.com/results?search_query=Aevy+TV&sp=EgIQAg%253D%253D,"Curated from creator directories; small/fragmented niche, fewer than 20 reliable names"
+IN,Reactions & Commentary,13,Kunal Kamra,https://www.youtube.com/results?search_query=Kunal+Kamra&sp=EgIQAg%253D%253D,"Curated from creator directories; small/fragmented niche, fewer than 20 reliable names"
+IN,Reactions & Commentary,14,Mythpat,https://www.youtube.com/results?search_query=Mythpat&sp=EgIQAg%253D%253D,"Curated from creator directories; small/fragmented niche, fewer than 20 reliable names"
+INTL,Education & Learning,1,Khan Academy,https://www.youtube.com/results?search_query=Khan+Academy&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Education & Learning,2,CrashCourse,https://www.youtube.com/results?search_query=CrashCourse&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Education & Learning,3,TED-Ed,https://www.youtube.com/results?search_query=TED-Ed&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Education & Learning,4,TED,https://www.youtube.com/results?search_query=TED&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Education & Learning,5,freeCodeCamp.org,https://www.youtube.com/results?search_query=freeCodeCamp.org&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Education & Learning,6,The Organic Chemistry Tutor,https://www.youtube.com/results?search_query=The+Organic+Chemistry+Tutor&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Education & Learning,7,Professor Leonard,https://www.youtube.com/results?search_query=Professor+Leonard&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Education & Learning,8,Numberphile,https://www.youtube.com/results?search_query=Numberphile&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Education & Learning,9,Traversy Media,https://www.youtube.com/results?search_query=Traversy+Media&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Education & Learning,10,Programming with Mosh,https://www.youtube.com/results?search_query=Programming+with+Mosh&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Education & Learning,11,English with Lucy,https://www.youtube.com/results?search_query=English+with+Lucy&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Education & Learning,12,Rachel's English,https://www.youtube.com/results?search_query=Rachel%27s+English&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Education & Learning,13,MIT OpenCourseWare,https://www.youtube.com/results?search_query=MIT+OpenCourseWare&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Education & Learning,14,Corey Schafer,https://www.youtube.com/results?search_query=Corey+Schafer&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Education & Learning,15,Computerphile,https://www.youtube.com/results?search_query=Computerphile&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,News & Politics,1,BBC News,https://www.youtube.com/results?search_query=BBC+News&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order; mix of outlets and independent creators
+INTL,News & Politics,2,CNN,https://www.youtube.com/results?search_query=CNN&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order; mix of outlets and independent creators
+INTL,News & Politics,3,Fox News,https://www.youtube.com/results?search_query=Fox+News&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order; mix of outlets and independent creators
+INTL,News & Politics,4,Sky News,https://www.youtube.com/results?search_query=Sky+News&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order; mix of outlets and independent creators
+INTL,News & Politics,5,Al Jazeera English,https://www.youtube.com/results?search_query=Al+Jazeera+English&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order; mix of outlets and independent creators
+INTL,News & Politics,6,DW News,https://www.youtube.com/results?search_query=DW+News&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order; mix of outlets and independent creators
+INTL,News & Politics,7,WION,https://www.youtube.com/results?search_query=WION&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order; mix of outlets and independent creators
+INTL,News & Politics,8,Vox,https://www.youtube.com/results?search_query=Vox&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order; mix of outlets and independent creators
+INTL,News & Politics,9,Johnny Harris,https://www.youtube.com/results?search_query=Johnny+Harris&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order; mix of outlets and independent creators
+INTL,News & Politics,10,Philip DeFranco,https://www.youtube.com/results?search_query=Philip+DeFranco&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order; mix of outlets and independent creators
+INTL,News & Politics,11,Piers Morgan Uncensored,https://www.youtube.com/results?search_query=Piers+Morgan+Uncensored&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order; mix of outlets and independent creators
+INTL,News & Politics,12,The Young Turks,https://www.youtube.com/results?search_query=The+Young+Turks&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order; mix of outlets and independent creators
+INTL,News & Politics,13,Breaking Points,https://www.youtube.com/results?search_query=Breaking+Points&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order; mix of outlets and independent creators
+INTL,News & Politics,14,Ben Shapiro,https://www.youtube.com/results?search_query=Ben+Shapiro&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order; mix of outlets and independent creators
+INTL,News & Politics,15,Tucker Carlson,https://www.youtube.com/results?search_query=Tucker+Carlson&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order; mix of outlets and independent creators
+INTL,Kids & Family,1,Cocomelon,https://www.youtube.com/results?search_query=Cocomelon&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Kids & Family,2,Kids Diana Show,https://www.youtube.com/results?search_query=Kids+Diana+Show&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Kids & Family,3,Like Nastya,https://www.youtube.com/results?search_query=Like+Nastya&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Kids & Family,4,Vlad and Niki,https://www.youtube.com/results?search_query=Vlad+and+Niki&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Kids & Family,5,Pinkfong Baby Shark,https://www.youtube.com/results?search_query=Pinkfong+Baby+Shark&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Kids & Family,6,Ryan's World,https://www.youtube.com/results?search_query=Ryan%27s+World&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Kids & Family,7,Blippi,https://www.youtube.com/results?search_query=Blippi&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Kids & Family,8,Ms Rachel,https://www.youtube.com/results?search_query=Ms+Rachel&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Kids & Family,9,Bluey - Official Channel,https://www.youtube.com/results?search_query=Bluey+-+Official+Channel&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Kids & Family,10,BabyBus,https://www.youtube.com/results?search_query=BabyBus&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Kids & Family,11,Little Baby Bum,https://www.youtube.com/results?search_query=Little+Baby+Bum&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Kids & Family,12,Super Simple Songs,https://www.youtube.com/results?search_query=Super+Simple+Songs&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Kids & Family,13,Bebefinn,https://www.youtube.com/results?search_query=Bebefinn&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Kids & Family,14,Peppa Pig,https://www.youtube.com/results?search_query=Peppa+Pig&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Kids & Family,15,Gracie's Corner,https://www.youtube.com/results?search_query=Gracie%27s+Corner&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Beauty & Makeup,1,NikkieTutorials,https://www.youtube.com/results?search_query=NikkieTutorials&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Beauty & Makeup,2,James Charles,https://www.youtube.com/results?search_query=James+Charles&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Beauty & Makeup,3,Jeffree Star,https://www.youtube.com/results?search_query=Jeffree+Star&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Beauty & Makeup,4,Huda Beauty,https://www.youtube.com/results?search_query=Huda+Beauty&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Beauty & Makeup,5,Tati,https://www.youtube.com/results?search_query=Tati&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Beauty & Makeup,6,Jackie Aina,https://www.youtube.com/results?search_query=Jackie+Aina&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Beauty & Makeup,7,Hyram,https://www.youtube.com/results?search_query=Hyram&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Beauty & Makeup,8,Mikayla Nogueira,https://www.youtube.com/results?search_query=Mikayla+Nogueira&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Beauty & Makeup,9,Manny MUA,https://www.youtube.com/results?search_query=Manny+MUA&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Beauty & Makeup,10,Lisa Eldridge,https://www.youtube.com/results?search_query=Lisa+Eldridge&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Beauty & Makeup,11,Wayne Goss,https://www.youtube.com/results?search_query=Wayne+Goss&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Beauty & Makeup,12,Jaclyn Hill,https://www.youtube.com/results?search_query=Jaclyn+Hill&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Beauty & Makeup,13,Carli Bybel,https://www.youtube.com/results?search_query=Carli+Bybel&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Beauty & Makeup,14,Desi Perkins,https://www.youtube.com/results?search_query=Desi+Perkins&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Beauty & Makeup,15,Samantha Ravndahl,https://www.youtube.com/results?search_query=Samantha+Ravndahl&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Auto & Bikes,1,Doug DeMuro,https://www.youtube.com/results?search_query=Doug+DeMuro&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Auto & Bikes,2,Donut Media,https://www.youtube.com/results?search_query=Donut+Media&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Auto & Bikes,3,carwow,https://www.youtube.com/results?search_query=carwow&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Auto & Bikes,4,Jay Leno's Garage,https://www.youtube.com/results?search_query=Jay+Leno%27s+Garage&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Auto & Bikes,5,Savagegeese,https://www.youtube.com/results?search_query=Savagegeese&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Auto & Bikes,6,Throttle House,https://www.youtube.com/results?search_query=Throttle+House&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Auto & Bikes,7,TheStradman,https://www.youtube.com/results?search_query=TheStradman&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Auto & Bikes,8,Top Gear,https://www.youtube.com/results?search_query=Top+Gear&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Auto & Bikes,9,The Grand Tour,https://www.youtube.com/results?search_query=The+Grand+Tour&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Auto & Bikes,10,Engineering Explained,https://www.youtube.com/results?search_query=Engineering+Explained&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Auto & Bikes,11,Scotty Kilmer,https://www.youtube.com/results?search_query=Scotty+Kilmer&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Auto & Bikes,12,Regular Car Reviews,https://www.youtube.com/results?search_query=Regular+Car+Reviews&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Auto & Bikes,13,Hoonigan,https://www.youtube.com/results?search_query=Hoonigan&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Auto & Bikes,14,Mighty Car Mods,https://www.youtube.com/results?search_query=Mighty+Car+Mods&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Auto & Bikes,15,ChrisFix,https://www.youtube.com/results?search_query=ChrisFix&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Spirituality & Devotional,1,Joel Osteen,https://www.youtube.com/results?search_query=Joel+Osteen&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Spirituality & Devotional,2,Joyce Meyer Ministries,https://www.youtube.com/results?search_query=Joyce+Meyer+Ministries&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Spirituality & Devotional,3,TD Jakes,https://www.youtube.com/results?search_query=TD+Jakes&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Spirituality & Devotional,4,Hillsong Worship,https://www.youtube.com/results?search_query=Hillsong+Worship&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Spirituality & Devotional,5,Elevation Worship,https://www.youtube.com/results?search_query=Elevation+Worship&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Spirituality & Devotional,6,Bethel Music,https://www.youtube.com/results?search_query=Bethel+Music&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Spirituality & Devotional,7,The Bible Project,https://www.youtube.com/results?search_query=The+Bible+Project&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Spirituality & Devotional,8,Vatican News,https://www.youtube.com/results?search_query=Vatican+News&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Spirituality & Devotional,9,Mufti Menk,https://www.youtube.com/results?search_query=Mufti+Menk&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Spirituality & Devotional,10,Nouman Ali Khan,https://www.youtube.com/results?search_query=Nouman+Ali+Khan&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Spirituality & Devotional,11,Eckhart Tolle,https://www.youtube.com/results?search_query=Eckhart+Tolle&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Spirituality & Devotional,12,Deepak Chopra,https://www.youtube.com/results?search_query=Deepak+Chopra&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Spirituality & Devotional,13,Mooji,https://www.youtube.com/results?search_query=Mooji&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Spirituality & Devotional,14,Louie Giglio,https://www.youtube.com/results?search_query=Louie+Giglio&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Spirituality & Devotional,15,Tara Brach,https://www.youtube.com/results?search_query=Tara+Brach&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Motivation & Self-Improvement,1,Jay Shetty,https://www.youtube.com/results?search_query=Jay+Shetty&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Motivation & Self-Improvement,2,Mel Robbins,https://www.youtube.com/results?search_query=Mel+Robbins&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Motivation & Self-Improvement,3,Tony Robbins,https://www.youtube.com/results?search_query=Tony+Robbins&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Motivation & Self-Improvement,4,Gary Vaynerchuk,https://www.youtube.com/results?search_query=Gary+Vaynerchuk&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Motivation & Self-Improvement,5,Simon Sinek,https://www.youtube.com/results?search_query=Simon+Sinek&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Motivation & Self-Improvement,6,Les Brown,https://www.youtube.com/results?search_query=Les+Brown&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Motivation & Self-Improvement,7,Eric Thomas,https://www.youtube.com/results?search_query=Eric+Thomas&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Motivation & Self-Improvement,8,Lewis Howes,https://www.youtube.com/results?search_query=Lewis+Howes&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Motivation & Self-Improvement,9,Brendon Burchard,https://www.youtube.com/results?search_query=Brendon+Burchard&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Motivation & Self-Improvement,10,Chris Williamson (Modern Wisdom),https://www.youtube.com/results?search_query=Chris+Williamson+%28Modern+Wisdom%29&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Motivation & Self-Improvement,11,Jocko Willink,https://www.youtube.com/results?search_query=Jocko+Willink&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Motivation & Self-Improvement,12,Jordan B Peterson,https://www.youtube.com/results?search_query=Jordan+B+Peterson&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Motivation & Self-Improvement,13,Ali Abdaal,https://www.youtube.com/results?search_query=Ali+Abdaal&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Motivation & Self-Improvement,14,Matt D'Avella,https://www.youtube.com/results?search_query=Matt+D%27Avella&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Motivation & Self-Improvement,15,Mulligan Brothers,https://www.youtube.com/results?search_query=Mulligan+Brothers&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,"Movies, TV & Anime",1,IGN,https://www.youtube.com/results?search_query=IGN&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,"Movies, TV & Anime",2,Screen Rant,https://www.youtube.com/results?search_query=Screen+Rant&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,"Movies, TV & Anime",3,Collider,https://www.youtube.com/results?search_query=Collider&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,"Movies, TV & Anime",4,Movieclips,https://www.youtube.com/results?search_query=Movieclips&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,"Movies, TV & Anime",5,Rotten Tomatoes,https://www.youtube.com/results?search_query=Rotten+Tomatoes&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,"Movies, TV & Anime",6,CinemaSins,https://www.youtube.com/results?search_query=CinemaSins&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,"Movies, TV & Anime",7,Chris Stuckmann,https://www.youtube.com/results?search_query=Chris+Stuckmann&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,"Movies, TV & Anime",8,Jeremy Jahns,https://www.youtube.com/results?search_query=Jeremy+Jahns&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,"Movies, TV & Anime",9,The Critical Drinker,https://www.youtube.com/results?search_query=The+Critical+Drinker&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,"Movies, TV & Anime",10,Netflix,https://www.youtube.com/results?search_query=Netflix&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,"Movies, TV & Anime",11,Crunchyroll,https://www.youtube.com/results?search_query=Crunchyroll&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,"Movies, TV & Anime",12,Mother's Basement,https://www.youtube.com/results?search_query=Mother%27s+Basement&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,"Movies, TV & Anime",13,Nerdstalgic,https://www.youtube.com/results?search_query=Nerdstalgic&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,"Movies, TV & Anime",14,Marvel Entertainment,https://www.youtube.com/results?search_query=Marvel+Entertainment&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,"Movies, TV & Anime",15,Warner Bros. Pictures,https://www.youtube.com/results?search_query=Warner+Bros.+Pictures&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Pets & Animals,1,That Little Puff,https://www.youtube.com/results?search_query=That+Little+Puff&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Pets & Animals,2,ViralHog,https://www.youtube.com/results?search_query=ViralHog&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Pets & Animals,3,Brave Wilderness,https://www.youtube.com/results?search_query=Brave+Wilderness&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Pets & Animals,4,Animal HT,https://www.youtube.com/results?search_query=Animal+HT&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Pets & Animals,5,The Dodo,https://www.youtube.com/results?search_query=The+Dodo&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Pets & Animals,6,Boram Tube PRT,https://www.youtube.com/results?search_query=Boram+Tube+PRT&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Pets & Animals,7,AntsCanada,https://www.youtube.com/results?search_query=AntsCanada&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Pets & Animals,8,Alshad Ahmad,https://www.youtube.com/results?search_query=Alshad+Ahmad&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Pets & Animals,9,Hammy and Olivia,https://www.youtube.com/results?search_query=Hammy+and+Olivia&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Pets & Animals,10,Viros,https://www.youtube.com/results?search_query=Viros&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Pets & Animals,11,Nico the Pomeranian,https://www.youtube.com/results?search_query=Nico+the+Pomeranian&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Pets & Animals,12,Oscar's Funny World,https://www.youtube.com/results?search_query=Oscar%27s+Funny+World&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Pets & Animals,13,Zak George's Dog Training Revolution,https://www.youtube.com/results?search_query=Zak+George%27s+Dog+Training+Revolution&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Pets & Animals,14,Cesar Millan,https://www.youtube.com/results?search_query=Cesar+Millan&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Pets & Animals,15,Jackson Galaxy,https://www.youtube.com/results?search_query=Jackson+Galaxy&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,"DIY, Crafts & Home",1,5-Minute Crafts,https://www.youtube.com/results?search_query=5-Minute+Crafts&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,"DIY, Crafts & Home",2,Troom Troom,https://www.youtube.com/results?search_query=Troom+Troom&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,"DIY, Crafts & Home",3,Primitive Technology,https://www.youtube.com/results?search_query=Primitive+Technology&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,"DIY, Crafts & Home",4,Colin Furze,https://www.youtube.com/results?search_query=Colin+Furze&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,"DIY, Crafts & Home",5,Crazy Russian Hacker,https://www.youtube.com/results?search_query=Crazy+Russian+Hacker&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,"DIY, Crafts & Home",6,Bob Vila,https://www.youtube.com/results?search_query=Bob+Vila&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,"DIY, Crafts & Home",7,This Old House,https://www.youtube.com/results?search_query=This+Old+House&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,"DIY, Crafts & Home",8,April Wilkerson,https://www.youtube.com/results?search_query=April+Wilkerson&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,"DIY, Crafts & Home",9,I Like To Make Stuff,https://www.youtube.com/results?search_query=I+Like+To+Make+Stuff&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,"DIY, Crafts & Home",10,Laura Kampf,https://www.youtube.com/results?search_query=Laura+Kampf&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,"DIY, Crafts & Home",11,Matthias Wandel,https://www.youtube.com/results?search_query=Matthias+Wandel&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,"DIY, Crafts & Home",12,Steve Ramsey,https://www.youtube.com/results?search_query=Steve+Ramsey&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,"DIY, Crafts & Home",13,Home RenoVision DIY,https://www.youtube.com/results?search_query=Home+RenoVision+DIY&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,"DIY, Crafts & Home",14,Tested,https://www.youtube.com/results?search_query=Tested&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,"DIY, Crafts & Home",15,Make:,https://www.youtube.com/results?search_query=Make%3A&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Reactions & Commentary,1,Kurtis Conner,https://www.youtube.com/results?search_query=Kurtis+Conner&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Reactions & Commentary,2,Danny Gonzalez,https://www.youtube.com/results?search_query=Danny+Gonzalez&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Reactions & Commentary,3,Drew Gooden,https://www.youtube.com/results?search_query=Drew+Gooden&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Reactions & Commentary,4,h3h3Productions,https://www.youtube.com/results?search_query=h3h3Productions&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Reactions & Commentary,5,Philip DeFranco,https://www.youtube.com/results?search_query=Philip+DeFranco&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Reactions & Commentary,6,penguinz0,https://www.youtube.com/results?search_query=penguinz0&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Reactions & Commentary,7,Jacksfilms,https://www.youtube.com/results?search_query=Jacksfilms&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Reactions & Commentary,8,REACT (Fine Brothers),https://www.youtube.com/results?search_query=REACT+%28Fine+Brothers%29&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Reactions & Commentary,9,Ludwig,https://www.youtube.com/results?search_query=Ludwig&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Reactions & Commentary,10,jschlatt,https://www.youtube.com/results?search_query=jschlatt&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Reactions & Commentary,11,hbomberguy,https://www.youtube.com/results?search_query=hbomberguy&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Reactions & Commentary,12,ContraPoints,https://www.youtube.com/results?search_query=ContraPoints&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Reactions & Commentary,13,Nerd City,https://www.youtube.com/results?search_query=Nerd+City&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Reactions & Commentary,14,Shane Dawson,https://www.youtube.com/results?search_query=Shane+Dawson&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+INTL,Reactions & Commentary,15,Nerdwriter1,https://www.youtube.com/results?search_query=Nerdwriter1&sp=EgIQAg%253D%253D,Curated by overall reach; approximate order
+IN,New & Budding Creators,1,Shreemani Tripathi,https://www.youtube.com/results?search_query=Shreemani+Tripathi&sp=EgIQAg%253D%253D,"YouTube India 2026 Top Creators (subs gained in India), order kept"
+IN,New & Budding Creators,2,Loveneet Valecha,https://www.youtube.com/results?search_query=Loveneet+Valecha&sp=EgIQAg%253D%253D,YouTube India 2026 Top Creators
+IN,New & Budding Creators,3,Tech Master,https://www.youtube.com/results?search_query=Tech+Master&sp=EgIQAg%253D%253D,YouTube India 2026 Top Creators
+IN,New & Budding Creators,4,The Roamer Amit,https://www.youtube.com/results?search_query=The+Roamer+Amit&sp=EgIQAg%253D%253D,YouTube India 2026 Top Creators
+IN,New & Budding Creators,5,Keshav Shashi Vlogs,https://www.youtube.com/results?search_query=Keshav+Shashi+Vlogs&sp=EgIQAg%253D%253D,YouTube India 2026 Top Creators
+IN,New & Budding Creators,6,Kishore Mondal Official,https://www.youtube.com/results?search_query=Kishore+Mondal+Official&sp=EgIQAg%253D%253D,YouTube India 2026 Top Creators
+IN,New & Budding Creators,7,Aaryan Kelvin,https://www.youtube.com/results?search_query=Aaryan+Kelvin&sp=EgIQAg%253D%253D,YouTube India 2026 Top Creators
+IN,New & Budding Creators,8,Box Of Vengeance,https://www.youtube.com/results?search_query=Box+Of+Vengeance&sp=EgIQAg%253D%253D,YouTube India 2026 Top Creators
+IN,New & Budding Creators,9,Harsh Pushptode,https://www.youtube.com/results?search_query=Harsh+Pushptode&sp=EgIQAg%253D%253D,YouTube India 2026 Top Creators
+IN,New & Budding Creators,10,Abhinav Bisht,https://www.youtube.com/results?search_query=Abhinav+Bisht&sp=EgIQAg%253D%253D,"Creator A-List 2026 (Hollywood Reporter India); breakout, mainly Instagram"
+IN,New & Budding Creators,11,Pujarini Pradhan,https://www.youtube.com/results?search_query=Pujarini+Pradhan&sp=EgIQAg%253D%253D,Creator A-List 2026 (Hollywood Reporter India)
+IN,New & Budding Creators,12,Suthershun Asokan,https://www.youtube.com/results?search_query=Suthershun+Asokan&sp=EgIQAg%253D%253D,Creator A-List 2026 (Hollywood Reporter India)
+IN,New & Budding Creators,13,Pawan Sahu,https://www.youtube.com/results?search_query=Pawan+Sahu&sp=EgIQAg%253D%253D,YouTube India 2023 breakout list
+IN,New & Budding Creators,14,Neetu Bisht,https://www.youtube.com/results?search_query=Neetu+Bisht&sp=EgIQAg%253D%253D,YouTube India 2023 breakout list
+INTL,New & Budding Creators,1,LouisAyy,https://www.youtube.com/results?search_query=LouisAyy&sp=EgIQAg%253D%253D,"YouTube US 2026 Top Creators (subs gained in US), order kept"
+INTL,New & Budding Creators,2,His Story,https://www.youtube.com/results?search_query=His+Story&sp=EgIQAg%253D%253D,YouTube US 2026 Top Creators
+INTL,New & Budding Creators,3,Serena Neel,https://www.youtube.com/results?search_query=Serena+Neel&sp=EgIQAg%253D%253D,YouTube US 2026 Top Creators
+INTL,New & Budding Creators,4,Cam2r,https://www.youtube.com/results?search_query=Cam2r&sp=EgIQAg%253D%253D,YouTube US 2026 Top Creators
+INTL,New & Budding Creators,5,Cadel and Mia,https://www.youtube.com/results?search_query=Cadel+and+Mia&sp=EgIQAg%253D%253D,YouTube US 2026 Top Creators
+INTL,New & Budding Creators,6,yoangelolo,https://www.youtube.com/results?search_query=yoangelolo&sp=EgIQAg%253D%253D,YouTube US 2026 Top Creators
+INTL,New & Budding Creators,7,Tyler Vitelli,https://www.youtube.com/results?search_query=Tyler+Vitelli&sp=EgIQAg%253D%253D,YouTube US 2026 Top Creators
+INTL,New & Budding Creators,8,Kane Parsons (Kane Pixels),https://www.youtube.com/results?search_query=Kane+Parsons+%28Kane+Pixels%29&sp=EgIQAg%253D%253D,"Creator-led film breakout 2026 (The Backrooms, A24)"
+INTL,New & Budding Creators,9,Glitch Productions,https://www.youtube.com/results?search_query=Glitch+Productions&sp=EgIQAg%253D%253D,Creator-led film breakout 2026
+INTL,New & Budding Creators,10,Curry Barker,https://www.youtube.com/results?search_query=Curry+Barker&sp=EgIQAg%253D%253D,Forbes 30 Under 30 Class of 2027 creator
+INTL,New & Budding Creators,11,GYM JONG KOOK,https://www.youtube.com/results?search_query=GYM+JONG+KOOK&sp=EgIQAg%253D%253D,YouTube Singapore 2026 #1 breakout creator (subs grew 3x+)
+INTL,New & Budding Creators,12,Stacked Homes,https://www.youtube.com/results?search_query=Stacked+Homes&sp=EgIQAg%253D%253D,YouTube Singapore 2026 breakout creator
+INTL,New & Budding Creators,13,Kelvin Learns Investing,https://www.youtube.com/results?search_query=Kelvin+Learns+Investing&sp=EgIQAg%253D%253D,YouTube Singapore 2026 breakout creator
+INTL,New & Budding Creators,14,Zack D. Films,https://www.youtube.com/results?search_query=Zack+D.+Films&sp=EgIQAg%253D%253D,YouTube US Top Creators 2025

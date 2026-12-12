@@ -20,6 +20,18 @@ CATEGORIES = [
     ("finance_business", "Finance & Business"),
     ("music", "Music"),
     ("science", "Science"),
+    ("education_learning", "Education & Learning"),
+    ("news_politics", "News & Politics"),
+    ("kids_family", "Kids & Family"),
+    ("beauty_makeup", "Beauty & Makeup"),
+    ("auto_bikes", "Auto & Bikes"),
+    ("spirituality_devotional", "Spirituality & Devotional"),
+    ("motivation_self_improvement", "Motivation & Self-Improvement"),
+    ("movies_tv_anime", "Movies, TV & Anime"),
+    ("pets_animals", "Pets & Animals"),
+    ("diy_crafts_home", "DIY, Crafts & Home"),
+    ("reactions_commentary", "Reactions & Commentary"),
+    ("new_budding_creators", "New & Budding Creators"),
 ]
 
 VALID_CATEGORY_SLUGS = {slug for slug, _ in CATEGORIES if slug != "trending"}

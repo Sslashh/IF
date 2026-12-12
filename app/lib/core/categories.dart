@@ -107,6 +107,78 @@ const List<FeedCategory> kFeedCategories = [
     accent: AppPalette.electricIndigo,
     icon: Icons.science_rounded,
   ),
+  FeedCategory(
+    slug: 'education_learning',
+    label: 'Education & Learning',
+    accent: AppPalette.electricIndigo,
+    icon: Icons.school_rounded,
+  ),
+  FeedCategory(
+    slug: 'news_politics',
+    label: 'News & Politics',
+    accent: AppPalette.electricIndigo,
+    icon: Icons.newspaper_rounded,
+  ),
+  FeedCategory(
+    slug: 'kids_family',
+    label: 'Kids & Family',
+    accent: AppPalette.electricIndigo,
+    icon: Icons.family_restroom_rounded,
+  ),
+  FeedCategory(
+    slug: 'beauty_makeup',
+    label: 'Beauty & Makeup',
+    accent: AppPalette.electricIndigo,
+    icon: Icons.face_retouching_natural_rounded,
+  ),
+  FeedCategory(
+    slug: 'auto_bikes',
+    label: 'Auto & Bikes',
+    accent: AppPalette.electricIndigo,
+    icon: Icons.directions_car_rounded,
+  ),
+  FeedCategory(
+    slug: 'spirituality_devotional',
+    label: 'Spirituality & Devotional',
+    accent: AppPalette.electricIndigo,
+    icon: Icons.self_improvement_rounded,
+  ),
+  FeedCategory(
+    slug: 'motivation_self_improvement',
+    label: 'Motivation & Self-Improvement',
+    accent: AppPalette.electricIndigo,
+    icon: Icons.bolt_rounded,
+  ),
+  FeedCategory(
+    slug: 'movies_tv_anime',
+    label: 'Movies, TV & Anime',
+    accent: AppPalette.electricIndigo,
+    icon: Icons.movie_rounded,
+  ),
+  FeedCategory(
+    slug: 'pets_animals',
+    label: 'Pets & Animals',
+    accent: AppPalette.electricIndigo,
+    icon: Icons.pets_rounded,
+  ),
+  FeedCategory(
+    slug: 'diy_crafts_home',
+    label: 'DIY, Crafts & Home',
+    accent: AppPalette.electricIndigo,
+    icon: Icons.handyman_rounded,
+  ),
+  FeedCategory(
+    slug: 'reactions_commentary',
+    label: 'Reactions & Commentary',
+    accent: AppPalette.electricIndigo,
+    icon: Icons.forum_rounded,
+  ),
+  FeedCategory(
+    slug: 'new_budding_creators',
+    label: 'New & Budding Creators',
+    accent: AppPalette.electricIndigo,
+    icon: Icons.rocket_launch_rounded,
+  ),
 ];
 
 FeedCategory categoryBySlug(String slug) {
