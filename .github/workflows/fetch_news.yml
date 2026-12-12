@@ -2,7 +2,7 @@ name: Fetch Creator News
 
 on:
   schedule:
-    - cron: '0 */3 * * *' # Every 3 hours (safe free-tier sweet spot)
+    - cron: '0 * * * *' # Every hour (public repo = unlimited GitHub Actions mins)
   workflow_dispatch:
 
 permissions:
@@ -27,7 +27,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-        run: python agent/main.py --limit-per-source 1 --max-summarize 25
+        run: python agent/main.py --limit-per-source 1 --max-summarize 20
 
       - name: Commit updated CDN JSON feeds
         run: |
