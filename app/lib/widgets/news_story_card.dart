@@ -301,7 +301,7 @@ class NewsStoryCard extends StatelessWidget {
                       Text(
                         card.title,
                         style: GoogleFonts.spaceGrotesk(
-                          fontSize: 19,
+                          fontSize: 20,
                           fontWeight: FontWeight.w700,
                           height: 1.18,
                           color: Colors.white,
@@ -313,7 +313,7 @@ class NewsStoryCard extends StatelessWidget {
                         child: Text(
                           card.summary,
                           style: GoogleFonts.plusJakartaSans(
-                            fontSize: 14.5,
+                            fontSize: 15.5,
                             fontWeight: FontWeight.w400,
                             height: 1.44,
                             color: const Color(0xFFE0E0EE),
