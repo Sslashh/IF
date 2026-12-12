@@ -5,6 +5,9 @@ on:
     - cron: '0 */3 * * *' # Every 3 hours (safe free-tier sweet spot)
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   fetch-and-publish:
     runs-on: ubuntu-latest
@@ -31,5 +34,4 @@ jobs:
           git config user.name "InfluenceFeed Bot"
           git config user.email "bot@influencefeed.local"
           git add cdn_feeds/
-          git diff --staged --quiet || git commit -m "chore: update creator news CDN feeds"
-          git push
+          git diff --staged --quiet || (git commit -m "chore: update creator news CDN feeds" && git pull --rebase && git push)
