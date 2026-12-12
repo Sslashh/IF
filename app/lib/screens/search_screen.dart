@@ -181,7 +181,7 @@ class _SearchScreenState extends State<SearchScreen> {
           children: [
             Text(
               'POPULAR SEARCHES',
-              style: GoogleFonts.sora(
+              style: GoogleFonts.outfit(
                 fontSize: 11.5,
                 fontWeight: FontWeight.w800,
                 color: Colors.white54,
@@ -222,7 +222,7 @@ class _SearchScreenState extends State<SearchScreen> {
       return Center(
         child: Text(
           'No matching creator stories found.',
-          style: GoogleFonts.sora(
+          style: GoogleFonts.outfit(
             fontSize: 16,
             color: Colors.white60,
           ),
@@ -338,7 +338,7 @@ class _SearchScreenState extends State<SearchScreen> {
                               card.title,
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
-                              style: GoogleFonts.sora(
+                              style: GoogleFonts.outfit(
                                 fontSize: 14.5,
                                 fontWeight: FontWeight.w700,
                                 color: Colors.white,
@@ -387,7 +387,7 @@ class _SearchReaderScreen extends StatelessWidget {
         elevation: 0,
         title: Text(
           'Search Results',
-          style: GoogleFonts.sora(
+          style: GoogleFonts.outfit(
             fontWeight: FontWeight.w700,
             color: Colors.white,
           ),
