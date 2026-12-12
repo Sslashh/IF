@@ -331,6 +331,7 @@ class _FeedScreenState extends State<FeedScreen> {
       if (savedIdx >= restoredItems.length - 10) {
         _loadMore();
       }
+      _prefetchNeighbors(index);
       return;
     }
 
@@ -341,6 +342,7 @@ class _FeedScreenState extends State<FeedScreen> {
 
     setState(() {
       _selectedCategoryIndex = index;
+      _items = const [];
       _currentPage = 1;
       _currentCardIndex = 0;
       _hasMore = true;
@@ -387,6 +389,7 @@ class _FeedScreenState extends State<FeedScreen> {
       });
       _precacheUpcoming(0);
       _translateVisible(0);
+      _prefetchNeighbors(index);
     } catch (e) {
       if (!mounted || _selectedCategoryIndex != index) return;
       setState(() {
@@ -432,6 +435,30 @@ class _FeedScreenState extends State<FeedScreen> {
       // Keep current items silently on pagination error
     } finally {
       _isLoadingMore = false;
+    }
+  }
+
+  void _prefetchNeighbors(int centerIndex) {
+    final targets = [centerIndex + 1, centerIndex - 1, centerIndex + 2];
+    for (final idx in targets) {
+      if (idx < 0 || idx >= kFeedCategories.length) continue;
+      final cat = kFeedCategories[idx];
+      if (cat.slug == 'following' || (_memoryFeed[cat.slug]?.isNotEmpty ?? false)) {
+        continue;
+      }
+      widget.newsRepository
+          .fetchFeed(
+            categorySlug: cat.slug,
+            page: 1,
+            pageSize: _pageSize,
+            userLocation: _userLocation,
+          )
+          .then((items) {
+        if (!mounted || items.isEmpty) return;
+        _memoryFeed.putIfAbsent(cat.slug, () => items);
+        _memoryPage.putIfAbsent(cat.slug, () => 1);
+        _memoryHasMore.putIfAbsent(cat.slug, () => items.length >= _pageSize);
+      }).catchError((_) {});
     }
   }
 

@@ -103,17 +103,21 @@ class HybridNewsRepository implements NewsRepository {
         final uri = Uri.parse(
           '${AppConfig.cdnFeedBaseUrl}/${categorySlug}_$page.json?v=$bust',
         );
-        final res = await http.get(uri).timeout(const Duration(seconds: 6));
+        final res = await http
+            .get(uri)
+            .timeout(const Duration(milliseconds: 2500));
         if (res.statusCode == 200) {
           final data = jsonDecode(res.body) as Map<String, dynamic>;
           final rawItems = data['items'] as List<dynamic>? ?? const [];
           items = rawItems
               .map((e) => NewsCardModel.fromJson(e as Map<String, dynamic>))
               .toList();
-          if (page == 1 && items.isNotEmpty) {
-            await _saveCache(categorySlug, items);
+          if (items.isNotEmpty) {
+            if (page == 1) {
+              await _saveCache(categorySlug, items);
+            }
+            return prioritizeByLocation(items, userLocation);
           }
-          return prioritizeByLocation(items, userLocation);
         }
       } catch (_) {
         // Fallback to Supabase seamlessly
