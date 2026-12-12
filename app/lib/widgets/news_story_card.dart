@@ -293,35 +293,51 @@ class NewsStoryCard extends StatelessWidget {
               // --- MIDDLE CONTENT (Headline + Summary) ---
               Expanded(
                 flex: 50,
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(18, 12, 18, 8),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        card.title,
-                        style: GoogleFonts.spaceGrotesk(
-                          fontSize: 20,
-                          fontWeight: FontWeight.w700,
-                          height: 1.18,
-                          color: Colors.white,
-                          letterSpacing: -0.3,
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    // Scale down gently on small/short screens so text never clips
+                    final h = MediaQuery.sizeOf(context).height;
+                    final screenScale = (h / 780.0).clamp(0.84, 1.05);
+                    final clampedScaler = MediaQuery.textScalerOf(context).clamp(
+                      minScaleFactor: 0.9,
+                      maxScaleFactor: 1.12,
+                    );
+                    return MediaQuery(
+                      data: MediaQuery.of(context).copyWith(
+                        textScaler: clampedScaler,
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(18, 12, 18, 8),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              card.title,
+                              style: GoogleFonts.spaceGrotesk(
+                                fontSize: 20 * screenScale,
+                                fontWeight: FontWeight.w700,
+                                height: 1.16,
+                                color: Colors.white,
+                                letterSpacing: -0.3,
+                              ),
+                            ),
+                            SizedBox(height: 8 * screenScale),
+                            Expanded(
+                              child: Text(
+                                card.summary,
+                                style: GoogleFonts.plusJakartaSans(
+                                  fontSize: 15.5 * screenScale,
+                                  fontWeight: FontWeight.w400,
+                                  height: 1.42,
+                                  color: const Color(0xFFE0E0EE),
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
-                      const SizedBox(height: 8),
-                      Expanded(
-                        child: Text(
-                          card.summary,
-                          style: GoogleFonts.plusJakartaSans(
-                            fontSize: 15.5,
-                            fontWeight: FontWeight.w400,
-                            height: 1.44,
-                            color: const Color(0xFFE0E0EE),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
+                    );
+                  },
                 ),
               ),
 
