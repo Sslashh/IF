@@ -8,6 +8,7 @@ import '../repositories/bookmark_repository.dart';
 import '../repositories/follow_repository.dart';
 import '../repositories/news_repository.dart';
 import '../services/location_service.dart';
+import '../services/translation_service.dart';
 import '../widgets/brand_logo.dart';
 import '../widgets/category_bar.dart';
 import '../widgets/news_story_card.dart';
@@ -34,9 +35,11 @@ class FeedScreen extends StatefulWidget {
 class _FeedScreenState extends State<FeedScreen> {
   final GlobalKey<ReelsDeckViewState> _deckKey = GlobalKey<ReelsDeckViewState>();
   final LocationService _locationService = LocationService();
+  final TranslationService _translationService = TranslationService();
   int _selectedCategoryIndex = 0;
   List<NewsCardModel> _items = [];
   UserLocation? _userLocation;
+  String _langCode = 'en';
   bool _isLocating = false;
   bool _isLoading = true;
   bool _isLoadingMore = false;
@@ -54,7 +57,93 @@ class _FeedScreenState extends State<FeedScreen> {
 
   Future<void> _initLocationAndLoad() async {
     _userLocation = await _locationService.loadSaved();
+    _langCode = await _translationService.loadSavedLanguage();
     await _loadCategory(0);
+  }
+
+  Future<void> _translateVisible(int centerIndex) async {
+    if (_langCode == 'en' || _items.isEmpty) return;
+    final end = (centerIndex + 3).clamp(0, _items.length);
+    for (var i = centerIndex; i < end; i++) {
+      final card = _items[i];
+      if (_translationService.getCached(card.id, _langCode) != null) continue;
+      final res = await _translationService.translateCard(
+        cardId: card.id,
+        title: card.title,
+        summary: card.summary,
+        targetLang: _langCode,
+      );
+      if (res != null && mounted) {
+        setState(() {});
+      }
+    }
+  }
+
+  void _openLanguagePicker() {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: AppPalette.onyxSurface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (ctx) {
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Translate News',
+                  style: GoogleFonts.spaceGrotesk(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w700,
+                    color: Colors.white,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Flexible(
+                  child: SingleChildScrollView(
+                    child: Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: kSupportedLanguages.map((lang) {
+                        final active = lang.code == _langCode;
+                        return ChoiceChip(
+                          selected: active,
+                          backgroundColor: AppPalette.onyxBlack,
+                          selectedColor: AppPalette.electricIndigo,
+                          side: BorderSide(
+                            color: active
+                                ? AppPalette.tropicalMint
+                                : Colors.white.withValues(alpha: 0.14),
+                          ),
+                          label: Text(
+                            '${lang.nativeName} (${lang.name})',
+                            style: TextStyle(
+                              color: active ? Colors.white : Colors.white70,
+                              fontWeight: FontWeight.w600,
+                              fontSize: 12.5,
+                            ),
+                          ),
+                          onSelected: (_) async {
+                            Navigator.of(ctx).pop();
+                            await _translationService.saveLanguage(lang.code);
+                            setState(() => _langCode = lang.code);
+                            _translateVisible(0);
+                          },
+                        );
+                      }).toList(),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
   }
 
   Future<void> _toggleLocation() async {
@@ -132,6 +221,7 @@ class _FeedScreenState extends State<FeedScreen> {
         _hasMore = fresh.length >= 20;
       });
       _precacheUpcoming(0);
+      _translateVisible(0);
     } catch (e) {
       if (!mounted || _selectedCategoryIndex != index) return;
       setState(() {
@@ -253,7 +343,54 @@ class _FeedScreenState extends State<FeedScreen> {
                       ),
                     ),
                   ),
-                  const SizedBox(width: 4),
+                  const SizedBox(width: 6),
+                  InkWell(
+                    onTap: _openLanguagePicker,
+                    borderRadius: BorderRadius.circular(10),
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 220),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 6,
+                        vertical: 2.5,
+                      ),
+                      decoration: BoxDecoration(
+                        color: _langCode != 'en'
+                            ? AppPalette.electricIndigo.withValues(alpha: 0.25)
+                            : AppPalette.onyxSurface,
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(
+                          color: _langCode != 'en'
+                              ? AppPalette.tropicalMint
+                              : Colors.white.withValues(alpha: 0.12),
+                          width: 0.8,
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.translate_rounded,
+                            size: 11,
+                            color: _langCode != 'en'
+                                ? AppPalette.tropicalMint
+                                : Colors.white70,
+                          ),
+                          if (_langCode != 'en') ...[
+                            const SizedBox(width: 3),
+                            Text(
+                              _langCode.toUpperCase(),
+                              style: const TextStyle(
+                                fontSize: 9,
+                                fontWeight: FontWeight.w800,
+                                color: AppPalette.tropicalMint,
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 2),
                   ListenableBuilder(
                     listenable: widget.bookmarkRepository,
                     builder: (context, _) {
@@ -497,12 +634,31 @@ class _FeedScreenState extends State<FeedScreen> {
       onPullToRefresh: () => _loadCategory(_selectedCategoryIndex),
       onPageChanged: (index) {
         _precacheUpcoming(index);
+        _translateVisible(index);
         if (index >= _items.length - 4) {
           _loadMore();
         }
       },
       itemBuilder: (context, index) {
-        final card = _items[index];
+        final rawCard = _items[index];
+        final translated = _translationService.getCached(rawCard.id, _langCode);
+        final card = translated == null
+            ? rawCard
+            : NewsCardModel(
+                id: rawCard.id,
+                title: translated.title,
+                summary: translated.summary,
+                category: rawCard.category,
+                creators: rawCard.creators,
+                platform: rawCard.platform,
+                imageUrl: rawCard.imageUrl,
+                sourceName: rawCard.sourceName,
+                sourceUrl: rawCard.sourceUrl,
+                viralScore: rawCard.viralScore,
+                countryCode: rawCard.countryCode,
+                region: rawCard.region,
+                publishedAt: rawCard.publishedAt,
+              );
         return ListenableBuilder(
           listenable: widget.bookmarkRepository,
           builder: (context, _) {
