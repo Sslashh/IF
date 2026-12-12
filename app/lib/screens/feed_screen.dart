@@ -79,6 +79,113 @@ class _FeedScreenState extends State<FeedScreen> {
     }
   }
 
+  void _openManageCreatorsSheet() {
+    const suggested = [
+      'Samay Raina',
+      'Sourav Joshi',
+      'Bhuvan Bam',
+      'Purav Jha',
+      'CarryMinati',
+      'BeastBoyShub',
+      'MrBeast',
+      'IShowSpeed',
+      'Mark Rober',
+      'Linus Tech Tips',
+      'Sam Sulek',
+      'Trevor Noah',
+      'Joe Rogan',
+      'BLACKPINK',
+      'Nick DiGiovanni',
+      'Sanjeev Kapoor',
+    ];
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: AppPalette.onyxSurface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (ctx) {
+        return StatefulBuilder(
+          builder: (ctx, setSheetState) {
+            final allNames = <String>{
+              ...widget.followRepository.creators,
+              ...suggested,
+            }.toList();
+            return SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(18, 16, 18, 20),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Text(
+                          'Manage Followed Creators',
+                          style: GoogleFonts.spaceGrotesk(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w700,
+                            color: Colors.white,
+                          ),
+                        ),
+                        const Spacer(),
+                        TextButton(
+                          onPressed: () => Navigator.of(ctx).pop(),
+                          child: const Text(
+                            'Done',
+                            style: TextStyle(
+                              color: AppPalette.tropicalMint,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: allNames.map((name) {
+                        final active = widget.followRepository.isFollowing(name);
+                        return FilterChip(
+                          selected: active,
+                          backgroundColor: AppPalette.onyxBlack,
+                          selectedColor: AppPalette.electricIndigo,
+                          checkmarkColor: AppPalette.tropicalMint,
+                          side: BorderSide(
+                            color: active
+                                ? AppPalette.tropicalMint
+                                : Colors.white.withValues(alpha: 0.14),
+                          ),
+                          label: Text(
+                            name,
+                            style: TextStyle(
+                              color: active ? Colors.white : Colors.white70,
+                              fontWeight: FontWeight.w600,
+                              fontSize: 12.5,
+                            ),
+                          ),
+                          onSelected: (_) async {
+                            await widget.followRepository.toggle(name);
+                            setSheetState(() {});
+                            if (_activeCategory.slug == 'following') {
+                              _loadCategory(_selectedCategoryIndex);
+                            }
+                          },
+                        );
+                      }).toList(),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
   void _openLanguagePicker() {
     showModalBottomSheet(
       context: context,
@@ -451,6 +558,62 @@ class _FeedScreenState extends State<FeedScreen> {
               selectedIndex: _selectedCategoryIndex,
               onSelected: _loadCategory,
             ),
+            if (_activeCategory.slug == 'following')
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 6, 16, 0),
+                child: Row(
+                  children: [
+                    ListenableBuilder(
+                      listenable: widget.followRepository,
+                      builder: (_, _) => Text(
+                        '${widget.followRepository.count} followed',
+                        style: const TextStyle(
+                          color: Colors.white54,
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                    const Spacer(),
+                    InkWell(
+                      onTap: _openManageCreatorsSheet,
+                      borderRadius: BorderRadius.circular(14),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppPalette.onyxSurface,
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(
+                            color: AppPalette.tropicalMint.withValues(alpha: 0.6),
+                          ),
+                        ),
+                        child: const Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.tune_rounded,
+                              size: 12,
+                              color: AppPalette.tropicalMint,
+                            ),
+                            SizedBox(width: 4),
+                            Text(
+                              'Manage Creators',
+                              style: TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w700,
+                                color: AppPalette.tropicalMint,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             const SizedBox(height: 6),
 
             // --- VERTICAL SWIPEABLE NEWS CARDS (Horizontal swipe changes category) ---
@@ -660,11 +823,21 @@ class _FeedScreenState extends State<FeedScreen> {
                 publishedAt: rawCard.publishedAt,
               );
         return ListenableBuilder(
-          listenable: widget.bookmarkRepository,
+          listenable: Listenable.merge([
+            widget.bookmarkRepository,
+            widget.followRepository,
+          ]),
           builder: (context, _) {
+            final primary = card.creators.isNotEmpty ? card.creators.first : null;
             return NewsStoryCard(
               card: card,
               showCategoryBadge: _activeCategory.slug == 'trending',
+              primaryCreator: primary,
+              isFollowingCreator:
+                  primary != null && widget.followRepository.isFollowing(primary),
+              onToggleFollowCreator: primary == null
+                  ? null
+                  : () => widget.followRepository.toggle(primary),
               isBookmarked: widget.bookmarkRepository.isBookmarked(
                 card.sourceUrl,
               ),

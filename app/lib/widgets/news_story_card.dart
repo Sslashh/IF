@@ -12,7 +12,10 @@ class NewsStoryCard extends StatelessWidget {
   final NewsCardModel card;
   final bool isBookmarked;
   final bool showCategoryBadge;
+  final String? primaryCreator;
+  final bool isFollowingCreator;
   final VoidCallback onToggleBookmark;
+  final VoidCallback? onToggleFollowCreator;
   final VoidCallback? onRefreshTap;
   final VoidCallback? onSearchTap;
   final int cardIndex;
@@ -23,7 +26,10 @@ class NewsStoryCard extends StatelessWidget {
     required this.card,
     required this.isBookmarked,
     this.showCategoryBadge = true,
+    this.primaryCreator,
+    this.isFollowingCreator = false,
     required this.onToggleBookmark,
+    this.onToggleFollowCreator,
     this.onRefreshTap,
     this.onSearchTap,
     required this.cardIndex,
@@ -228,6 +234,49 @@ class NewsStoryCard extends StatelessWidget {
                               color: Colors.white.withValues(alpha: 0.55),
                             ),
                           ),
+                          if (primaryCreator != null &&
+                              onToggleFollowCreator != null) ...[
+                            const SizedBox(width: 8),
+                            GestureDetector(
+                              onTap: () {
+                                HapticFeedback.selectionClick();
+                                onToggleFollowCreator!();
+                              },
+                              child: AnimatedContainer(
+                                duration: const Duration(milliseconds: 200),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 3,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: isFollowingCreator
+                                      ? AppPalette.tropicalMint
+                                      : Colors.black.withValues(alpha: 0.6),
+                                  borderRadius: BorderRadius.circular(12),
+                                  border: Border.all(
+                                    color: isFollowingCreator
+                                        ? AppPalette.tropicalMint
+                                        : Colors.white.withValues(alpha: 0.35),
+                                    width: 0.8,
+                                  ),
+                                ),
+                                child: Text(
+                                  isFollowingCreator
+                                      ? '✓ Following'
+                                      : '+ Follow $primaryCreator',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: 9.5,
+                                    fontWeight: FontWeight.w700,
+                                    color: isFollowingCreator
+                                        ? AppPalette.onyxBlack
+                                        : Colors.white,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
                           const Spacer(),
                           _CircleIconButton(
                             icon: isBookmarked
