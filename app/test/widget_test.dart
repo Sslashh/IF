@@ -21,10 +21,11 @@ void main() {
     );
 
     expect(find.text('Trending'), findsOneWidget);
+    expect(find.text('Recent'), findsOneWidget);
     expect(find.text('Gaming & Esports'), findsOneWidget);
 
     await tester.tap(find.text('Gaming & Esports'));
-    expect(selected, 2);
+    expect(selected, 3);
   });
 
   testWidgets('NewsStoryCard renders title, 60-word summary, and creators', (tester) async {

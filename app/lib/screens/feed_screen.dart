@@ -357,7 +357,9 @@ class _FeedScreenState extends State<FeedScreen> {
     if (!mounted || _selectedCategoryIndex != index) return;
     if (cached.isNotEmpty) {
       setState(() {
-        _items = prioritizeByLocation(cached, _userLocation);
+        _items = category.slug == 'recent'
+            ? cached
+            : prioritizeByLocation(cached, _userLocation);
         _isLoading = false;
       });
       _precacheUpcoming(0);
@@ -488,7 +490,23 @@ class _FeedScreenState extends State<FeedScreen> {
               padding: const EdgeInsets.fromLTRB(18, 10, 14, 10),
               child: Row(
                 children: [
-                  BrandLogo(accent: accent, showWordmark: false),
+                  InkWell(
+                    onTap: () {
+                      _savedCardIndices['trending'] = 0;
+                      if (_selectedCategoryIndex == 0) {
+                        setState(() => _currentCardIndex = 0);
+                        _deckKey.currentState?.jumpToStart();
+                      } else {
+                        _loadCategory(0);
+                      }
+                    },
+                    borderRadius: BorderRadius.circular(24),
+                    child: BrandLogo(
+                      accent: accent,
+                      size: 40,
+                      showWordmark: false,
+                    ),
+                  ),
                   const Spacer(),
                   InkWell(
                     onTap: _isLocating ? null : _toggleLocation,
@@ -928,7 +946,8 @@ class _FeedScreenState extends State<FeedScreen> {
             final primary = card.creators.isNotEmpty ? card.creators.first : null;
             return NewsStoryCard(
               card: card,
-              showCategoryBadge: _activeCategory.slug == 'trending',
+              showCategoryBadge: _activeCategory.slug == 'trending' ||
+                  _activeCategory.slug == 'recent',
               primaryCreator: primary,
               isFollowingCreator:
                   primary != null && widget.followRepository.isFollowing(primary),

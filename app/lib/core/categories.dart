@@ -30,6 +30,12 @@ const List<FeedCategory> kFeedCategories = [
     icon: Icons.local_fire_department_rounded,
   ),
   FeedCategory(
+    slug: 'recent',
+    label: 'Recent',
+    accent: AppPalette.electricIndigo,
+    icon: Icons.schedule_rounded,
+  ),
+  FeedCategory(
     slug: 'following',
     label: 'Following',
     accent: AppPalette.electricIndigo,

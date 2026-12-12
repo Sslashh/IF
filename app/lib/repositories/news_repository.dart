@@ -116,7 +116,9 @@ class HybridNewsRepository implements NewsRepository {
             if (page == 1) {
               await _saveCache(categorySlug, items);
             }
-            return prioritizeByLocation(items, userLocation);
+            return categorySlug == 'recent'
+                ? items
+                : prioritizeByLocation(items, userLocation);
           }
         }
       } catch (_) {
@@ -132,18 +134,23 @@ class HybridNewsRepository implements NewsRepository {
           'id,title,summary,category,creators,platform,image_url,source_name,source_url,viral_score,country_code,region,published_at',
         );
 
-    if (categorySlug != 'trending') {
+    if (categorySlug != 'trending' && categorySlug != 'recent') {
       query = query.eq('category', categorySlug);
     }
 
-    final rows = categorySlug == 'trending'
+    final rows = categorySlug == 'recent'
         ? await query
+            .order('created_at', ascending: false)
             .order('published_at', ascending: false)
-            .order('viral_score', ascending: false)
             .range(from, to)
-        : await query
-            .order('published_at', ascending: false)
-            .range(from, to);
+        : categorySlug == 'trending'
+            ? await query
+                .order('published_at', ascending: false)
+                .order('viral_score', ascending: false)
+                .range(from, to)
+            : await query
+                .order('published_at', ascending: false)
+                .range(from, to);
 
     items = (rows as List<dynamic>)
         .map((e) => NewsCardModel.fromJson(e as Map<String, dynamic>))
@@ -153,7 +160,9 @@ class HybridNewsRepository implements NewsRepository {
       await _saveCache(categorySlug, items);
     }
 
-    return prioritizeByLocation(items, userLocation);
+    return categorySlug == 'recent'
+        ? items
+        : prioritizeByLocation(items, userLocation);
   }
 
   @override

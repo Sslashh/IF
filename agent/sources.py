@@ -8,6 +8,7 @@ from urllib.parse import quote_plus
 
 CATEGORIES = [
     ("trending", "Trending"),
+    ("recent", "Recent"),
     ("gaming_esports", "Gaming & Esports"),
     ("entertainment", "Entertainment"),
     ("comedy", "Comedy"),
@@ -34,7 +35,9 @@ CATEGORIES = [
     ("new_budding_creators", "New & Budding Creators"),
 ]
 
-VALID_CATEGORY_SLUGS = {slug for slug, _ in CATEGORIES if slug != "trending"}
+VALID_CATEGORY_SLUGS = {
+    slug for slug, _ in CATEGORIES if slug not in {"trending", "recent"}
+}
 
 
 @dataclass(frozen=True)
