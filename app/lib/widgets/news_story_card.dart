@@ -225,15 +225,6 @@ class NewsStoryCard extends StatelessWidget {
                               color: Colors.white.withValues(alpha: 0.78),
                             ),
                           ),
-                          const SizedBox(width: 8),
-                          Text(
-                            '${cardIndex + 1}/$totalCards',
-                            style: TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w600,
-                              color: Colors.white.withValues(alpha: 0.55),
-                            ),
-                          ),
                           if (primaryCreator != null &&
                               onToggleFollowCreator != null) ...[
                             const SizedBox(width: 8),

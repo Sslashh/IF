@@ -453,23 +453,23 @@ class _FeedScreenState extends State<FeedScreen> {
                   const SizedBox(width: 6),
                   InkWell(
                     onTap: _openLanguagePicker,
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.circular(14),
                     child: AnimatedContainer(
                       duration: const Duration(milliseconds: 220),
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 6,
-                        vertical: 2.5,
+                        horizontal: 9,
+                        vertical: 5,
                       ),
                       decoration: BoxDecoration(
                         color: _langCode != 'en'
                             ? AppPalette.electricIndigo.withValues(alpha: 0.25)
                             : AppPalette.onyxSurface,
-                        borderRadius: BorderRadius.circular(10),
+                        borderRadius: BorderRadius.circular(14),
                         border: Border.all(
                           color: _langCode != 'en'
                               ? AppPalette.tropicalMint
-                              : Colors.white.withValues(alpha: 0.12),
-                          width: 0.8,
+                              : Colors.white.withValues(alpha: 0.14),
+                          width: 1.0,
                         ),
                       ),
                       child: Row(
@@ -477,17 +477,17 @@ class _FeedScreenState extends State<FeedScreen> {
                         children: [
                           Icon(
                             Icons.translate_rounded,
-                            size: 11,
+                            size: 16,
                             color: _langCode != 'en'
                                 ? AppPalette.tropicalMint
-                                : Colors.white70,
+                                : Colors.white,
                           ),
                           if (_langCode != 'en') ...[
-                            const SizedBox(width: 3),
+                            const SizedBox(width: 4),
                             Text(
                               _langCode.toUpperCase(),
                               style: const TextStyle(
-                                fontSize: 9,
+                                fontSize: 10.5,
                                 fontWeight: FontWeight.w800,
                                 color: AppPalette.tropicalMint,
                               ),
