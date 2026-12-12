@@ -134,8 +134,8 @@ class HybridNewsRepository implements NewsRepository {
 
     final rows = categorySlug == 'trending'
         ? await query
-            .order('viral_score', ascending: false)
             .order('published_at', ascending: false)
+            .order('viral_score', ascending: false)
             .range(from, to)
         : await query
             .order('published_at', ascending: false)
