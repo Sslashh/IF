@@ -99,8 +99,9 @@ class HybridNewsRepository implements NewsRepository {
     // 1. Prefer edge CDN JSON if configured (instant & scales to any traffic)
     if (AppConfig.cdnFeedBaseUrl.isNotEmpty) {
       try {
+        final bust = DateTime.now().millisecondsSinceEpoch ~/ 60000;
         final uri = Uri.parse(
-          '${AppConfig.cdnFeedBaseUrl}/${categorySlug}_$page.json',
+          '${AppConfig.cdnFeedBaseUrl}/${categorySlug}_$page.json?v=$bust',
         );
         final res = await http.get(uri).timeout(const Duration(seconds: 6));
         if (res.statusCode == 200) {

@@ -132,7 +132,7 @@ class NewsRepository:
                 "id,title,summary,category,creators,platform,image_url,source_name,source_url,viral_score,country_code,region,published_at"
             )
             if slug == "trending":
-                query = query.order("viral_score", desc=True).order("published_at", desc=True)
+                query = query.order("published_at", desc=True).order("viral_score", desc=True)
             else:
                 query = query.eq("category", slug).order("published_at", desc=True)
 
