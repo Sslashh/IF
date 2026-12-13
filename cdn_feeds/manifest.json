@@ -33,13 +33,13 @@
     {
       "slug": "podcasts",
       "label": "Podcasts",
-      "total_items": 21,
+      "total_items": 22,
       "pages": 1
     },
     {
       "slug": "lifestyle_vlogs_travel",
       "label": "Lifestyle, Vlogs & Travel",
-      "total_items": 22,
+      "total_items": 23,
       "pages": 1
     },
     {
@@ -63,7 +63,7 @@
     {
       "slug": "food_cooking",
       "label": "Food & Cooking",
-      "total_items": 31,
+      "total_items": 32,
       "pages": 2
     },
     {
