@@ -39,7 +39,7 @@
     {
       "slug": "lifestyle_vlogs_travel",
       "label": "Lifestyle, Vlogs & Travel",
-      "total_items": 20,
+      "total_items": 21,
       "pages": 1
     },
     {
@@ -57,13 +57,13 @@
     {
       "slug": "fitness_sports",
       "label": "Fitness & Sports",
-      "total_items": 18,
+      "total_items": 19,
       "pages": 1
     },
     {
       "slug": "food_cooking",
       "label": "Food & Cooking",
-      "total_items": 26,
+      "total_items": 27,
       "pages": 2
     },
     {
@@ -105,7 +105,7 @@
     {
       "slug": "beauty_makeup",
       "label": "Beauty & Makeup",
-      "total_items": 9,
+      "total_items": 10,
       "pages": 1
     },
     {
@@ -123,7 +123,7 @@
     {
       "slug": "motivation_self_improvement",
       "label": "Motivation & Self-Improvement",
-      "total_items": 13,
+      "total_items": 14,
       "pages": 1
     },
     {
