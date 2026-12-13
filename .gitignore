@@ -2,6 +2,10 @@
 .env
 *.env
 .env.*
+*.jks
+*.keystore
+app/android/key.properties
+.keystore_backup/
 
 # Python
 .venv/
