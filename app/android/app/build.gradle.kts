@@ -48,6 +48,7 @@ android {
 
     buildTypes {
         release {
+            // Sign with Play Store upload keystore when key.properties is present
             val releaseSigning = signingConfigs.findByName("release")
             signingConfig = releaseSigning ?: signingConfigs.getByName("debug")
         }
