@@ -21,19 +21,19 @@
     {
       "slug": "entertainment",
       "label": "Entertainment",
-      "total_items": 20,
+      "total_items": 21,
       "pages": 1
     },
     {
       "slug": "comedy",
       "label": "Comedy",
-      "total_items": 18,
+      "total_items": 19,
       "pages": 1
     },
     {
       "slug": "podcasts",
       "label": "Podcasts",
-      "total_items": 23,
+      "total_items": 24,
       "pages": 1
     },
     {
@@ -51,13 +51,13 @@
     {
       "slug": "fashion",
       "label": "Fashion",
-      "total_items": 10,
+      "total_items": 11,
       "pages": 1
     },
     {
       "slug": "fitness_sports",
       "label": "Fitness & Sports",
-      "total_items": 21,
+      "total_items": 22,
       "pages": 1
     },
     {
@@ -75,7 +75,7 @@
     {
       "slug": "music",
       "label": "Music",
-      "total_items": 12,
+      "total_items": 13,
       "pages": 1
     },
     {
@@ -99,19 +99,19 @@
     {
       "slug": "kids_family",
       "label": "Kids & Family",
-      "total_items": 3,
+      "total_items": 4,
       "pages": 1
     },
     {
       "slug": "beauty_makeup",
       "label": "Beauty & Makeup",
-      "total_items": 13,
+      "total_items": 14,
       "pages": 1
     },
     {
       "slug": "auto_bikes",
       "label": "Auto & Bikes",
-      "total_items": 8,
+      "total_items": 9,
       "pages": 1
     },
     {
@@ -141,7 +141,7 @@
     {
       "slug": "diy_crafts_home",
       "label": "DIY, Crafts & Home",
-      "total_items": 11,
+      "total_items": 12,
       "pages": 1
     },
     {
