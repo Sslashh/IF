@@ -34,9 +34,10 @@ jobs:
           flutter pub get
           flutter build web --release --base-href "/"
 
-      - name: Bundle CDN feeds and CNAME into web output
+      - name: Bundle CDN feeds, static pages, and CNAME into web output
         run: |
           cp -r cdn_feeds app/build/web/cdn_feeds
+          cp -r web_pages/*.html app/build/web/
           cp CNAME app/build/web/CNAME
 
       - uses: actions/upload-pages-artifact@v3

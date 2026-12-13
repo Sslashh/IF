@@ -1,6 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../core/categories.dart';
 import '../models/news_card.dart';
@@ -263,6 +265,109 @@ class _FeedScreenState extends State<FeedScreen> {
     );
   }
 
+  void _openAboutSheet() {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: AppPalette.onyxSurface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (ctx) {
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 18, 20, 22),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    BrandLogo(
+                      accent: _activeCategory.accent,
+                      size: 34,
+                      showWordmark: true,
+                    ),
+                    const Spacer(),
+                    IconButton(
+                      onPressed: () => Navigator.of(ctx).pop(),
+                      icon: const Icon(Icons.close_rounded, color: Colors.white54),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                const Text(
+                  'Crisp 60-word news cards about 700+ YouTubers, streamers, podcasters, and digital creators across 25+ categories.',
+                  style: TextStyle(
+                    color: Colors.white70,
+                    fontSize: 13.5,
+                    height: 1.5,
+                  ),
+                ),
+                const SizedBox(height: 14),
+                InkWell(
+                  onTap: () => launchUrl(
+                    Uri.parse('mailto:influencefeed@outlook.com'),
+                    mode: LaunchMode.externalApplication,
+                  ),
+                  child: const Row(
+                    children: [
+                      Icon(
+                        Icons.mail_outline_rounded,
+                        size: 16,
+                        color: AppPalette.tropicalMint,
+                      ),
+                      SizedBox(width: 8),
+                      Text(
+                        'influencefeed@outlook.com',
+                        style: TextStyle(
+                          color: AppPalette.tropicalMint,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 13.5,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Wrap(
+                  spacing: 10,
+                  children: [
+                    OutlinedButton(
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: Colors.white,
+                        side: BorderSide(
+                          color: Colors.white.withValues(alpha: 0.18),
+                        ),
+                      ),
+                      onPressed: () => launchUrl(
+                        Uri.parse('https://theinfluencefeed.com/about.html'),
+                        mode: LaunchMode.externalApplication,
+                      ),
+                      child: const Text('About Page'),
+                    ),
+                    OutlinedButton(
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: Colors.white,
+                        side: BorderSide(
+                          color: Colors.white.withValues(alpha: 0.18),
+                        ),
+                      ),
+                      onPressed: () => launchUrl(
+                        Uri.parse('https://theinfluencefeed.com/privacy.html'),
+                        mode: LaunchMode.externalApplication,
+                      ),
+                      child: const Text('Privacy Policy'),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
   Future<void> _toggleLocation() async {
     if (_userLocation != null) {
       await _locationService.clearSaved();
@@ -479,35 +584,84 @@ class _FeedScreenState extends State<FeedScreen> {
   @override
   Widget build(BuildContext context) {
     final accent = _activeCategory.accent;
+    final isDesktop = MediaQuery.of(context).size.width >= 760;
 
-    return Scaffold(
-      backgroundColor: AppPalette.onyxBlack,
-      body: SafeArea(
-        child: Column(
-          children: [
-            // --- TOP HEADER ---
-            Padding(
-              padding: const EdgeInsets.fromLTRB(18, 10, 14, 10),
-              child: Row(
-                children: [
-                  InkWell(
-                    onTap: () {
-                      _savedCardIndices['trending'] = 0;
-                      if (_selectedCategoryIndex == 0) {
-                        setState(() => _currentCardIndex = 0);
-                        _deckKey.currentState?.jumpToStart();
-                      } else {
-                        _loadCategory(0);
-                      }
-                    },
-                    borderRadius: BorderRadius.circular(24),
-                    child: BrandLogo(
-                      accent: accent,
-                      size: 40,
-                      showWordmark: false,
+    return CallbackShortcuts(
+      bindings: {
+        const SingleActivator(LogicalKeyboardKey.arrowDown): () =>
+            _deckKey.currentState?.nextCard(),
+        const SingleActivator(LogicalKeyboardKey.arrowUp): () =>
+            _deckKey.currentState?.prevCard(),
+        const SingleActivator(LogicalKeyboardKey.arrowRight): () {
+          if (_selectedCategoryIndex < kFeedCategories.length - 1) {
+            _loadCategory(_selectedCategoryIndex + 1);
+          }
+        },
+        const SingleActivator(LogicalKeyboardKey.arrowLeft): () {
+          if (_selectedCategoryIndex > 0) {
+            _loadCategory(_selectedCategoryIndex - 1);
+          }
+        },
+      },
+      child: Focus(
+        autofocus: true,
+        child: Scaffold(
+          backgroundColor: AppPalette.onyxBlack,
+          body: SafeArea(
+            child: Column(
+              children: [
+                // --- TOP HEADER ---
+                Center(
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      maxWidth: isDesktop ? 980 : double.infinity,
                     ),
-                  ),
-                  const Spacer(),
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(18, 10, 14, 10),
+                      child: Row(
+                        children: [
+                          InkWell(
+                            onTap: () {
+                              _savedCardIndices['trending'] = 0;
+                              if (_selectedCategoryIndex == 0) {
+                                setState(() => _currentCardIndex = 0);
+                                _deckKey.currentState?.jumpToStart();
+                              } else {
+                                _loadCategory(0);
+                              }
+                            },
+                            borderRadius: BorderRadius.circular(24),
+                            child: BrandLogo(
+                              accent: accent,
+                              size: 40,
+                              showWordmark: isDesktop,
+                            ),
+                          ),
+                          const Spacer(),
+                          if (isDesktop) ...[
+                            TextButton(
+                              onPressed: _openAboutSheet,
+                              child: const Text(
+                                'About',
+                                style: TextStyle(
+                                  color: Colors.white70,
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 13,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 4),
+                          ] else
+                            IconButton(
+                              tooltip: 'About & Contact',
+                              onPressed: _openAboutSheet,
+                              icon: const Icon(
+                                Icons.info_outline_rounded,
+                                color: Colors.white70,
+                                size: 19,
+                              ),
+                              visualDensity: VisualDensity.compact,
+                            ),
                   InkWell(
                     onTap: _isLocating ? null : _toggleLocation,
                     borderRadius: BorderRadius.circular(10),
@@ -659,12 +813,21 @@ class _FeedScreenState extends State<FeedScreen> {
                   ),
                 ],
               ),
-            ),
+                    ),
+                  ),
+                ),
 
             // --- HORIZONTAL SCROLLABLE CATEGORY TABS ---
-            CategoryBar(
-              selectedIndex: _selectedCategoryIndex,
-              onSelected: _loadCategory,
+            Center(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: isDesktop ? 980 : double.infinity,
+                ),
+                child: CategoryBar(
+                  selectedIndex: _selectedCategoryIndex,
+                  onSelected: _loadCategory,
+                ),
+              ),
             ),
             if (_activeCategory.slug == 'following')
               Padding(
@@ -737,10 +900,53 @@ class _FeedScreenState extends State<FeedScreen> {
                     _loadCategory(_selectedCategoryIndex - 1);
                   }
                 },
-                child: _buildFeedBody(accent),
+                child: isDesktop
+                    ? Center(
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: 460),
+                              child: _buildFeedBody(accent),
+                            ),
+                            const SizedBox(width: 14),
+                            Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                IconButton.filledTonal(
+                                  tooltip: 'Previous story (Up Arrow)',
+                                  style: IconButton.styleFrom(
+                                    backgroundColor: AppPalette.onyxSurface,
+                                    foregroundColor: Colors.white,
+                                  ),
+                                  onPressed: () =>
+                                      _deckKey.currentState?.prevCard(),
+                                  icon: const Icon(Icons.keyboard_arrow_up_rounded),
+                                ),
+                                const SizedBox(height: 10),
+                                IconButton.filledTonal(
+                                  tooltip: 'Next story (Down Arrow)',
+                                  style: IconButton.styleFrom(
+                                    backgroundColor: AppPalette.onyxSurface,
+                                    foregroundColor: AppPalette.tropicalMint,
+                                  ),
+                                  onPressed: () =>
+                                      _deckKey.currentState?.nextCard(),
+                                  icon: const Icon(
+                                    Icons.keyboard_arrow_down_rounded,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      )
+                    : _buildFeedBody(accent),
               ),
             ),
           ],
+        ),
+      ),
         ),
       ),
     );

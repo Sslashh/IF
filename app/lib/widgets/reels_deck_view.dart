@@ -74,6 +74,18 @@ class ReelsDeckViewState extends State<ReelsDeckView>
 
   void jumpToStart() => jumpToIndex(0);
 
+  void nextCard() {
+    if (_settledIndex < widget.itemCount - 1) {
+      _animateTo(_settledIndex + 1);
+    }
+  }
+
+  void prevCard() {
+    if (_settledIndex > 0) {
+      _animateTo(_settledIndex - 1);
+    }
+  }
+
   void _animateTo(int targetIndex) {
     if (widget.itemCount == 0) return;
     final clamped = targetIndex.clamp(0, widget.itemCount - 1);
