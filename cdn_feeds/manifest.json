@@ -27,13 +27,13 @@
     {
       "slug": "comedy",
       "label": "Comedy",
-      "total_items": 27,
+      "total_items": 28,
       "pages": 2
     },
     {
       "slug": "podcasts",
       "label": "Podcasts",
-      "total_items": 26,
+      "total_items": 27,
       "pages": 2
     },
     {
@@ -105,7 +105,7 @@
     {
       "slug": "beauty_makeup",
       "label": "Beauty & Makeup",
-      "total_items": 17,
+      "total_items": 18,
       "pages": 1
     },
     {
