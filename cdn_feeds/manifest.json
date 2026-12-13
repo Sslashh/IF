@@ -21,13 +21,13 @@
     {
       "slug": "entertainment",
       "label": "Entertainment",
-      "total_items": 21,
+      "total_items": 22,
       "pages": 1
     },
     {
       "slug": "comedy",
       "label": "Comedy",
-      "total_items": 19,
+      "total_items": 20,
       "pages": 1
     },
     {
@@ -39,7 +39,7 @@
     {
       "slug": "lifestyle_vlogs_travel",
       "label": "Lifestyle, Vlogs & Travel",
-      "total_items": 23,
+      "total_items": 24,
       "pages": 1
     },
     {
@@ -63,7 +63,7 @@
     {
       "slug": "food_cooking",
       "label": "Food & Cooking",
-      "total_items": 32,
+      "total_items": 33,
       "pages": 2
     },
     {
@@ -75,7 +75,7 @@
     {
       "slug": "music",
       "label": "Music",
-      "total_items": 13,
+      "total_items": 14,
       "pages": 1
     },
     {
@@ -99,7 +99,7 @@
     {
       "slug": "kids_family",
       "label": "Kids & Family",
-      "total_items": 4,
+      "total_items": 5,
       "pages": 1
     },
     {
@@ -123,13 +123,13 @@
     {
       "slug": "motivation_self_improvement",
       "label": "Motivation & Self-Improvement",
-      "total_items": 15,
+      "total_items": 16,
       "pages": 1
     },
     {
       "slug": "movies_tv_anime",
       "label": "Movies, TV & Anime",
-      "total_items": 8,
+      "total_items": 9,
       "pages": 1
     },
     {
@@ -141,7 +141,7 @@
     {
       "slug": "diy_crafts_home",
       "label": "DIY, Crafts & Home",
-      "total_items": 12,
+      "total_items": 13,
       "pages": 1
     },
     {
