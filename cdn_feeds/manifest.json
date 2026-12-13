@@ -21,13 +21,13 @@
     {
       "slug": "entertainment",
       "label": "Entertainment",
-      "total_items": 25,
-      "pages": 1
+      "total_items": 26,
+      "pages": 2
     },
     {
       "slug": "comedy",
       "label": "Comedy",
-      "total_items": 20,
+      "total_items": 21,
       "pages": 1
     },
     {
@@ -81,13 +81,13 @@
     {
       "slug": "science",
       "label": "Science",
-      "total_items": 15,
+      "total_items": 16,
       "pages": 1
     },
     {
       "slug": "education_learning",
       "label": "Education & Learning",
-      "total_items": 11,
+      "total_items": 12,
       "pages": 1
     },
     {
@@ -105,7 +105,7 @@
     {
       "slug": "beauty_makeup",
       "label": "Beauty & Makeup",
-      "total_items": 14,
+      "total_items": 15,
       "pages": 1
     },
     {
