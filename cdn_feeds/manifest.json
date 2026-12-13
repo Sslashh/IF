@@ -15,7 +15,7 @@
     {
       "slug": "gaming_esports",
       "label": "Gaming & Esports",
-      "total_items": 36,
+      "total_items": 38,
       "pages": 2
     },
     {
@@ -63,13 +63,13 @@
     {
       "slug": "food_cooking",
       "label": "Food & Cooking",
-      "total_items": 33,
+      "total_items": 34,
       "pages": 2
     },
     {
       "slug": "finance_business",
       "label": "Finance & Business",
-      "total_items": 24,
+      "total_items": 25,
       "pages": 1
     },
     {
@@ -81,13 +81,13 @@
     {
       "slug": "science",
       "label": "Science",
-      "total_items": 12,
+      "total_items": 13,
       "pages": 1
     },
     {
       "slug": "education_learning",
       "label": "Education & Learning",
-      "total_items": 9,
+      "total_items": 10,
       "pages": 1
     },
     {
