@@ -33,14 +33,14 @@
     {
       "slug": "podcasts",
       "label": "Podcasts",
-      "total_items": 24,
+      "total_items": 25,
       "pages": 1
     },
     {
       "slug": "lifestyle_vlogs_travel",
       "label": "Lifestyle, Vlogs & Travel",
-      "total_items": 24,
-      "pages": 1
+      "total_items": 26,
+      "pages": 2
     },
     {
       "slug": "tech",
@@ -69,8 +69,8 @@
     {
       "slug": "finance_business",
       "label": "Finance & Business",
-      "total_items": 25,
-      "pages": 1
+      "total_items": 26,
+      "pages": 2
     },
     {
       "slug": "music",
@@ -81,7 +81,7 @@
     {
       "slug": "science",
       "label": "Science",
-      "total_items": 13,
+      "total_items": 14,
       "pages": 1
     },
     {
@@ -99,7 +99,7 @@
     {
       "slug": "kids_family",
       "label": "Kids & Family",
-      "total_items": 5,
+      "total_items": 6,
       "pages": 1
     },
     {
@@ -129,7 +129,7 @@
     {
       "slug": "movies_tv_anime",
       "label": "Movies, TV & Anime",
-      "total_items": 9,
+      "total_items": 10,
       "pages": 1
     },
     {
