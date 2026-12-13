@@ -32,10 +32,12 @@ jobs:
         working-directory: app
         run: |
           flutter pub get
-          flutter build web --release --base-href "/IF/"
+          flutter build web --release --base-href "/"
 
-      - name: Bundle CDN feeds into web output
-        run: cp -r cdn_feeds app/build/web/cdn_feeds
+      - name: Bundle CDN feeds and CNAME into web output
+        run: |
+          cp -r cdn_feeds app/build/web/cdn_feeds
+          cp CNAME app/build/web/CNAME
 
       - uses: actions/upload-pages-artifact@v3
         with:
