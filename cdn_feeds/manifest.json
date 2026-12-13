@@ -15,7 +15,7 @@
     {
       "slug": "gaming_esports",
       "label": "Gaming & Esports",
-      "total_items": 40,
+      "total_items": 41,
       "pages": 2
     },
     {
@@ -57,13 +57,13 @@
     {
       "slug": "fitness_sports",
       "label": "Fitness & Sports",
-      "total_items": 24,
+      "total_items": 25,
       "pages": 1
     },
     {
       "slug": "food_cooking",
       "label": "Food & Cooking",
-      "total_items": 35,
+      "total_items": 36,
       "pages": 2
     },
     {
@@ -111,7 +111,7 @@
     {
       "slug": "auto_bikes",
       "label": "Auto & Bikes",
-      "total_items": 10,
+      "total_items": 11,
       "pages": 1
     },
     {
