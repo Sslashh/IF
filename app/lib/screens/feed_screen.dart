@@ -296,7 +296,7 @@ class _FeedScreenState extends State<FeedScreen> {
                 ),
                 const SizedBox(height: 12),
                 const Text(
-                  'Crisp 60-word news cards about 700+ YouTubers, streamers, podcasters, and digital creators across 25+ categories.',
+                  'Crisp 60-word news cards about top YouTubers, streamers, podcasters, and digital creators across 25+ categories.',
                   style: TextStyle(
                     color: Colors.white70,
                     fontSize: 13.5,
