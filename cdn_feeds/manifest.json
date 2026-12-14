@@ -39,7 +39,7 @@
     {
       "slug": "lifestyle_vlogs_travel",
       "label": "Lifestyle, Vlogs & Travel",
-      "total_items": 31,
+      "total_items": 32,
       "pages": 2
     },
     {
@@ -99,7 +99,7 @@
     {
       "slug": "kids_family",
       "label": "Kids & Family",
-      "total_items": 9,
+      "total_items": 10,
       "pages": 1
     },
     {
@@ -141,7 +141,7 @@
     {
       "slug": "diy_crafts_home",
       "label": "DIY, Crafts & Home",
-      "total_items": 14,
+      "total_items": 15,
       "pages": 1
     },
     {
@@ -153,7 +153,7 @@
     {
       "slug": "new_budding_creators",
       "label": "New & Budding Creators",
-      "total_items": 2,
+      "total_items": 3,
       "pages": 1
     }
   ]
