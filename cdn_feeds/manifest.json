@@ -69,7 +69,7 @@
     {
       "slug": "finance_business",
       "label": "Finance & Business",
-      "total_items": 30,
+      "total_items": 31,
       "pages": 2
     },
     {
@@ -87,7 +87,7 @@
     {
       "slug": "education_learning",
       "label": "Education & Learning",
-      "total_items": 16,
+      "total_items": 17,
       "pages": 1
     },
     {
@@ -99,13 +99,13 @@
     {
       "slug": "kids_family",
       "label": "Kids & Family",
-      "total_items": 10,
+      "total_items": 11,
       "pages": 1
     },
     {
       "slug": "beauty_makeup",
       "label": "Beauty & Makeup",
-      "total_items": 21,
+      "total_items": 22,
       "pages": 1
     },
     {
@@ -129,7 +129,7 @@
     {
       "slug": "movies_tv_anime",
       "label": "Movies, TV & Anime",
-      "total_items": 18,
+      "total_items": 19,
       "pages": 1
     },
     {
