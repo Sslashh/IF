@@ -21,7 +21,7 @@
     {
       "slug": "entertainment",
       "label": "Entertainment",
-      "total_items": 28,
+      "total_items": 29,
       "pages": 2
     },
     {
@@ -69,13 +69,13 @@
     {
       "slug": "finance_business",
       "label": "Finance & Business",
-      "total_items": 31,
+      "total_items": 32,
       "pages": 2
     },
     {
       "slug": "music",
       "label": "Music",
-      "total_items": 17,
+      "total_items": 18,
       "pages": 1
     },
     {
@@ -141,7 +141,7 @@
     {
       "slug": "diy_crafts_home",
       "label": "DIY, Crafts & Home",
-      "total_items": 15,
+      "total_items": 16,
       "pages": 1
     },
     {
