@@ -21,13 +21,13 @@
     {
       "slug": "entertainment",
       "label": "Entertainment",
-      "total_items": 27,
+      "total_items": 28,
       "pages": 2
     },
     {
       "slug": "comedy",
       "label": "Comedy",
-      "total_items": 31,
+      "total_items": 32,
       "pages": 2
     },
     {
@@ -45,7 +45,7 @@
     {
       "slug": "tech",
       "label": "Tech",
-      "total_items": 10,
+      "total_items": 11,
       "pages": 1
     },
     {
