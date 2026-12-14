@@ -15,13 +15,13 @@
     {
       "slug": "gaming_esports",
       "label": "Gaming & Esports",
-      "total_items": 50,
-      "pages": 2
+      "total_items": 51,
+      "pages": 3
     },
     {
       "slug": "entertainment",
       "label": "Entertainment",
-      "total_items": 36,
+      "total_items": 37,
       "pages": 2
     },
     {
@@ -33,13 +33,13 @@
     {
       "slug": "podcasts",
       "label": "Podcasts",
-      "total_items": 32,
+      "total_items": 33,
       "pages": 2
     },
     {
       "slug": "lifestyle_vlogs_travel",
       "label": "Lifestyle, Vlogs & Travel",
-      "total_items": 37,
+      "total_items": 38,
       "pages": 2
     },
     {
