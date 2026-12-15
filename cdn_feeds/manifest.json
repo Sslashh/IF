@@ -21,7 +21,7 @@
     {
       "slug": "entertainment",
       "label": "Entertainment",
-      "total_items": 37,
+      "total_items": 38,
       "pages": 2
     },
     {
@@ -33,7 +33,7 @@
     {
       "slug": "podcasts",
       "label": "Podcasts",
-      "total_items": 36,
+      "total_items": 37,
       "pages": 2
     },
     {
@@ -63,13 +63,13 @@
     {
       "slug": "food_cooking",
       "label": "Food & Cooking",
-      "total_items": 45,
+      "total_items": 46,
       "pages": 2
     },
     {
       "slug": "finance_business",
       "label": "Finance & Business",
-      "total_items": 40,
+      "total_items": 41,
       "pages": 2
     },
     {
