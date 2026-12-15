@@ -1,10 +1,9 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:url_launcher/url_launcher.dart';
-
 import '../core/categories.dart';
 import '../repositories/bookmark_repository.dart';
+import 'in_app_browser_screen.dart';
 
 class BookmarksScreen extends StatelessWidget {
   final BookmarkRepository bookmarks;
@@ -68,12 +67,11 @@ class BookmarksScreen extends StatelessWidget {
               final card = items[index];
               final cat = categoryBySlug(card.category);
               return InkWell(
-                onTap: () {
-                  final uri = Uri.tryParse(card.sourceUrl);
-                  if (uri != null) {
-                    launchUrl(uri, mode: LaunchMode.externalApplication);
-                  }
-                },
+                onTap: () => openSourceUrl(
+                  context,
+                  url: card.sourceUrl,
+                  title: card.title,
+                ),
                 borderRadius: BorderRadius.circular(20),
                 child: Container(
                   padding: const EdgeInsets.all(12),

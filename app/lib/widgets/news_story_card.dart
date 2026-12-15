@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../core/categories.dart';
 import '../models/news_card.dart';
+import '../screens/in_app_browser_screen.dart';
 
 class NewsStoryCard extends StatelessWidget {
   final NewsCardModel card;
@@ -46,14 +46,11 @@ class NewsStoryCard extends StatelessWidget {
   }
 
   Future<void> _openSource(BuildContext context) async {
-    final uri = Uri.tryParse(card.sourceUrl);
-    if (uri == null) return;
-    final launched = await launchUrl(uri, mode: LaunchMode.externalApplication);
-    if (!launched && context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not open source link')),
-      );
-    }
+    await openSourceUrl(
+      context,
+      url: card.sourceUrl,
+      title: card.title,
+    );
   }
 
   void _shareCard() {
