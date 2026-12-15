@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - 'app/**'
+      - '.github/workflows/build_android.yml'
 
 jobs:
   build-apk:
