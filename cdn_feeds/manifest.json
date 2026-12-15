@@ -15,7 +15,7 @@
     {
       "slug": "gaming_esports",
       "label": "Gaming & Esports",
-      "total_items": 52,
+      "total_items": 53,
       "pages": 3
     },
     {
@@ -33,13 +33,13 @@
     {
       "slug": "podcasts",
       "label": "Podcasts",
-      "total_items": 35,
+      "total_items": 36,
       "pages": 2
     },
     {
       "slug": "lifestyle_vlogs_travel",
       "label": "Lifestyle, Vlogs & Travel",
-      "total_items": 39,
+      "total_items": 40,
       "pages": 2
     },
     {
@@ -63,13 +63,13 @@
     {
       "slug": "food_cooking",
       "label": "Food & Cooking",
-      "total_items": 44,
+      "total_items": 45,
       "pages": 2
     },
     {
       "slug": "finance_business",
       "label": "Finance & Business",
-      "total_items": 39,
+      "total_items": 40,
       "pages": 2
     },
     {
@@ -123,7 +123,7 @@
     {
       "slug": "motivation_self_improvement",
       "label": "Motivation & Self-Improvement",
-      "total_items": 27,
+      "total_items": 28,
       "pages": 2
     },
     {
@@ -141,7 +141,7 @@
     {
       "slug": "diy_crafts_home",
       "label": "DIY, Crafts & Home",
-      "total_items": 17,
+      "total_items": 18,
       "pages": 1
     },
     {
