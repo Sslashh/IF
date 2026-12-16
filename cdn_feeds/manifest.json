@@ -27,7 +27,7 @@
     {
       "slug": "comedy",
       "label": "Comedy",
-      "total_items": 46,
+      "total_items": 47,
       "pages": 2
     },
     {
@@ -39,7 +39,7 @@
     {
       "slug": "lifestyle_vlogs_travel",
       "label": "Lifestyle, Vlogs & Travel",
-      "total_items": 46,
+      "total_items": 47,
       "pages": 2
     },
     {
@@ -57,13 +57,13 @@
     {
       "slug": "fitness_sports",
       "label": "Fitness & Sports",
-      "total_items": 43,
+      "total_items": 44,
       "pages": 2
     },
     {
       "slug": "food_cooking",
       "label": "Food & Cooking",
-      "total_items": 57,
+      "total_items": 58,
       "pages": 3
     },
     {
@@ -75,7 +75,7 @@
     {
       "slug": "music",
       "label": "Music",
-      "total_items": 22,
+      "total_items": 23,
       "pages": 1
     },
     {
@@ -123,13 +123,13 @@
     {
       "slug": "motivation_self_improvement",
       "label": "Motivation & Self-Improvement",
-      "total_items": 31,
+      "total_items": 32,
       "pages": 2
     },
     {
       "slug": "movies_tv_anime",
       "label": "Movies, TV & Anime",
-      "total_items": 27,
+      "total_items": 28,
       "pages": 2
     },
     {
