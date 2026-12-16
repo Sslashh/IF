@@ -21,7 +21,7 @@
     {
       "slug": "entertainment",
       "label": "Entertainment",
-      "total_items": 43,
+      "total_items": 45,
       "pages": 2
     },
     {
@@ -33,7 +33,7 @@
     {
       "slug": "podcasts",
       "label": "Podcasts",
-      "total_items": 49,
+      "total_items": 50,
       "pages": 2
     },
     {
@@ -63,19 +63,19 @@
     {
       "slug": "food_cooking",
       "label": "Food & Cooking",
-      "total_items": 63,
+      "total_items": 64,
       "pages": 3
     },
     {
       "slug": "finance_business",
       "label": "Finance & Business",
-      "total_items": 56,
+      "total_items": 57,
       "pages": 3
     },
     {
       "slug": "music",
       "label": "Music",
-      "total_items": 23,
+      "total_items": 24,
       "pages": 1
     },
     {
@@ -99,7 +99,7 @@
     {
       "slug": "kids_family",
       "label": "Kids & Family",
-      "total_items": 15,
+      "total_items": 16,
       "pages": 1
     },
     {
@@ -123,7 +123,7 @@
     {
       "slug": "motivation_self_improvement",
       "label": "Motivation & Self-Improvement",
-      "total_items": 36,
+      "total_items": 37,
       "pages": 2
     },
     {
