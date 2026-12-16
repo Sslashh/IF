@@ -51,7 +51,7 @@
     {
       "slug": "fashion",
       "label": "Fashion",
-      "total_items": 22,
+      "total_items": 23,
       "pages": 1
     },
     {
@@ -69,13 +69,13 @@
     {
       "slug": "finance_business",
       "label": "Finance & Business",
-      "total_items": 59,
+      "total_items": 60,
       "pages": 3
     },
     {
       "slug": "music",
       "label": "Music",
-      "total_items": 24,
+      "total_items": 25,
       "pages": 1
     },
     {
@@ -123,7 +123,7 @@
     {
       "slug": "motivation_self_improvement",
       "label": "Motivation & Self-Improvement",
-      "total_items": 38,
+      "total_items": 39,
       "pages": 2
     },
     {
