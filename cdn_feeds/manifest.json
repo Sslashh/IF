@@ -21,7 +21,7 @@
     {
       "slug": "entertainment",
       "label": "Entertainment",
-      "total_items": 42,
+      "total_items": 43,
       "pages": 2
     },
     {
@@ -63,13 +63,13 @@
     {
       "slug": "food_cooking",
       "label": "Food & Cooking",
-      "total_items": 60,
+      "total_items": 61,
       "pages": 3
     },
     {
       "slug": "finance_business",
       "label": "Finance & Business",
-      "total_items": 55,
+      "total_items": 56,
       "pages": 3
     },
     {
@@ -111,7 +111,7 @@
     {
       "slug": "auto_bikes",
       "label": "Auto & Bikes",
-      "total_items": 30,
+      "total_items": 31,
       "pages": 2
     },
     {
@@ -141,7 +141,7 @@
     {
       "slug": "diy_crafts_home",
       "label": "DIY, Crafts & Home",
-      "total_items": 23,
+      "total_items": 24,
       "pages": 1
     },
     {
