@@ -33,7 +33,7 @@
     {
       "slug": "podcasts",
       "label": "Podcasts",
-      "total_items": 52,
+      "total_items": 53,
       "pages": 3
     },
     {
@@ -81,7 +81,7 @@
     {
       "slug": "science",
       "label": "Science",
-      "total_items": 17,
+      "total_items": 18,
       "pages": 1
     },
     {
@@ -99,7 +99,7 @@
     {
       "slug": "kids_family",
       "label": "Kids & Family",
-      "total_items": 19,
+      "total_items": 20,
       "pages": 1
     },
     {
@@ -129,7 +129,7 @@
     {
       "slug": "movies_tv_anime",
       "label": "Movies, TV & Anime",
-      "total_items": 31,
+      "total_items": 32,
       "pages": 2
     },
     {
