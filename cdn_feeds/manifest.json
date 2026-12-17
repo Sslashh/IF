@@ -27,7 +27,7 @@
     {
       "slug": "comedy",
       "label": "Comedy",
-      "total_items": 59,
+      "total_items": 60,
       "pages": 3
     },
     {
@@ -63,8 +63,8 @@
     {
       "slug": "food_cooking",
       "label": "Food & Cooking",
-      "total_items": 75,
-      "pages": 3
+      "total_items": 76,
+      "pages": 4
     },
     {
       "slug": "finance_business",
@@ -105,7 +105,7 @@
     {
       "slug": "beauty_makeup",
       "label": "Beauty & Makeup",
-      "total_items": 35,
+      "total_items": 36,
       "pages": 2
     },
     {
