@@ -63,13 +63,13 @@
     {
       "slug": "food_cooking",
       "label": "Food & Cooking",
-      "total_items": 77,
+      "total_items": 78,
       "pages": 4
     },
     {
       "slug": "finance_business",
       "label": "Finance & Business",
-      "total_items": 65,
+      "total_items": 66,
       "pages": 3
     },
     {
@@ -111,7 +111,7 @@
     {
       "slug": "auto_bikes",
       "label": "Auto & Bikes",
-      "total_items": 35,
+      "total_items": 36,
       "pages": 2
     },
     {
