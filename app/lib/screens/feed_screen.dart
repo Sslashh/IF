@@ -11,6 +11,7 @@ import '../repositories/follow_repository.dart';
 import '../repositories/news_repository.dart';
 import '../services/location_service.dart';
 import '../services/translation_service.dart';
+import '../services/tts_service.dart';
 import '../widgets/brand_logo.dart';
 import '../widgets/category_bar.dart';
 import '../widgets/news_story_card.dart';
@@ -38,6 +39,7 @@ class _FeedScreenState extends State<FeedScreen> {
   final GlobalKey<ReelsDeckViewState> _deckKey = GlobalKey<ReelsDeckViewState>();
   final LocationService _locationService = LocationService();
   final TranslationService _translationService = TranslationService();
+  final TtsService _ttsService = TtsService();
   int _selectedCategoryIndex = 0;
   int _currentCardIndex = 0;
   List<NewsCardModel> _items = [];
@@ -64,10 +66,117 @@ class _FeedScreenState extends State<FeedScreen> {
     _initLocationAndLoad();
   }
 
+  @override
+  void dispose() {
+    _ttsService.dispose();
+    super.dispose();
+  }
+
   Future<void> _initLocationAndLoad() async {
+    await _ttsService.init();
     _userLocation = await _locationService.loadSaved();
     _langCode = await _translationService.loadSavedLanguage();
     await _loadCategory(0);
+  }
+
+  void _openVoicePicker(NewsCardModel activeCard) {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: AppPalette.onyxSurface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (ctx) {
+        return ListenableBuilder(
+          listenable: _ttsService,
+          builder: (context, _) {
+            return SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(18, 16, 18, 20),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Choose Voice',
+                      style: GoogleFonts.poppins(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
+                        color: Colors.white,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    ...TtsVoiceStyle.values.map((style) {
+                      final active = _ttsService.voiceStyle == style;
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: 8),
+                        child: ListTile(
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14),
+                            side: BorderSide(
+                              color: active
+                                  ? AppPalette.tropicalMint
+                                  : Colors.white.withValues(alpha: 0.12),
+                            ),
+                          ),
+                          tileColor: active
+                              ? AppPalette.electricIndigo.withValues(alpha: 0.25)
+                              : AppPalette.onyxBlack,
+                          leading: Icon(
+                            style == TtsVoiceStyle.female
+                                ? Icons.record_voice_over_rounded
+                                : style == TtsVoiceStyle.male
+                                    ? Icons.graphic_eq_rounded
+                                    : Icons.mic_rounded,
+                            color: active
+                                ? AppPalette.tropicalMint
+                                : Colors.white70,
+                          ),
+                          title: Text(
+                            style.label,
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          subtitle: Text(
+                            style.subtitle,
+                            style: const TextStyle(
+                              color: Colors.white54,
+                              fontSize: 12,
+                            ),
+                          ),
+                          trailing: active
+                              ? const Icon(
+                                  Icons.check_circle_rounded,
+                                  color: AppPalette.tropicalMint,
+                                )
+                              : null,
+                          onTap: () async {
+                            final wasSpeaking = _ttsService.speakingCardId != null;
+                            await _ttsService.setVoiceStyle(style);
+                            if (ctx.mounted) Navigator.of(ctx).pop();
+                            if (wasSpeaking) {
+                              await _ttsService.stop();
+                              await _ttsService.toggleSpeak(
+                                cardId: activeCard.id,
+                                title: activeCard.title,
+                                summary: activeCard.summary,
+                                langCode: _langCode,
+                              );
+                            }
+                          },
+                        ),
+                      );
+                    }),
+                  ],
+                ),
+              ),
+            );
+          },
+        );
+      },
+    );
   }
 
   Future<void> _translateVisible(int centerIndex) async {
@@ -1115,6 +1224,7 @@ class _FeedScreenState extends State<FeedScreen> {
       onPullToRefresh: () =>
           _loadCategory(_selectedCategoryIndex, forceRefresh: true),
       onPageChanged: (index) {
+        _ttsService.stop();
         _currentCardIndex = index;
         _savedCardIndices[_activeCategory.slug] = index;
         _precacheUpcoming(index);
@@ -1147,6 +1257,7 @@ class _FeedScreenState extends State<FeedScreen> {
           listenable: Listenable.merge([
             widget.bookmarkRepository,
             widget.followRepository,
+            _ttsService,
           ]),
           builder: (context, _) {
             final primary = card.creators.isNotEmpty ? card.creators.first : null;
@@ -1165,6 +1276,15 @@ class _FeedScreenState extends State<FeedScreen> {
               ),
               onToggleBookmark: () =>
                   widget.bookmarkRepository.toggle(card),
+              isSpeaking: _ttsService.isSpeakingCard(card.id),
+              onSpeakTap: () => _ttsService.toggleSpeak(
+                cardId: card.id,
+                title: card.title,
+                summary: card.summary,
+                langCode: _langCode,
+              ),
+              voiceLabel: _ttsService.voiceStyle.label,
+              onVoiceTap: () => _openVoicePicker(card),
               onRefreshTap: () =>
                   _loadCategory(_selectedCategoryIndex, forceRefresh: true),
               onSearchTap: () {
