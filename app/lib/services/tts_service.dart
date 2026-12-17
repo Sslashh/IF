@@ -7,37 +7,44 @@ enum TtsVoiceStyle {
     id: 'female',
     label: 'Female',
     subtitle: 'Clear & warm tone',
-    pitch: 1.16,
-    rate: 0.49,
+    pitch: 1.18,
+    mobileRate: 0.49,
+    webRate: 0.98,
   ),
   male(
     id: 'male',
     label: 'Male',
     subtitle: 'Calm & natural tone',
-    pitch: 0.84,
-    rate: 0.48,
+    pitch: 0.80,
+    mobileRate: 0.48,
+    webRate: 0.95,
   ),
   anchor(
     id: 'anchor',
     label: 'Anchor',
     subtitle: 'Crisp newsroom pace',
     pitch: 0.98,
-    rate: 0.56,
+    mobileRate: 0.56,
+    webRate: 1.12,
   );
 
   final String id;
   final String label;
   final String subtitle;
   final double pitch;
-  final double rate;
+  final double mobileRate;
+  final double webRate;
 
   const TtsVoiceStyle({
     required this.id,
     required this.label,
     required this.subtitle,
     required this.pitch,
-    required this.rate,
+    required this.mobileRate,
+    required this.webRate,
   });
+
+  double get rate => kIsWeb ? webRate : mobileRate;
 
   static TtsVoiceStyle fromId(String? id) {
     return TtsVoiceStyle.values.firstWhere(
@@ -54,6 +61,7 @@ class TtsService extends ChangeNotifier {
   bool _initialized = false;
   TtsVoiceStyle _voiceStyle = TtsVoiceStyle.female;
   String? _speakingCardId;
+  List<Map<String, String>> _cachedVoices = const [];
 
   TtsVoiceStyle get voiceStyle => _voiceStyle;
   String? get speakingCardId => _speakingCardId;
@@ -66,6 +74,9 @@ class TtsService extends ChangeNotifier {
     final prefs = await SharedPreferences.getInstance();
     _voiceStyle = TtsVoiceStyle.fromId(prefs.getString(_prefKey));
 
+    _tts.setStartHandler(() {
+      notifyListeners();
+    });
     _tts.setCompletionHandler(() {
       _speakingCardId = null;
       notifyListeners();
@@ -82,7 +93,29 @@ class TtsService extends ChangeNotifier {
     if (!kIsWeb) {
       await _tts.awaitSpeakCompletion(false);
     }
+    await _loadVoices();
     notifyListeners();
+  }
+
+  Future<void> _loadVoices() async {
+    try {
+      final rawVoices = await _tts.getVoices;
+      if (rawVoices is List) {
+        final list = <Map<String, String>>[];
+        for (final v in rawVoices) {
+          if (v is Map) {
+            final name = (v['name'] ?? '').toString();
+            final locale = (v['locale'] ?? '').toString();
+            if (name.isNotEmpty && locale.isNotEmpty) {
+              list.add({'name': name, 'locale': locale});
+            }
+          }
+        }
+        _cachedVoices = list;
+      }
+    } catch (_) {
+      // Ignore if engine doesn't expose voice list yet
+    }
   }
 
   Future<void> setVoiceStyle(TtsVoiceStyle style) async {
@@ -118,55 +151,67 @@ class TtsService extends ChangeNotifier {
   }
 
   Future<void> _applyVoice(String locale) async {
-    await _tts.setLanguage(locale);
-    await _tts.setPitch(_voiceStyle.pitch);
-    await _tts.setSpeechRate(_voiceStyle.rate);
+    if (_cachedVoices.isEmpty) {
+      await _loadVoices();
+    }
+
+    final langPrefix = locale.split('-').first.toLowerCase();
+    final matching = _cachedVoices
+        .where((v) => v['locale']!.toLowerCase().startsWith(langPrefix))
+        .toList();
+
+    final targetLocale = matching.isNotEmpty
+        ? matching.first['locale']!
+        : (langPrefix == 'en' ? 'en-US' : locale);
 
     try {
-      final rawVoices = await _tts.getVoices;
-      if (rawVoices is List && rawVoices.isNotEmpty) {
-        final langPrefix = locale.split('-').first.toLowerCase();
-        final matching = <Map<String, String>>[];
-        for (final v in rawVoices) {
-          if (v is Map) {
-            final name = (v['name'] ?? '').toString();
-            final vLoc = (v['locale'] ?? '').toString().toLowerCase();
-            if (vLoc.startsWith(langPrefix)) {
-              matching.add({'name': name, 'locale': (v['locale'] ?? '').toString()});
-            }
-          }
+      await _tts.setLanguage(targetLocale);
+    } catch (_) {}
+
+    await _tts.setPitch(_voiceStyle.pitch);
+    await _tts.setSpeechRate(_voiceStyle.rate);
+    await _tts.setVolume(1.0);
+
+    if (matching.isNotEmpty) {
+      try {
+        Map<String, String> chosen;
+        if (_voiceStyle == TtsVoiceStyle.female) {
+          chosen = matching.firstWhere(
+            (v) {
+              final n = v['name']!.toLowerCase();
+              return n.contains('female') ||
+                  n.contains('neerja') ||
+                  n.contains('heera') ||
+                  n.contains('zira') ||
+                  n.contains('aria') ||
+                  n.contains('samantha') ||
+                  n.contains('swara') ||
+                  n.contains('sfg');
+            },
+            orElse: () => matching.first,
+          );
+        } else if (_voiceStyle == TtsVoiceStyle.male) {
+          chosen = matching.firstWhere(
+            (v) {
+              final n = v['name']!.toLowerCase();
+              return n.contains('male') ||
+                  n.contains('rishi') ||
+                  n.contains('prabhat') ||
+                  n.contains('david') ||
+                  n.contains('mark') ||
+                  n.contains('guy') ||
+                  n.contains('daniel') ||
+                  n.contains('madhur');
+            },
+            orElse: () => matching.last,
+          );
+        } else {
+          chosen = matching[matching.length ~/ 2];
         }
-        if (matching.isNotEmpty) {
-          Map<String, String>? chosen;
-          if (_voiceStyle == TtsVoiceStyle.female) {
-            chosen = matching.firstWhere(
-              (v) =>
-                  v['name']!.toLowerCase().contains('female') ||
-                  v['name']!.toLowerCase().contains('sfg') ||
-                  v['name']!.toLowerCase().contains('neerja') ||
-                  v['name']!.toLowerCase().contains('heera') ||
-                  v['name']!.toLowerCase().contains('samantha') ||
-                  v['name']!.toLowerCase().contains('swara'),
-              orElse: () => matching.first,
-            );
-          } else if (_voiceStyle == TtsVoiceStyle.male) {
-            chosen = matching.firstWhere(
-              (v) =>
-                  v['name']!.toLowerCase().contains('male') ||
-                  v['name']!.toLowerCase().contains('rishi') ||
-                  v['name']!.toLowerCase().contains('prabhat') ||
-                  v['name']!.toLowerCase().contains('daniel') ||
-                  v['name']!.toLowerCase().contains('madhur'),
-              orElse: () => matching.last,
-            );
-          } else {
-            chosen = matching[matching.length ~/ 2];
-          }
-          await _tts.setVoice(chosen);
-        }
+        await _tts.setVoice(chosen);
+      } catch (_) {
+        // Pitch & speech rate still differentiate the 3 voices cleanly
       }
-    } catch (_) {
-      // Pitch & speech rate still differentiate the 3 voices cleanly
     }
   }
 
@@ -182,13 +227,23 @@ class TtsService extends ChangeNotifier {
       return;
     }
 
-    await _tts.stop();
+    if (_speakingCardId != null) {
+      await _tts.stop();
+      if (kIsWeb) {
+        await Future.delayed(const Duration(milliseconds: 60));
+      }
+    }
+
     _speakingCardId = cardId;
     notifyListeners();
 
     final locale = _toLocale(langCode);
     await _applyVoice(locale);
-    await _tts.speak('$title. $summary');
+    final result = await _tts.speak('$title. $summary');
+    if (result == 0) {
+      _speakingCardId = null;
+      notifyListeners();
+    }
   }
 
   Future<void> stop() async {

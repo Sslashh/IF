@@ -338,6 +338,134 @@ class NewsStoryCard extends StatelessWidget {
                                 ),
                               ),
                             ),
+                            if (onSpeakTap != null)
+                              Padding(
+                                padding: const EdgeInsets.only(top: 6, right: 26),
+                                child: Align(
+                                  alignment: Alignment.centerRight,
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 6,
+                                      vertical: 4,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: isSpeaking
+                                          ? AppPalette.tropicalMint
+                                              .withValues(alpha: 0.14)
+                                          : AppPalette.onyxDock,
+                                      borderRadius: BorderRadius.circular(20),
+                                      border: Border.all(
+                                        color: isSpeaking
+                                            ? AppPalette.tropicalMint
+                                                .withValues(alpha: 0.7)
+                                            : Colors.white
+                                                .withValues(alpha: 0.12),
+                                      ),
+                                    ),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        InkWell(
+                                          onTap: () {
+                                            HapticFeedback.selectionClick();
+                                            onSpeakTap!();
+                                          },
+                                          borderRadius:
+                                              BorderRadius.circular(14),
+                                          child: Padding(
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 6,
+                                              vertical: 2,
+                                            ),
+                                            child: Row(
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: [
+                                                Icon(
+                                                  isSpeaking
+                                                      ? Icons.stop_rounded
+                                                      : Icons.volume_up_rounded,
+                                                  size: 16,
+                                                  color: isSpeaking
+                                                      ? AppPalette.tropicalMint
+                                                      : Colors.white,
+                                                ),
+                                                const SizedBox(width: 4),
+                                                Text(
+                                                  isSpeaking
+                                                      ? 'Stop'
+                                                      : 'Listen',
+                                                  style: TextStyle(
+                                                    fontSize: 11,
+                                                    fontWeight: FontWeight.w700,
+                                                    color: isSpeaking
+                                                        ? AppPalette
+                                                            .tropicalMint
+                                                        : Colors.white,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                        if (onVoiceTap != null &&
+                                            voiceLabel != null) ...[
+                                          Container(
+                                            width: 1,
+                                            height: 14,
+                                            margin: const EdgeInsets.symmetric(
+                                              horizontal: 4,
+                                            ),
+                                            color: Colors.white
+                                                .withValues(alpha: 0.15),
+                                          ),
+                                          InkWell(
+                                            onTap: () {
+                                              HapticFeedback.selectionClick();
+                                              onVoiceTap!();
+                                            },
+                                            borderRadius:
+                                                BorderRadius.circular(12),
+                                            child: Padding(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                horizontal: 6,
+                                                vertical: 2,
+                                              ),
+                                              child: Row(
+                                                mainAxisSize: MainAxisSize.min,
+                                                children: [
+                                                  Text(
+                                                    voiceLabel!,
+                                                    style: TextStyle(
+                                                      fontSize: 10.5,
+                                                      fontWeight:
+                                                          FontWeight.w700,
+                                                      color: isSpeaking
+                                                          ? AppPalette
+                                                              .tropicalMint
+                                                          : Colors.white70,
+                                                    ),
+                                                  ),
+                                                  const SizedBox(width: 1),
+                                                  Icon(
+                                                    Icons
+                                                        .keyboard_arrow_down_rounded,
+                                                    size: 13,
+                                                    color: isSpeaking
+                                                        ? AppPalette
+                                                            .tropicalMint
+                                                        : Colors.white54,
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
                           ],
                         ),
                       ),
@@ -365,77 +493,6 @@ class NewsStoryCard extends StatelessWidget {
                       color: Colors.white,
                       onTap: _shareCard,
                     ),
-                    if (onSpeakTap != null)
-                      Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          _CircleIconButton(
-                            icon: isSpeaking
-                                ? Icons.stop_rounded
-                                : Icons.volume_up_rounded,
-                            color: isSpeaking
-                                ? AppPalette.tropicalMint
-                                : Colors.white,
-                            backgroundColor: isSpeaking
-                                ? AppPalette.tropicalMint.withValues(alpha: 0.16)
-                                : const Color(0xFF1C1C2E),
-                            onTap: () {
-                              HapticFeedback.selectionClick();
-                              onSpeakTap!();
-                            },
-                          ),
-                          if (onVoiceTap != null && voiceLabel != null) ...[
-                            const SizedBox(width: 5),
-                            InkWell(
-                              onTap: () {
-                                HapticFeedback.selectionClick();
-                                onVoiceTap!();
-                              },
-                              borderRadius: BorderRadius.circular(12),
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 8,
-                                  vertical: 5,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: const Color(0xFF1C1C2E),
-                                  borderRadius: BorderRadius.circular(12),
-                                  border: Border.all(
-                                    color: isSpeaking
-                                        ? AppPalette.tropicalMint.withValues(
-                                            alpha: 0.6,
-                                          )
-                                        : Colors.white.withValues(alpha: 0.12),
-                                  ),
-                                ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Text(
-                                      voiceLabel!,
-                                      style: TextStyle(
-                                        fontSize: 10.5,
-                                        fontWeight: FontWeight.w700,
-                                        color: isSpeaking
-                                            ? AppPalette.tropicalMint
-                                            : Colors.white70,
-                                      ),
-                                    ),
-                                    const SizedBox(width: 2),
-                                    Icon(
-                                      Icons.keyboard_arrow_down_rounded,
-                                      size: 13,
-                                      color: isSpeaking
-                                          ? AppPalette.tropicalMint
-                                          : Colors.white54,
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ],
-                        ],
-                      ),
                     if (onRefreshTap != null)
                       _CircleIconButton(
                         icon: Icons.refresh_rounded,
