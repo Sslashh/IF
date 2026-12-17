@@ -1,31 +1,34 @@
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../core/config.dart';
 
 enum TtsVoiceStyle {
   female(
     id: 'female',
     label: 'Female',
-    subtitle: 'Clear & warm tone',
-    pitch: 1.18,
-    mobileRate: 0.49,
-    webRate: 0.98,
+    subtitle: 'Neerja Neural (Warm & clear)',
+    pitch: 1.0,
+    mobileRate: 0.50,
+    webRate: 1.0,
   ),
   male(
     id: 'male',
     label: 'Male',
-    subtitle: 'Calm & natural tone',
-    pitch: 0.80,
-    mobileRate: 0.48,
-    webRate: 0.95,
+    subtitle: 'Prabhat Neural (Deep & natural)',
+    pitch: 1.0,
+    mobileRate: 0.50,
+    webRate: 1.0,
   ),
   anchor(
     id: 'anchor',
     label: 'Anchor',
-    subtitle: 'Crisp newsroom pace',
-    pitch: 0.98,
-    mobileRate: 0.56,
-    webRate: 1.12,
+    subtitle: 'Andrew Neural (Newsroom pace)',
+    pitch: 1.0,
+    mobileRate: 0.55,
+    webRate: 1.1,
   );
 
   final String id;
@@ -57,11 +60,11 @@ enum TtsVoiceStyle {
 class TtsService extends ChangeNotifier {
   static const String _prefKey = 'tts_voice_style_v1';
 
-  final FlutterTts _tts = FlutterTts();
+  final AudioPlayer _player = AudioPlayer();
+  final FlutterTts _fallbackTts = FlutterTts();
   bool _initialized = false;
   TtsVoiceStyle _voiceStyle = TtsVoiceStyle.female;
   String? _speakingCardId;
-  List<Map<String, String>> _cachedVoices = const [];
 
   TtsVoiceStyle get voiceStyle => _voiceStyle;
   String? get speakingCardId => _speakingCardId;
@@ -74,48 +77,30 @@ class TtsService extends ChangeNotifier {
     final prefs = await SharedPreferences.getInstance();
     _voiceStyle = TtsVoiceStyle.fromId(prefs.getString(_prefKey));
 
-    _tts.setStartHandler(() {
-      notifyListeners();
+    _player.onPlayerComplete.listen((_) {
+      if (_speakingCardId != null) {
+        _speakingCardId = null;
+        notifyListeners();
+      }
     });
-    _tts.setCompletionHandler(() {
+
+    _fallbackTts.setCompletionHandler(() {
       _speakingCardId = null;
       notifyListeners();
     });
-    _tts.setCancelHandler(() {
+    _fallbackTts.setCancelHandler(() {
       _speakingCardId = null;
       notifyListeners();
     });
-    _tts.setErrorHandler((_) {
+    _fallbackTts.setErrorHandler((_) {
       _speakingCardId = null;
       notifyListeners();
     });
 
     if (!kIsWeb) {
-      await _tts.awaitSpeakCompletion(false);
+      await _fallbackTts.awaitSpeakCompletion(false);
     }
-    await _loadVoices();
     notifyListeners();
-  }
-
-  Future<void> _loadVoices() async {
-    try {
-      final rawVoices = await _tts.getVoices;
-      if (rawVoices is List) {
-        final list = <Map<String, String>>[];
-        for (final v in rawVoices) {
-          if (v is Map) {
-            final name = (v['name'] ?? '').toString();
-            final locale = (v['locale'] ?? '').toString();
-            if (name.isNotEmpty && locale.isNotEmpty) {
-              list.add({'name': name, 'locale': locale});
-            }
-          }
-        }
-        _cachedVoices = list;
-      }
-    } catch (_) {
-      // Ignore if engine doesn't expose voice list yet
-    }
   }
 
   Future<void> setVoiceStyle(TtsVoiceStyle style) async {
@@ -125,7 +110,7 @@ class TtsService extends ChangeNotifier {
     notifyListeners();
   }
 
-  String _toLocale(String langCode) {
+  String _toFallbackLocale(String langCode) {
     switch (langCode) {
       case 'hi':
         return 'hi-IN';
@@ -146,72 +131,7 @@ class TtsService extends ChangeNotifier {
       case 'pa':
         return 'pa-IN';
       default:
-        return 'en-IN';
-    }
-  }
-
-  Future<void> _applyVoice(String locale) async {
-    if (_cachedVoices.isEmpty) {
-      await _loadVoices();
-    }
-
-    final langPrefix = locale.split('-').first.toLowerCase();
-    final matching = _cachedVoices
-        .where((v) => v['locale']!.toLowerCase().startsWith(langPrefix))
-        .toList();
-
-    final targetLocale = matching.isNotEmpty
-        ? matching.first['locale']!
-        : (langPrefix == 'en' ? 'en-US' : locale);
-
-    try {
-      await _tts.setLanguage(targetLocale);
-    } catch (_) {}
-
-    await _tts.setPitch(_voiceStyle.pitch);
-    await _tts.setSpeechRate(_voiceStyle.rate);
-    await _tts.setVolume(1.0);
-
-    if (matching.isNotEmpty) {
-      try {
-        Map<String, String> chosen;
-        if (_voiceStyle == TtsVoiceStyle.female) {
-          chosen = matching.firstWhere(
-            (v) {
-              final n = v['name']!.toLowerCase();
-              return n.contains('female') ||
-                  n.contains('neerja') ||
-                  n.contains('heera') ||
-                  n.contains('zira') ||
-                  n.contains('aria') ||
-                  n.contains('samantha') ||
-                  n.contains('swara') ||
-                  n.contains('sfg');
-            },
-            orElse: () => matching.first,
-          );
-        } else if (_voiceStyle == TtsVoiceStyle.male) {
-          chosen = matching.firstWhere(
-            (v) {
-              final n = v['name']!.toLowerCase();
-              return n.contains('male') ||
-                  n.contains('rishi') ||
-                  n.contains('prabhat') ||
-                  n.contains('david') ||
-                  n.contains('mark') ||
-                  n.contains('guy') ||
-                  n.contains('daniel') ||
-                  n.contains('madhur');
-            },
-            orElse: () => matching.last,
-          );
-        } else {
-          chosen = matching[matching.length ~/ 2];
-        }
-        await _tts.setVoice(chosen);
-      } catch (_) {
-        // Pitch & speech rate still differentiate the 3 voices cleanly
-      }
+        return 'en-US';
     }
   }
 
@@ -229,25 +149,39 @@ class TtsService extends ChangeNotifier {
       return;
     }
 
-    if (_speakingCardId != null) {
-      if (kIsWeb) {
-        _tts.stop();
-      } else {
-        await _tts.stop();
-      }
-    }
+    await _player.stop();
+    await _fallbackTts.stop();
 
     _speakingCardId = cardId;
     notifyListeners();
 
-    final locale = _toLocale(langCode);
-    if (kIsWeb) {
-      // Fire synchronously within the click gesture so Chrome allows speechSynthesis.speak()
-      _applyVoice(locale);
-      _tts.speak('$title. $summary');
-    } else {
-      await _applyVoice(locale);
-      await _tts.speak('$title. $summary');
+    final text = '$title. $summary';
+
+    if (AppConfig.ttsBaseUrl.isNotEmpty) {
+      try {
+        final uri = Uri.parse(AppConfig.ttsBaseUrl).replace(
+          queryParameters: {
+            'text': text,
+            'lang': langCode,
+            'style': _voiceStyle.id,
+          },
+        );
+        await _player.play(UrlSource(uri.toString()));
+        return;
+      } catch (_) {
+        // Fall through to device TTS if offline or worker unreachable
+      }
+    }
+
+    if (_speakingCardId != cardId) return;
+    try {
+      await _fallbackTts.setLanguage(_toFallbackLocale(langCode));
+      await _fallbackTts.setPitch(_voiceStyle.pitch);
+      await _fallbackTts.setSpeechRate(_voiceStyle.rate);
+      await _fallbackTts.speak(text);
+    } catch (_) {
+      _speakingCardId = null;
+      notifyListeners();
     }
   }
 
@@ -255,12 +189,14 @@ class TtsService extends ChangeNotifier {
     if (_speakingCardId == null) return;
     _speakingCardId = null;
     notifyListeners();
-    await _tts.stop();
+    await _player.stop();
+    await _fallbackTts.stop();
   }
 
   @override
   void dispose() {
-    _tts.stop();
+    _player.dispose();
+    _fallbackTts.stop();
     super.dispose();
   }
 }

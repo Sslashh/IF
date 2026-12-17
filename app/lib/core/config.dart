@@ -6,4 +6,8 @@ class AppConfig {
   /// Optional Cloudflare Pages / R2 CDN base URL for edge-cached JSON feeds.
   /// Leave empty to query Supabase directly; set when CDN hosting is enabled.
   static const String cdnFeedBaseUrl = 'https://theinfluencefeed.com/cdn_feeds';
+
+  /// Cloudflare Worker URL for Neural TTS audio streaming.
+  static const String ttsBaseUrl =
+      'https://influence-feed-tts.kumar-rahit25.workers.dev';
 }
