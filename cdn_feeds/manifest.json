@@ -21,13 +21,13 @@
     {
       "slug": "entertainment",
       "label": "Entertainment",
-      "total_items": 48,
+      "total_items": 49,
       "pages": 2
     },
     {
       "slug": "comedy",
       "label": "Comedy",
-      "total_items": 55,
+      "total_items": 56,
       "pages": 3
     },
     {
@@ -45,7 +45,7 @@
     {
       "slug": "tech",
       "label": "Tech",
-      "total_items": 18,
+      "total_items": 19,
       "pages": 1
     },
     {
@@ -141,7 +141,7 @@
     {
       "slug": "diy_crafts_home",
       "label": "DIY, Crafts & Home",
-      "total_items": 28,
+      "total_items": 29,
       "pages": 2
     },
     {
