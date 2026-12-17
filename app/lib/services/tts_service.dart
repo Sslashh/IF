@@ -221,16 +221,19 @@ class TtsService extends ChangeNotifier {
     required String summary,
     required String langCode,
   }) async {
-    await init();
+    if (!_initialized) {
+      await init();
+    }
     if (_speakingCardId == cardId) {
       await stop();
       return;
     }
 
     if (_speakingCardId != null) {
-      await _tts.stop();
       if (kIsWeb) {
-        await Future.delayed(const Duration(milliseconds: 60));
+        _tts.stop();
+      } else {
+        await _tts.stop();
       }
     }
 
@@ -238,8 +241,14 @@ class TtsService extends ChangeNotifier {
     notifyListeners();
 
     final locale = _toLocale(langCode);
-    await _applyVoice(locale);
-    await _tts.speak('$title. $summary');
+    if (kIsWeb) {
+      // Fire synchronously within the click gesture so Chrome allows speechSynthesis.speak()
+      _applyVoice(locale);
+      _tts.speak('$title. $summary');
+    } else {
+      await _applyVoice(locale);
+      await _tts.speak('$title. $summary');
+    }
   }
 
   Future<void> stop() async {
