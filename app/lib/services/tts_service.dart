@@ -9,7 +9,7 @@ enum TtsVoiceStyle {
   female(
     id: 'female',
     label: 'Female',
-    subtitle: 'Neerja Neural (Warm & clear)',
+    subtitle: 'Clear & warm (Indian English)',
     pitch: 1.0,
     mobileRate: 0.50,
     webRate: 1.0,
@@ -17,7 +17,7 @@ enum TtsVoiceStyle {
   male(
     id: 'male',
     label: 'Male',
-    subtitle: 'Prabhat Neural (Deep & natural)',
+    subtitle: 'Calm & deep (British Male)',
     pitch: 1.0,
     mobileRate: 0.50,
     webRate: 1.0,
@@ -25,7 +25,7 @@ enum TtsVoiceStyle {
   anchor(
     id: 'anchor',
     label: 'Anchor',
-    subtitle: 'Andrew Neural (Newsroom pace)',
+    subtitle: 'Crisp newsroom pace',
     pitch: 1.0,
     mobileRate: 0.55,
     webRate: 1.1,

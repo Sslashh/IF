@@ -2,7 +2,7 @@
 // Uses chunked Google TTS over HTTPS (zero WebSockets) with edge caching.
 
 const LANG_MAP = {
-  en: { female: "en-IN", male: "en-AU", anchor: "en-US" },
+  en: { female: "en-IN", male: "en-GB", anchor: "en-US" },
   hi: { female: "hi", male: "hi", anchor: "hi" },
   ta: { female: "ta", male: "ta", anchor: "ta" },
   te: { female: "te", male: "te", anchor: "te" },
