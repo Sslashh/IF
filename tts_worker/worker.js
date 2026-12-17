@@ -1,142 +1,49 @@
-// Cloudflare Worker: Free Neural TTS proxy for The Influence Feed
-// Streams Microsoft Edge Neural voices with CORS + edge caching.
+// Cloudflare Worker: Reliable Free TTS proxy for The Influence Feed
+// Uses chunked Google TTS over HTTPS (zero WebSockets) with edge caching.
 
-const VOICE_MAP = {
-  en: {
-    female: "en-IN-NeerjaExpressiveNeural",
-    male: "en-IN-PrabhatNeural",
-    anchor: "en-US-AndrewMultilingualNeural",
-  },
-  hi: {
-    female: "hi-IN-SwaraNeural",
-    male: "hi-IN-MadhurNeural",
-    anchor: "hi-IN-SwaraNeural",
-  },
-  ta: { female: "ta-IN-PallaviNeural", male: "ta-IN-ValluvarNeural", anchor: "ta-IN-PallaviNeural" },
-  te: { female: "te-IN-ShrutiNeural", male: "te-IN-MohanNeural", anchor: "te-IN-ShrutiNeural" },
-  bn: { female: "bn-IN-TanishaaNeural", male: "bn-IN-BashkarNeural", anchor: "bn-IN-TanishaaNeural" },
-  mr: { female: "mr-IN-AarohiNeural", male: "mr-IN-ManoharNeural", anchor: "mr-IN-AarohiNeural" },
-  kn: { female: "kn-IN-SapnaNeural", male: "kn-IN-GaganNeural", anchor: "kn-IN-SapnaNeural" },
-  ml: { female: "ml-IN-SobhanaNeural", male: "ml-IN-MidhunNeural", anchor: "ml-IN-SobhanaNeural" },
-  gu: { female: "gu-IN-DhwaniNeural", male: "gu-IN-NiranjanNeural", anchor: "gu-IN-DhwaniNeural" },
-  pa: { female: "pa-IN-GurpreetNeural", male: "pa-IN-GurpreetNeural", anchor: "pa-IN-GurpreetNeural" },
+const LANG_MAP = {
+  en: { female: "en-IN", male: "en-AU", anchor: "en-US" },
+  hi: { female: "hi", male: "hi", anchor: "hi" },
+  ta: { female: "ta", male: "ta", anchor: "ta" },
+  te: { female: "te", male: "te", anchor: "te" },
+  bn: { female: "bn", male: "bn", anchor: "bn" },
+  mr: { female: "mr", male: "mr", anchor: "mr" },
+  kn: { female: "kn", male: "kn", anchor: "kn" },
+  ml: { female: "ml", male: "ml", anchor: "ml" },
+  gu: { female: "gu", male: "gu", anchor: "gu" },
+  pa: { female: "pa", male: "pa", anchor: "pa" },
 };
 
-const TRUSTED_CLIENT_TOKEN = "6A5AA1D4EAFF4E9FB37E23D68491D6F4";
-const EDGE_WSS_BASE =
-  "https://speech.platform.bing.com/consumer/speech/synthesize/readaloud/edge/v1";
-
-function escapeXml(str) {
-  return str
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&apos;");
+function chunkText(text, maxLen = 180) {
+  const words = text.replace(/\s+/g, " ").trim().split(" ");
+  const chunks = [];
+  let cur = "";
+  for (const w of words) {
+    if ((cur + " " + w).trim().length <= maxLen) {
+      cur = (cur + " " + w).trim();
+    } else {
+      if (cur) chunks.push(cur);
+      cur = w.slice(0, maxLen);
+    }
+  }
+  if (cur) chunks.push(cur);
+  return chunks;
 }
 
-function uuidHex() {
-  return crypto.randomUUID().replace(/-/g, "");
-}
-
-async function secMsGec() {
-  const winTicks = BigInt(Math.floor(Date.now() / 1000) + 11644473600) * 10000000n;
-  const rounded = winTicks - (winTicks % 3000000000n);
-  const input = `${rounded}${TRUSTED_CLIENT_TOKEN}`;
-  const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(input));
-  return Array.from(new Uint8Array(hash))
-    .map((b) => b.toString(16).padStart(2, "0").toUpperCase())
-    .join("");
-}
-
-async function synthesizeMp3(text, voice, rate = "+0%") {
-  const connId = uuidHex();
-  const reqId = uuidHex();
-  const gec = await secMsGec();
-  const wsUrl = `${EDGE_WSS_BASE}?TrustedClientToken=${TRUSTED_CLIENT_TOKEN}&Sec-MS-GEC=${gec}&Sec-MS-GEC-Version=1-130.0.2849.68&ConnectionId=${connId}`;
-
-  const resp = await fetch(wsUrl, {
+async function fetchGttsChunk(chunk, tl, speed = "1") {
+  const u =
+    `https://translate.google.com/translate_tts?ie=UTF-8` +
+    `&q=${encodeURIComponent(chunk)}&tl=${encodeURIComponent(tl)}` +
+    `&client=tw-ob&ttsspeed=${speed}`;
+  const res = await fetch(u, {
     headers: {
-      Upgrade: "websocket",
-      Origin: "chrome-extension://jdiccldimpdaibmpdkjnbmckianbfold",
       "User-Agent":
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 Edg/130.0.0.0",
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
+      Referer: "https://translate.google.com/",
     },
   });
-
-  const ws = resp.webSocket;
-  if (!ws) throw new Error("WebSocket upgrade failed");
-  ws.accept();
-
-  return await new Promise((resolve, reject) => {
-    const chunks = [];
-    const timer = setTimeout(() => {
-      try { ws.close(); } catch (_) {}
-      reject(new Error("TTS synthesis timeout"));
-    }, 15000);
-
-    ws.addEventListener("message", (event) => {
-      if (typeof event.data === "string") {
-        if (event.data.includes("Path:turn.end")) {
-          clearTimeout(timer);
-          try { ws.close(); } catch (_) {}
-          const totalLen = chunks.reduce((acc, c) => acc + c.byteLength, 0);
-          const out = new Uint8Array(totalLen);
-          let offset = 0;
-          for (const c of chunks) {
-            out.set(c, offset);
-            offset += c.byteLength;
-          }
-          resolve(out);
-        }
-      } else if (event.data instanceof ArrayBuffer) {
-        const view = new DataView(event.data);
-        const headerLen = view.getUint16(0, false);
-        const audioOffset = 2 + headerLen;
-        if (audioOffset < event.data.byteLength) {
-          chunks.push(new Uint8Array(event.data, audioOffset));
-        }
-      }
-    });
-
-    ws.addEventListener("error", () => {
-      clearTimeout(timer);
-      reject(new Error("WebSocket error"));
-    });
-
-    const timestamp = new Date().toISOString();
-    const configMsg =
-      `X-Timestamp:${timestamp}\r\n` +
-      `Content-Type:application/json; charset=utf-8\r\n` +
-      `Path:speech.config\r\n\r\n` +
-      JSON.stringify({
-        context: {
-          synthesis: {
-            audio: {
-              metadataoptions: {
-                sentenceBoundaryEnabled: "false",
-                wordBoundaryEnabled: "false",
-              },
-              outputFormat: "audio-24khz-48kbitrate-mono-mp3",
-            },
-          },
-        },
-      });
-    ws.send(configMsg);
-
-    const ssml =
-      `<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='en-US'>` +
-      `<voice name='${voice}'><prosody pitch='+0Hz' rate='${rate}'>${escapeXml(text)}</prosody></voice>` +
-      `</speak>`;
-
-    const ssmlMsg =
-      `X-RequestId:${reqId}\r\n` +
-      `Content-Type:application/ssml+xml\r\n` +
-      `X-Timestamp:${timestamp}\r\n` +
-      `Path:ssml\r\n\r\n` +
-      ssml;
-    ws.send(ssmlMsg);
-  });
+  if (!res.ok) throw new Error(`Upstream TTS HTTP ${res.status}`);
+  return new Uint8Array(await res.arrayBuffer());
 }
 
 export default {
@@ -164,12 +71,21 @@ export default {
     const cached = await cache.match(request);
     if (cached) return cached;
 
-    const langVoices = VOICE_MAP[lang] || VOICE_MAP.en;
-    const voice = langVoices[style] || langVoices.female;
-    const rate = style === "anchor" ? "+10%" : "+0%";
+    const langVoices = LANG_MAP[lang] || LANG_MAP.en;
+    const tl = langVoices[style] || langVoices.female;
+    const speed = style === "anchor" ? "1.05" : "1";
 
     try {
-      const mp3 = await synthesizeMp3(text, voice, rate);
+      const chunks = chunkText(text, 180);
+      const buffers = await Promise.all(chunks.map((c) => fetchGttsChunk(c, tl, speed)));
+      const total = buffers.reduce((sum, b) => sum + b.byteLength, 0);
+      const mp3 = new Uint8Array(total);
+      let offset = 0;
+      for (const b of buffers) {
+        mp3.set(b, offset);
+        offset += b.byteLength;
+      }
+
       const response = new Response(mp3, {
         headers: {
           "Content-Type": "audio/mpeg",
