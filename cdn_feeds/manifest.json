@@ -15,14 +15,14 @@
     {
       "slug": "gaming_esports",
       "label": "Gaming & Esports",
-      "total_items": 74,
-      "pages": 3
+      "total_items": 76,
+      "pages": 4
     },
     {
       "slug": "entertainment",
       "label": "Entertainment",
-      "total_items": 50,
-      "pages": 2
+      "total_items": 54,
+      "pages": 3
     },
     {
       "slug": "comedy",
@@ -111,7 +111,7 @@
     {
       "slug": "auto_bikes",
       "label": "Auto & Bikes",
-      "total_items": 34,
+      "total_items": 35,
       "pages": 2
     },
     {
