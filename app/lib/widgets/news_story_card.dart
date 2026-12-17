@@ -407,13 +407,12 @@ class NewsStoryCard extends StatelessWidget {
                                             ),
                                           ),
                                         ),
-                                        if (onVoiceTap != null &&
-                                            voiceLabel != null) ...[
+                                        if (onVoiceTap != null) ...[
                                           Container(
                                             width: 1,
                                             height: 14,
                                             margin: const EdgeInsets.symmetric(
-                                              horizontal: 4,
+                                              horizontal: 3,
                                             ),
                                             color: Colors.white
                                                 .withValues(alpha: 0.15),
@@ -428,35 +427,16 @@ class NewsStoryCard extends StatelessWidget {
                                             child: Padding(
                                               padding:
                                                   const EdgeInsets.symmetric(
-                                                horizontal: 6,
+                                                horizontal: 4,
                                                 vertical: 2,
                                               ),
-                                              child: Row(
-                                                mainAxisSize: MainAxisSize.min,
-                                                children: [
-                                                  Text(
-                                                    voiceLabel!,
-                                                    style: TextStyle(
-                                                      fontSize: 10.5,
-                                                      fontWeight:
-                                                          FontWeight.w700,
-                                                      color: isSpeaking
-                                                          ? AppPalette
-                                                              .tropicalMint
-                                                          : Colors.white70,
-                                                    ),
-                                                  ),
-                                                  const SizedBox(width: 1),
-                                                  Icon(
-                                                    Icons
-                                                        .keyboard_arrow_down_rounded,
-                                                    size: 13,
-                                                    color: isSpeaking
-                                                        ? AppPalette
-                                                            .tropicalMint
-                                                        : Colors.white54,
-                                                  ),
-                                                ],
+                                              child: Icon(
+                                                Icons
+                                                    .keyboard_arrow_down_rounded,
+                                                size: 16,
+                                                color: isSpeaking
+                                                    ? AppPalette.tropicalMint
+                                                    : Colors.white70,
                                               ),
                                             ),
                                           ),
