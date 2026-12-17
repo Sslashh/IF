@@ -51,8 +51,8 @@
     {
       "slug": "fashion",
       "label": "Fashion",
-      "total_items": 25,
-      "pages": 1
+      "total_items": 26,
+      "pages": 2
     },
     {
       "slug": "fitness_sports",
@@ -75,7 +75,7 @@
     {
       "slug": "music",
       "label": "Music",
-      "total_items": 27,
+      "total_items": 28,
       "pages": 2
     },
     {
