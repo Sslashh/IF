@@ -15,19 +15,19 @@
     {
       "slug": "gaming_esports",
       "label": "Gaming & Esports",
-      "total_items": 77,
+      "total_items": 78,
       "pages": 4
     },
     {
       "slug": "entertainment",
       "label": "Entertainment",
-      "total_items": 56,
+      "total_items": 57,
       "pages": 3
     },
     {
       "slug": "comedy",
       "label": "Comedy",
-      "total_items": 61,
+      "total_items": 62,
       "pages": 3
     },
     {
@@ -87,7 +87,7 @@
     {
       "slug": "education_learning",
       "label": "Education & Learning",
-      "total_items": 28,
+      "total_items": 29,
       "pages": 2
     },
     {
