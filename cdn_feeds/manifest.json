@@ -27,7 +27,7 @@
     {
       "slug": "comedy",
       "label": "Comedy",
-      "total_items": 51,
+      "total_items": 52,
       "pages": 3
     },
     {
@@ -63,7 +63,7 @@
     {
       "slug": "food_cooking",
       "label": "Food & Cooking",
-      "total_items": 68,
+      "total_items": 69,
       "pages": 3
     },
     {
@@ -75,8 +75,8 @@
     {
       "slug": "music",
       "label": "Music",
-      "total_items": 25,
-      "pages": 1
+      "total_items": 26,
+      "pages": 2
     },
     {
       "slug": "science",
@@ -141,7 +141,7 @@
     {
       "slug": "diy_crafts_home",
       "label": "DIY, Crafts & Home",
-      "total_items": 27,
+      "total_items": 28,
       "pages": 2
     },
     {
