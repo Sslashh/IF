@@ -57,19 +57,19 @@
     {
       "slug": "fitness_sports",
       "label": "Fitness & Sports",
-      "total_items": 48,
+      "total_items": 49,
       "pages": 2
     },
     {
       "slug": "food_cooking",
       "label": "Food & Cooking",
-      "total_items": 73,
+      "total_items": 74,
       "pages": 3
     },
     {
       "slug": "finance_business",
       "label": "Finance & Business",
-      "total_items": 62,
+      "total_items": 63,
       "pages": 3
     },
     {
@@ -105,7 +105,7 @@
     {
       "slug": "beauty_makeup",
       "label": "Beauty & Makeup",
-      "total_items": 33,
+      "total_items": 34,
       "pages": 2
     },
     {
