@@ -362,86 +362,43 @@ class NewsStoryCard extends StatelessWidget {
                                                 .withValues(alpha: 0.12),
                                       ),
                                     ),
-                                    child: Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        InkWell(
-                                          onTap: () {
-                                            HapticFeedback.selectionClick();
-                                            onSpeakTap!();
-                                          },
-                                          borderRadius:
-                                              BorderRadius.circular(14),
-                                          child: Padding(
-                                            padding: const EdgeInsets.symmetric(
-                                              horizontal: 6,
-                                              vertical: 2,
-                                            ),
-                                            child: Row(
-                                              mainAxisSize: MainAxisSize.min,
-                                              children: [
-                                                Icon(
-                                                  isSpeaking
-                                                      ? Icons.stop_rounded
-                                                      : Icons.volume_up_rounded,
-                                                  size: 16,
-                                                  color: isSpeaking
-                                                      ? AppPalette.tropicalMint
-                                                      : Colors.white,
-                                                ),
-                                                const SizedBox(width: 4),
-                                                Text(
-                                                  isSpeaking
-                                                      ? 'Stop'
-                                                      : 'Listen',
-                                                  style: TextStyle(
-                                                    fontSize: 11,
-                                                    fontWeight: FontWeight.w700,
-                                                    color: isSpeaking
-                                                        ? AppPalette
-                                                            .tropicalMint
-                                                        : Colors.white,
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
+                                    child: InkWell(
+                                      onTap: () {
+                                        HapticFeedback.selectionClick();
+                                        onSpeakTap!();
+                                      },
+                                      borderRadius: BorderRadius.circular(14),
+                                      child: Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 8,
+                                          vertical: 2,
                                         ),
-                                        if (onVoiceTap != null) ...[
-                                          Container(
-                                            width: 1,
-                                            height: 14,
-                                            margin: const EdgeInsets.symmetric(
-                                              horizontal: 3,
+                                        child: Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            Icon(
+                                              isSpeaking
+                                                  ? Icons.stop_rounded
+                                                  : Icons.volume_up_rounded,
+                                              size: 16,
+                                              color: isSpeaking
+                                                  ? AppPalette.tropicalMint
+                                                  : Colors.white,
                                             ),
-                                            color: Colors.white
-                                                .withValues(alpha: 0.15),
-                                          ),
-                                          InkWell(
-                                            onTap: () {
-                                              HapticFeedback.selectionClick();
-                                              onVoiceTap!();
-                                            },
-                                            borderRadius:
-                                                BorderRadius.circular(12),
-                                            child: Padding(
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                horizontal: 4,
-                                                vertical: 2,
-                                              ),
-                                              child: Icon(
-                                                Icons
-                                                    .keyboard_arrow_down_rounded,
-                                                size: 16,
+                                            const SizedBox(width: 4),
+                                            Text(
+                                              isSpeaking ? 'Stop' : 'Listen',
+                                              style: TextStyle(
+                                                fontSize: 11,
+                                                fontWeight: FontWeight.w700,
                                                 color: isSpeaking
                                                     ? AppPalette.tropicalMint
-                                                    : Colors.white70,
+                                                    : Colors.white,
                                               ),
                                             ),
-                                          ),
-                                        ],
-                                      ],
+                                          ],
+                                        ),
+                                      ),
                                     ),
                                   ),
                                 ),

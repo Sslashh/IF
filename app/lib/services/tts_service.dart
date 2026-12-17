@@ -52,18 +52,18 @@ enum TtsVoiceStyle {
   static TtsVoiceStyle fromId(String? id) {
     return TtsVoiceStyle.values.firstWhere(
       (v) => v.id == id,
-      orElse: () => TtsVoiceStyle.female,
+      orElse: () => TtsVoiceStyle.anchor,
     );
   }
 }
 
 class TtsService extends ChangeNotifier {
-  static const String _prefKey = 'tts_voice_style_v1';
+  static const String _prefKey = 'tts_voice_style_v2';
 
   final AudioPlayer _player = AudioPlayer();
   final FlutterTts _fallbackTts = FlutterTts();
   bool _initialized = false;
-  TtsVoiceStyle _voiceStyle = TtsVoiceStyle.female;
+  TtsVoiceStyle _voiceStyle = TtsVoiceStyle.anchor;
   String? _speakingCardId;
 
   TtsVoiceStyle get voiceStyle => _voiceStyle;
