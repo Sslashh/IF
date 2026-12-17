@@ -239,11 +239,7 @@ class TtsService extends ChangeNotifier {
 
     final locale = _toLocale(langCode);
     await _applyVoice(locale);
-    final result = await _tts.speak('$title. $summary');
-    if (result == 0) {
-      _speakingCardId = null;
-      notifyListeners();
-    }
+    await _tts.speak('$title. $summary');
   }
 
   Future<void> stop() async {
