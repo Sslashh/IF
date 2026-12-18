@@ -15,19 +15,19 @@
     {
       "slug": "gaming_esports",
       "label": "Gaming & Esports",
-      "total_items": 83,
+      "total_items": 84,
       "pages": 4
     },
     {
       "slug": "entertainment",
       "label": "Entertainment",
-      "total_items": 60,
+      "total_items": 61,
       "pages": 3
     },
     {
       "slug": "comedy",
       "label": "Comedy",
-      "total_items": 62,
+      "total_items": 63,
       "pages": 3
     },
     {
@@ -39,7 +39,7 @@
     {
       "slug": "lifestyle_vlogs_travel",
       "label": "Lifestyle, Vlogs & Travel",
-      "total_items": 54,
+      "total_items": 55,
       "pages": 3
     },
     {
@@ -63,7 +63,7 @@
     {
       "slug": "food_cooking",
       "label": "Food & Cooking",
-      "total_items": 81,
+      "total_items": 82,
       "pages": 4
     },
     {
@@ -75,7 +75,7 @@
     {
       "slug": "music",
       "label": "Music",
-      "total_items": 28,
+      "total_items": 29,
       "pages": 2
     },
     {
@@ -87,7 +87,7 @@
     {
       "slug": "education_learning",
       "label": "Education & Learning",
-      "total_items": 32,
+      "total_items": 33,
       "pages": 2
     },
     {
@@ -105,13 +105,13 @@
     {
       "slug": "beauty_makeup",
       "label": "Beauty & Makeup",
-      "total_items": 37,
+      "total_items": 38,
       "pages": 2
     },
     {
       "slug": "auto_bikes",
       "label": "Auto & Bikes",
-      "total_items": 37,
+      "total_items": 38,
       "pages": 2
     },
     {
