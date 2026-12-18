@@ -15,13 +15,13 @@
     {
       "slug": "gaming_esports",
       "label": "Gaming & Esports",
-      "total_items": 82,
+      "total_items": 83,
       "pages": 4
     },
     {
       "slug": "entertainment",
       "label": "Entertainment",
-      "total_items": 59,
+      "total_items": 60,
       "pages": 3
     },
     {
@@ -45,8 +45,8 @@
     {
       "slug": "tech",
       "label": "Tech",
-      "total_items": 25,
-      "pages": 1
+      "total_items": 26,
+      "pages": 2
     },
     {
       "slug": "fashion",
@@ -63,7 +63,7 @@
     {
       "slug": "food_cooking",
       "label": "Food & Cooking",
-      "total_items": 80,
+      "total_items": 81,
       "pages": 4
     },
     {
