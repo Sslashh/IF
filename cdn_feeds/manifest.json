@@ -21,8 +21,8 @@
     {
       "slug": "entertainment",
       "label": "Entertainment",
-      "total_items": 75,
-      "pages": 3
+      "total_items": 77,
+      "pages": 4
     },
     {
       "slug": "comedy",
@@ -69,13 +69,13 @@
     {
       "slug": "finance_business",
       "label": "Finance & Business",
-      "total_items": 84,
+      "total_items": 85,
       "pages": 4
     },
     {
       "slug": "music",
       "label": "Music",
-      "total_items": 36,
+      "total_items": 37,
       "pages": 2
     },
     {
@@ -123,13 +123,13 @@
     {
       "slug": "motivation_self_improvement",
       "label": "Motivation & Self-Improvement",
-      "total_items": 57,
+      "total_items": 58,
       "pages": 3
     },
     {
       "slug": "movies_tv_anime",
       "label": "Movies, TV & Anime",
-      "total_items": 41,
+      "total_items": 42,
       "pages": 2
     },
     {
