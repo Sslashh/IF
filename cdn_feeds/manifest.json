@@ -27,7 +27,7 @@
     {
       "slug": "comedy",
       "label": "Comedy",
-      "total_items": 69,
+      "total_items": 70,
       "pages": 3
     },
     {
@@ -63,7 +63,7 @@
     {
       "slug": "food_cooking",
       "label": "Food & Cooking",
-      "total_items": 99,
+      "total_items": 100,
       "pages": 4
     },
     {
@@ -93,13 +93,13 @@
     {
       "slug": "news_politics",
       "label": "News & Politics",
-      "total_items": 7,
+      "total_items": 8,
       "pages": 1
     },
     {
       "slug": "kids_family",
       "label": "Kids & Family",
-      "total_items": 28,
+      "total_items": 29,
       "pages": 2
     },
     {
@@ -111,7 +111,7 @@
     {
       "slug": "auto_bikes",
       "label": "Auto & Bikes",
-      "total_items": 44,
+      "total_items": 45,
       "pages": 2
     },
     {
@@ -123,7 +123,7 @@
     {
       "slug": "motivation_self_improvement",
       "label": "Motivation & Self-Improvement",
-      "total_items": 54,
+      "total_items": 55,
       "pages": 3
     },
     {
@@ -153,7 +153,7 @@
     {
       "slug": "new_budding_creators",
       "label": "New & Budding Creators",
-      "total_items": 8,
+      "total_items": 9,
       "pages": 1
     }
   ]
