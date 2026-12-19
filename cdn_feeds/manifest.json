@@ -45,7 +45,7 @@
     {
       "slug": "tech",
       "label": "Tech",
-      "total_items": 30,
+      "total_items": 31,
       "pages": 2
     },
     {
@@ -69,7 +69,7 @@
     {
       "slug": "finance_business",
       "label": "Finance & Business",
-      "total_items": 74,
+      "total_items": 75,
       "pages": 3
     },
     {
@@ -105,13 +105,13 @@
     {
       "slug": "beauty_makeup",
       "label": "Beauty & Makeup",
-      "total_items": 40,
+      "total_items": 41,
       "pages": 2
     },
     {
       "slug": "auto_bikes",
       "label": "Auto & Bikes",
-      "total_items": 40,
+      "total_items": 41,
       "pages": 2
     },
     {
