@@ -33,7 +33,7 @@
     {
       "slug": "podcasts",
       "label": "Podcasts",
-      "total_items": 89,
+      "total_items": 90,
       "pages": 4
     },
     {
@@ -51,13 +51,13 @@
     {
       "slug": "fashion",
       "label": "Fashion",
-      "total_items": 34,
+      "total_items": 35,
       "pages": 2
     },
     {
       "slug": "fitness_sports",
       "label": "Fitness & Sports",
-      "total_items": 68,
+      "total_items": 69,
       "pages": 3
     },
     {
@@ -69,7 +69,7 @@
     {
       "slug": "finance_business",
       "label": "Finance & Business",
-      "total_items": 92,
+      "total_items": 93,
       "pages": 4
     },
     {
