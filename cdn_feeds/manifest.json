@@ -33,25 +33,25 @@
     {
       "slug": "podcasts",
       "label": "Podcasts",
-      "total_items": 79,
+      "total_items": 80,
       "pages": 4
     },
     {
       "slug": "lifestyle_vlogs_travel",
       "label": "Lifestyle, Vlogs & Travel",
-      "total_items": 65,
+      "total_items": 66,
       "pages": 3
     },
     {
       "slug": "tech",
       "label": "Tech",
-      "total_items": 34,
+      "total_items": 35,
       "pages": 2
     },
     {
       "slug": "fashion",
       "label": "Fashion",
-      "total_items": 30,
+      "total_items": 31,
       "pages": 2
     },
     {
