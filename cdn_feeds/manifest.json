@@ -39,13 +39,13 @@
     {
       "slug": "lifestyle_vlogs_travel",
       "label": "Lifestyle, Vlogs & Travel",
-      "total_items": 66,
+      "total_items": 67,
       "pages": 3
     },
     {
       "slug": "tech",
       "label": "Tech",
-      "total_items": 35,
+      "total_items": 36,
       "pages": 2
     },
     {
@@ -75,7 +75,7 @@
     {
       "slug": "music",
       "label": "Music",
-      "total_items": 37,
+      "total_items": 38,
       "pages": 2
     },
     {
