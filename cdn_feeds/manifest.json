@@ -21,19 +21,19 @@
     {
       "slug": "entertainment",
       "label": "Entertainment",
-      "total_items": 78,
+      "total_items": 79,
       "pages": 4
     },
     {
       "slug": "comedy",
       "label": "Comedy",
-      "total_items": 75,
-      "pages": 3
+      "total_items": 76,
+      "pages": 4
     },
     {
       "slug": "podcasts",
       "label": "Podcasts",
-      "total_items": 80,
+      "total_items": 81,
       "pages": 4
     },
     {
@@ -51,13 +51,13 @@
     {
       "slug": "fashion",
       "label": "Fashion",
-      "total_items": 31,
+      "total_items": 32,
       "pages": 2
     },
     {
       "slug": "fitness_sports",
       "label": "Fitness & Sports",
-      "total_items": 61,
+      "total_items": 62,
       "pages": 3
     },
     {
