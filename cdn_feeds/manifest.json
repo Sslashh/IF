@@ -39,7 +39,7 @@
     {
       "slug": "lifestyle_vlogs_travel",
       "label": "Lifestyle, Vlogs & Travel",
-      "total_items": 71,
+      "total_items": 72,
       "pages": 3
     },
     {
@@ -57,7 +57,7 @@
     {
       "slug": "fitness_sports",
       "label": "Fitness & Sports",
-      "total_items": 67,
+      "total_items": 68,
       "pages": 3
     },
     {
@@ -69,7 +69,7 @@
     {
       "slug": "finance_business",
       "label": "Finance & Business",
-      "total_items": 90,
+      "total_items": 92,
       "pages": 4
     },
     {
@@ -105,7 +105,7 @@
     {
       "slug": "beauty_makeup",
       "label": "Beauty & Makeup",
-      "total_items": 48,
+      "total_items": 49,
       "pages": 2
     },
     {
@@ -129,7 +129,7 @@
     {
       "slug": "movies_tv_anime",
       "label": "Movies, TV & Anime",
-      "total_items": 46,
+      "total_items": 47,
       "pages": 2
     },
     {
