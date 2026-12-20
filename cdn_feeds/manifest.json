@@ -21,19 +21,19 @@
     {
       "slug": "entertainment",
       "label": "Entertainment",
-      "total_items": 85,
+      "total_items": 86,
       "pages": 4
     },
     {
       "slug": "comedy",
       "label": "Comedy",
-      "total_items": 80,
+      "total_items": 81,
       "pages": 4
     },
     {
       "slug": "podcasts",
       "label": "Podcasts",
-      "total_items": 92,
+      "total_items": 93,
       "pages": 4
     },
     {
@@ -69,7 +69,7 @@
     {
       "slug": "finance_business",
       "label": "Finance & Business",
-      "total_items": 94,
+      "total_items": 95,
       "pages": 4
     },
     {
@@ -87,7 +87,7 @@
     {
       "slug": "education_learning",
       "label": "Education & Learning",
-      "total_items": 45,
+      "total_items": 46,
       "pages": 2
     },
     {
@@ -129,7 +129,7 @@
     {
       "slug": "movies_tv_anime",
       "label": "Movies, TV & Anime",
-      "total_items": 48,
+      "total_items": 49,
       "pages": 2
     },
     {
