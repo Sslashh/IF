@@ -21,19 +21,19 @@
     {
       "slug": "entertainment",
       "label": "Entertainment",
-      "total_items": 80,
+      "total_items": 81,
       "pages": 4
     },
     {
       "slug": "comedy",
       "label": "Comedy",
-      "total_items": 77,
+      "total_items": 78,
       "pages": 4
     },
     {
       "slug": "podcasts",
       "label": "Podcasts",
-      "total_items": 83,
+      "total_items": 86,
       "pages": 4
     },
     {
@@ -111,7 +111,7 @@
     {
       "slug": "auto_bikes",
       "label": "Auto & Bikes",
-      "total_items": 47,
+      "total_items": 48,
       "pages": 2
     },
     {
