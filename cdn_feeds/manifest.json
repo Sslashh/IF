@@ -51,13 +51,13 @@
     {
       "slug": "fashion",
       "label": "Fashion",
-      "total_items": 32,
+      "total_items": 34,
       "pages": 2
     },
     {
       "slug": "fitness_sports",
       "label": "Fitness & Sports",
-      "total_items": 65,
+      "total_items": 66,
       "pages": 3
     },
     {
@@ -69,13 +69,13 @@
     {
       "slug": "finance_business",
       "label": "Finance & Business",
-      "total_items": 89,
+      "total_items": 90,
       "pages": 4
     },
     {
       "slug": "music",
       "label": "Music",
-      "total_items": 38,
+      "total_items": 39,
       "pages": 2
     },
     {
@@ -123,7 +123,7 @@
     {
       "slug": "motivation_self_improvement",
       "label": "Motivation & Self-Improvement",
-      "total_items": 60,
+      "total_items": 61,
       "pages": 3
     },
     {
@@ -141,7 +141,7 @@
     {
       "slug": "diy_crafts_home",
       "label": "DIY, Crafts & Home",
-      "total_items": 35,
+      "total_items": 36,
       "pages": 2
     },
     {
