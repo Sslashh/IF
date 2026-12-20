@@ -27,13 +27,13 @@
     {
       "slug": "comedy",
       "label": "Comedy",
-      "total_items": 78,
+      "total_items": 79,
       "pages": 4
     },
     {
       "slug": "podcasts",
       "label": "Podcasts",
-      "total_items": 88,
+      "total_items": 89,
       "pages": 4
     },
     {
@@ -75,7 +75,7 @@
     {
       "slug": "music",
       "label": "Music",
-      "total_items": 39,
+      "total_items": 40,
       "pages": 2
     },
     {
