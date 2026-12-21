@@ -21,13 +21,13 @@
     {
       "slug": "entertainment",
       "label": "Entertainment",
-      "total_items": 92,
+      "total_items": 93,
       "pages": 4
     },
     {
       "slug": "comedy",
       "label": "Comedy",
-      "total_items": 85,
+      "total_items": 86,
       "pages": 4
     },
     {
@@ -39,13 +39,13 @@
     {
       "slug": "lifestyle_vlogs_travel",
       "label": "Lifestyle, Vlogs & Travel",
-      "total_items": 79,
+      "total_items": 80,
       "pages": 4
     },
     {
       "slug": "tech",
       "label": "Tech",
-      "total_items": 44,
+      "total_items": 45,
       "pages": 2
     },
     {
@@ -69,7 +69,7 @@
     {
       "slug": "finance_business",
       "label": "Finance & Business",
-      "total_items": 99,
+      "total_items": 100,
       "pages": 4
     },
     {
@@ -123,7 +123,7 @@
     {
       "slug": "motivation_self_improvement",
       "label": "Motivation & Self-Improvement",
-      "total_items": 66,
+      "total_items": 67,
       "pages": 3
     },
     {
