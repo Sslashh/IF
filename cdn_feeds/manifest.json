@@ -27,7 +27,7 @@
     {
       "slug": "comedy",
       "label": "Comedy",
-      "total_items": 81,
+      "total_items": 82,
       "pages": 4
     },
     {
@@ -45,7 +45,7 @@
     {
       "slug": "tech",
       "label": "Tech",
-      "total_items": 42,
+      "total_items": 43,
       "pages": 2
     },
     {
@@ -69,7 +69,7 @@
     {
       "slug": "finance_business",
       "label": "Finance & Business",
-      "total_items": 98,
+      "total_items": 99,
       "pages": 4
     },
     {
@@ -129,7 +129,7 @@
     {
       "slug": "movies_tv_anime",
       "label": "Movies, TV & Anime",
-      "total_items": 51,
+      "total_items": 52,
       "pages": 3
     },
     {
