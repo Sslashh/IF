@@ -27,7 +27,7 @@
     {
       "slug": "comedy",
       "label": "Comedy",
-      "total_items": 86,
+      "total_items": 87,
       "pages": 4
     },
     {
@@ -45,7 +45,7 @@
     {
       "slug": "tech",
       "label": "Tech",
-      "total_items": 47,
+      "total_items": 48,
       "pages": 2
     },
     {
@@ -87,8 +87,8 @@
     {
       "slug": "education_learning",
       "label": "Education & Learning",
-      "total_items": 50,
-      "pages": 2
+      "total_items": 51,
+      "pages": 3
     },
     {
       "slug": "news_politics",
@@ -99,7 +99,7 @@
     {
       "slug": "kids_family",
       "label": "Kids & Family",
-      "total_items": 35,
+      "total_items": 36,
       "pages": 2
     },
     {
