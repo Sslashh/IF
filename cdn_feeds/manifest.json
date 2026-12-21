@@ -21,19 +21,19 @@
     {
       "slug": "entertainment",
       "label": "Entertainment",
-      "total_items": 90,
+      "total_items": 91,
       "pages": 4
     },
     {
       "slug": "comedy",
       "label": "Comedy",
-      "total_items": 82,
+      "total_items": 83,
       "pages": 4
     },
     {
       "slug": "podcasts",
       "label": "Podcasts",
-      "total_items": 96,
+      "total_items": 97,
       "pages": 4
     },
     {
@@ -105,13 +105,13 @@
     {
       "slug": "beauty_makeup",
       "label": "Beauty & Makeup",
-      "total_items": 51,
+      "total_items": 52,
       "pages": 3
     },
     {
       "slug": "auto_bikes",
       "label": "Auto & Bikes",
-      "total_items": 49,
+      "total_items": 50,
       "pages": 2
     },
     {
@@ -141,7 +141,7 @@
     {
       "slug": "diy_crafts_home",
       "label": "DIY, Crafts & Home",
-      "total_items": 40,
+      "total_items": 41,
       "pages": 2
     },
     {
