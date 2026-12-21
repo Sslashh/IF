@@ -27,7 +27,7 @@
     {
       "slug": "comedy",
       "label": "Comedy",
-      "total_items": 84,
+      "total_items": 85,
       "pages": 4
     },
     {
@@ -39,7 +39,7 @@
     {
       "slug": "lifestyle_vlogs_travel",
       "label": "Lifestyle, Vlogs & Travel",
-      "total_items": 78,
+      "total_items": 79,
       "pages": 4
     },
     {
@@ -93,13 +93,13 @@
     {
       "slug": "news_politics",
       "label": "News & Politics",
-      "total_items": 9,
+      "total_items": 10,
       "pages": 1
     },
     {
       "slug": "kids_family",
       "label": "Kids & Family",
-      "total_items": 33,
+      "total_items": 34,
       "pages": 2
     },
     {
