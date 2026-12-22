@@ -21,7 +21,7 @@
     {
       "slug": "entertainment",
       "label": "Entertainment",
-      "total_items": 94,
+      "total_items": 95,
       "pages": 4
     },
     {
@@ -45,7 +45,7 @@
     {
       "slug": "tech",
       "label": "Tech",
-      "total_items": 53,
+      "total_items": 54,
       "pages": 3
     },
     {
@@ -75,7 +75,7 @@
     {
       "slug": "music",
       "label": "Music",
-      "total_items": 43,
+      "total_items": 44,
       "pages": 2
     },
     {
@@ -87,7 +87,7 @@
     {
       "slug": "education_learning",
       "label": "Education & Learning",
-      "total_items": 54,
+      "total_items": 55,
       "pages": 3
     },
     {
@@ -105,13 +105,13 @@
     {
       "slug": "beauty_makeup",
       "label": "Beauty & Makeup",
-      "total_items": 57,
+      "total_items": 58,
       "pages": 3
     },
     {
       "slug": "auto_bikes",
       "label": "Auto & Bikes",
-      "total_items": 57,
+      "total_items": 58,
       "pages": 3
     },
     {
@@ -123,7 +123,7 @@
     {
       "slug": "motivation_self_improvement",
       "label": "Motivation & Self-Improvement",
-      "total_items": 72,
+      "total_items": 73,
       "pages": 3
     },
     {
