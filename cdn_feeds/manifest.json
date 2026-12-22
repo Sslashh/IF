@@ -27,7 +27,7 @@
     {
       "slug": "comedy",
       "label": "Comedy",
-      "total_items": 87,
+      "total_items": 88,
       "pages": 4
     },
     {
@@ -45,7 +45,7 @@
     {
       "slug": "tech",
       "label": "Tech",
-      "total_items": 48,
+      "total_items": 49,
       "pages": 2
     },
     {
@@ -57,7 +57,7 @@
     {
       "slug": "fitness_sports",
       "label": "Fitness & Sports",
-      "total_items": 74,
+      "total_items": 75,
       "pages": 3
     },
     {
@@ -129,7 +129,7 @@
     {
       "slug": "movies_tv_anime",
       "label": "Movies, TV & Anime",
-      "total_items": 54,
+      "total_items": 55,
       "pages": 3
     },
     {
