@@ -27,7 +27,7 @@
     {
       "slug": "comedy",
       "label": "Comedy",
-      "total_items": 88,
+      "total_items": 89,
       "pages": 4
     },
     {
@@ -57,8 +57,8 @@
     {
       "slug": "fitness_sports",
       "label": "Fitness & Sports",
-      "total_items": 75,
-      "pages": 3
+      "total_items": 76,
+      "pages": 4
     },
     {
       "slug": "food_cooking",
@@ -87,7 +87,7 @@
     {
       "slug": "education_learning",
       "label": "Education & Learning",
-      "total_items": 52,
+      "total_items": 53,
       "pages": 3
     },
     {
@@ -99,7 +99,7 @@
     {
       "slug": "kids_family",
       "label": "Kids & Family",
-      "total_items": 37,
+      "total_items": 38,
       "pages": 2
     },
     {
