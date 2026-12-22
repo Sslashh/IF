@@ -45,8 +45,8 @@
     {
       "slug": "tech",
       "label": "Tech",
-      "total_items": 50,
-      "pages": 2
+      "total_items": 51,
+      "pages": 3
     },
     {
       "slug": "fashion",
@@ -75,7 +75,7 @@
     {
       "slug": "music",
       "label": "Music",
-      "total_items": 42,
+      "total_items": 43,
       "pages": 2
     },
     {
@@ -123,7 +123,7 @@
     {
       "slug": "motivation_self_improvement",
       "label": "Motivation & Self-Improvement",
-      "total_items": 68,
+      "total_items": 69,
       "pages": 3
     },
     {
