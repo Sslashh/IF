@@ -27,7 +27,7 @@
     {
       "slug": "comedy",
       "label": "Comedy",
-      "total_items": 92,
+      "total_items": 93,
       "pages": 4
     },
     {
@@ -87,7 +87,7 @@
     {
       "slug": "education_learning",
       "label": "Education & Learning",
-      "total_items": 55,
+      "total_items": 56,
       "pages": 3
     },
     {
@@ -111,7 +111,7 @@
     {
       "slug": "auto_bikes",
       "label": "Auto & Bikes",
-      "total_items": 58,
+      "total_items": 59,
       "pages": 3
     },
     {
@@ -123,13 +123,13 @@
     {
       "slug": "motivation_self_improvement",
       "label": "Motivation & Self-Improvement",
-      "total_items": 73,
+      "total_items": 74,
       "pages": 3
     },
     {
       "slug": "movies_tv_anime",
       "label": "Movies, TV & Anime",
-      "total_items": 56,
+      "total_items": 57,
       "pages": 3
     },
     {
