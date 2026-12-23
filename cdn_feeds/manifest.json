@@ -21,7 +21,7 @@
     {
       "slug": "entertainment",
       "label": "Entertainment",
-      "total_items": 98,
+      "total_items": 99,
       "pages": 4
     },
     {
@@ -39,13 +39,13 @@
     {
       "slug": "lifestyle_vlogs_travel",
       "label": "Lifestyle, Vlogs & Travel",
-      "total_items": 88,
+      "total_items": 89,
       "pages": 4
     },
     {
       "slug": "tech",
       "label": "Tech",
-      "total_items": 56,
+      "total_items": 57,
       "pages": 3
     },
     {
@@ -87,7 +87,7 @@
     {
       "slug": "education_learning",
       "label": "Education & Learning",
-      "total_items": 56,
+      "total_items": 57,
       "pages": 3
     },
     {
@@ -99,7 +99,7 @@
     {
       "slug": "kids_family",
       "label": "Kids & Family",
-      "total_items": 39,
+      "total_items": 40,
       "pages": 2
     },
     {
