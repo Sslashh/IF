@@ -45,7 +45,7 @@
     {
       "slug": "tech",
       "label": "Tech",
-      "total_items": 63,
+      "total_items": 64,
       "pages": 3
     },
     {
@@ -87,13 +87,13 @@
     {
       "slug": "education_learning",
       "label": "Education & Learning",
-      "total_items": 59,
+      "total_items": 60,
       "pages": 3
     },
     {
       "slug": "news_politics",
       "label": "News & Politics",
-      "total_items": 11,
+      "total_items": 12,
       "pages": 1
     },
     {
