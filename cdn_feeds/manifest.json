@@ -51,13 +51,13 @@
     {
       "slug": "fashion",
       "label": "Fashion",
-      "total_items": 37,
+      "total_items": 38,
       "pages": 2
     },
     {
       "slug": "fitness_sports",
       "label": "Fitness & Sports",
-      "total_items": 80,
+      "total_items": 81,
       "pages": 4
     },
     {
@@ -75,7 +75,7 @@
     {
       "slug": "music",
       "label": "Music",
-      "total_items": 44,
+      "total_items": 45,
       "pages": 2
     },
     {
@@ -105,7 +105,7 @@
     {
       "slug": "beauty_makeup",
       "label": "Beauty & Makeup",
-      "total_items": 58,
+      "total_items": 59,
       "pages": 3
     },
     {
@@ -123,8 +123,8 @@
     {
       "slug": "motivation_self_improvement",
       "label": "Motivation & Self-Improvement",
-      "total_items": 75,
-      "pages": 3
+      "total_items": 76,
+      "pages": 4
     },
     {
       "slug": "movies_tv_anime",
