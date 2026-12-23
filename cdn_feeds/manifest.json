@@ -111,7 +111,7 @@
     {
       "slug": "auto_bikes",
       "label": "Auto & Bikes",
-      "total_items": 62,
+      "total_items": 63,
       "pages": 3
     },
     {
@@ -123,7 +123,7 @@
     {
       "slug": "motivation_self_improvement",
       "label": "Motivation & Self-Improvement",
-      "total_items": 82,
+      "total_items": 83,
       "pages": 4
     },
     {
@@ -153,7 +153,7 @@
     {
       "slug": "new_budding_creators",
       "label": "New & Budding Creators",
-      "total_items": 9,
+      "total_items": 10,
       "pages": 1
     }
   ]
