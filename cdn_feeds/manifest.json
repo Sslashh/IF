@@ -45,8 +45,8 @@
     {
       "slug": "tech",
       "label": "Tech",
-      "total_items": 75,
-      "pages": 3
+      "total_items": 76,
+      "pages": 4
     },
     {
       "slug": "fashion",
@@ -99,7 +99,7 @@
     {
       "slug": "kids_family",
       "label": "Kids & Family",
-      "total_items": 42,
+      "total_items": 43,
       "pages": 2
     },
     {
