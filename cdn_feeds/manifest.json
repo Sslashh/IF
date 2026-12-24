@@ -51,13 +51,13 @@
     {
       "slug": "fashion",
       "label": "Fashion",
-      "total_items": 41,
+      "total_items": 43,
       "pages": 2
     },
     {
       "slug": "fitness_sports",
       "label": "Fitness & Sports",
-      "total_items": 91,
+      "total_items": 92,
       "pages": 4
     },
     {
@@ -81,7 +81,7 @@
     {
       "slug": "science",
       "label": "Science",
-      "total_items": 30,
+      "total_items": 31,
       "pages": 2
     },
     {
