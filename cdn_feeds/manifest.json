@@ -51,7 +51,7 @@
     {
       "slug": "fashion",
       "label": "Fashion",
-      "total_items": 40,
+      "total_items": 41,
       "pages": 2
     },
     {
@@ -81,7 +81,7 @@
     {
       "slug": "science",
       "label": "Science",
-      "total_items": 24,
+      "total_items": 25,
       "pages": 1
     },
     {
@@ -141,7 +141,7 @@
     {
       "slug": "diy_crafts_home",
       "label": "DIY, Crafts & Home",
-      "total_items": 46,
+      "total_items": 47,
       "pages": 2
     },
     {
