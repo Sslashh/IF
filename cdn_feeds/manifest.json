@@ -39,13 +39,13 @@
     {
       "slug": "lifestyle_vlogs_travel",
       "label": "Lifestyle, Vlogs & Travel",
-      "total_items": 97,
+      "total_items": 98,
       "pages": 4
     },
     {
       "slug": "tech",
       "label": "Tech",
-      "total_items": 71,
+      "total_items": 72,
       "pages": 3
     },
     {
@@ -57,7 +57,7 @@
     {
       "slug": "fitness_sports",
       "label": "Fitness & Sports",
-      "total_items": 90,
+      "total_items": 91,
       "pages": 4
     },
     {
@@ -123,7 +123,7 @@
     {
       "slug": "motivation_self_improvement",
       "label": "Motivation & Self-Improvement",
-      "total_items": 90,
+      "total_items": 91,
       "pages": 4
     },
     {
