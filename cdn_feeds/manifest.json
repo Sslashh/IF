@@ -45,7 +45,7 @@
     {
       "slug": "tech",
       "label": "Tech",
-      "total_items": 68,
+      "total_items": 69,
       "pages": 3
     },
     {
@@ -81,13 +81,13 @@
     {
       "slug": "science",
       "label": "Science",
-      "total_items": 21,
+      "total_items": 22,
       "pages": 1
     },
     {
       "slug": "education_learning",
       "label": "Education & Learning",
-      "total_items": 63,
+      "total_items": 64,
       "pages": 3
     },
     {
