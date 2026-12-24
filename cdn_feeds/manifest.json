@@ -75,13 +75,13 @@
     {
       "slug": "music",
       "label": "Music",
-      "total_items": 47,
+      "total_items": 48,
       "pages": 2
     },
     {
       "slug": "science",
       "label": "Science",
-      "total_items": 29,
+      "total_items": 30,
       "pages": 2
     },
     {
@@ -111,7 +111,7 @@
     {
       "slug": "auto_bikes",
       "label": "Auto & Bikes",
-      "total_items": 71,
+      "total_items": 72,
       "pages": 3
     },
     {
@@ -123,7 +123,7 @@
     {
       "slug": "motivation_self_improvement",
       "label": "Motivation & Self-Improvement",
-      "total_items": 93,
+      "total_items": 94,
       "pages": 4
     },
     {
