@@ -81,13 +81,13 @@
     {
       "slug": "science",
       "label": "Science",
-      "total_items": 36,
+      "total_items": 37,
       "pages": 2
     },
     {
       "slug": "education_learning",
       "label": "Education & Learning",
-      "total_items": 72,
+      "total_items": 73,
       "pages": 3
     },
     {
@@ -105,7 +105,7 @@
     {
       "slug": "beauty_makeup",
       "label": "Beauty & Makeup",
-      "total_items": 68,
+      "total_items": 69,
       "pages": 3
     },
     {
@@ -123,7 +123,7 @@
     {
       "slug": "motivation_self_improvement",
       "label": "Motivation & Self-Improvement",
-      "total_items": 95,
+      "total_items": 96,
       "pages": 4
     },
     {
