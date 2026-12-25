@@ -111,7 +111,7 @@
     {
       "slug": "auto_bikes",
       "label": "Auto & Bikes",
-      "total_items": 72,
+      "total_items": 73,
       "pages": 3
     },
     {
@@ -141,8 +141,8 @@
     {
       "slug": "diy_crafts_home",
       "label": "DIY, Crafts & Home",
-      "total_items": 50,
-      "pages": 2
+      "total_items": 51,
+      "pages": 3
     },
     {
       "slug": "reactions_commentary",
