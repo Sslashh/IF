@@ -51,13 +51,13 @@
     {
       "slug": "fashion",
       "label": "Fashion",
-      "total_items": 43,
+      "total_items": 44,
       "pages": 2
     },
     {
       "slug": "fitness_sports",
       "label": "Fitness & Sports",
-      "total_items": 96,
+      "total_items": 97,
       "pages": 4
     },
     {
@@ -87,7 +87,7 @@
     {
       "slug": "education_learning",
       "label": "Education & Learning",
-      "total_items": 70,
+      "total_items": 71,
       "pages": 3
     },
     {
@@ -99,7 +99,7 @@
     {
       "slug": "kids_family",
       "label": "Kids & Family",
-      "total_items": 47,
+      "total_items": 48,
       "pages": 2
     },
     {
@@ -129,7 +129,7 @@
     {
       "slug": "movies_tv_anime",
       "label": "Movies, TV & Anime",
-      "total_items": 63,
+      "total_items": 64,
       "pages": 3
     },
     {
