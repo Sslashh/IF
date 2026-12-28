@@ -45,7 +45,7 @@
     {
       "slug": "tech",
       "label": "Tech",
-      "total_items": 99,
+      "total_items": 100,
       "pages": 4
     },
     {
@@ -75,7 +75,7 @@
     {
       "slug": "music",
       "label": "Music",
-      "total_items": 51,
+      "total_items": 52,
       "pages": 3
     },
     {
@@ -105,13 +105,13 @@
     {
       "slug": "beauty_makeup",
       "label": "Beauty & Makeup",
-      "total_items": 75,
-      "pages": 3
+      "total_items": 76,
+      "pages": 4
     },
     {
       "slug": "auto_bikes",
       "label": "Auto & Bikes",
-      "total_items": 85,
+      "total_items": 86,
       "pages": 4
     },
     {
