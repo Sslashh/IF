@@ -51,7 +51,7 @@
     {
       "slug": "fashion",
       "label": "Fashion",
-      "total_items": 53,
+      "total_items": 54,
       "pages": 3
     },
     {
@@ -75,7 +75,7 @@
     {
       "slug": "music",
       "label": "Music",
-      "total_items": 58,
+      "total_items": 59,
       "pages": 3
     },
     {
@@ -129,7 +129,7 @@
     {
       "slug": "movies_tv_anime",
       "label": "Movies, TV & Anime",
-      "total_items": 84,
+      "total_items": 85,
       "pages": 4
     },
     {
@@ -141,7 +141,7 @@
     {
       "slug": "diy_crafts_home",
       "label": "DIY, Crafts & Home",
-      "total_items": 73,
+      "total_items": 74,
       "pages": 3
     },
     {
