@@ -129,7 +129,7 @@
     {
       "slug": "movies_tv_anime",
       "label": "Movies, TV & Anime",
-      "total_items": 88,
+      "total_items": 89,
       "pages": 4
     },
     {
@@ -153,7 +153,7 @@
     {
       "slug": "new_budding_creators",
       "label": "New & Budding Creators",
-      "total_items": 12,
+      "total_items": 13,
       "pages": 1
     }
   ]
